@@ -1,0 +1,4994 @@
+{
+  "description": "",
+  "required": [
+    "masterEntityId",
+    "masterEntityType",
+    "noteCategoryId",
+    "noteStatusId"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "date": {
+      "format": "date-time",
+      "description": "Creation date of a note in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "description": {
+      "description": "Information you intend to record in the note",
+      "type": "string"
+    },
+    "reportedById": {
+      "format": "uuid",
+      "description": "Identifier of the entity who created the note",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "reportedBy": {
+      "description": "Name of the entity who created the note",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "masterEntityId": {
+      "format": "uuid",
+      "description": "Identifier of the parent entity to which a note belongs e.g., Client, Employee, Vendor etc.",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "masterEntity": {
+      "description": "Name of the parent entity to which a note belongs e.g., Client, Employee, Vendor etc.",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "masterEntityType": {
+      "description": "Type of parent entity to which a note belongs e.g., Client, Employee, Vendor etc.",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "None",
+            "Activity",
+            "BillingSchedule",
+            "ArchiveRestore",
+            "BillingReview",
+            "Budget",
+            "Client",
+            "Company",
+            "TimeEntry",
+            "Employee",
+            "ExpenseLog",
+            "FeeSchedule",
+            "FeeScheduleExp",
+            "InvoiceReview",
+            "Payment",
+            "Preference",
+            "Project",
+            "StandardReportsMenu",
+            "CustomReportsMenu",
+            "Reports",
+            "Settings",
+            "Expense",
+            "Utilities",
+            "Timer",
+            "Import",
+            "Export",
+            "Reminder",
+            "Search",
+            "Security",
+            "Vendor",
+            "CustomLabels",
+            "ProjectControl",
+            "QuickBooks",
+            "Estimate",
+            "DocumentManagement",
+            "LogViewer",
+            "CurrencyMultiplier",
+            "Message",
+            "Terms",
+            "Retainer",
+            "AutoComplete",
+            "CreditMemo",
+            "Note",
+            "Navigator",
+            "PurchaseOrder",
+            "ChartOfAccounts",
+            "VendorBill",
+            "Dashboard",
+            "ProjectNoteCategory",
+            "PTO",
+            "Reviewer",
+            "Assign",
+            "RecurringSchedule",
+            "Allocate",
+            "ToDoTask",
+            "WorkFlow",
+            "Deposit",
+            "BillPayment",
+            "Check",
+            "FundTransfer",
+            "GeneralJournal",
+            "AccountsPayable",
+            "AccountsReceivable",
+            "AccountJournal",
+            "BankAccountJournal",
+            "CreditCardTransaction",
+            "CreditCardPayment",
+            "BillCredit",
+            "AP_PrintChecks",
+            "AccountReconciliation",
+            "ProjectCenter",
+            "Collections",
+            "RecalculateOvertime",
+            "EmployeeGroup",
+            "EmployeeGroupDetail",
+            "Contact",
+            "EmployeeControl",
+            "ManualInvoice",
+            "CustomList",
+            "Group",
+            "CostPoolList",
+            "VendorCredit",
+            "LinkedFiles",
+            "AccountsPayableRegistryJournal",
+            "AccountsReceivableRegistryJournal",
+            "AccountRegistryJournal",
+            "Agent",
+            "ReportSchedule",
+            "EmailTracking",
+            "ExpenseMonitor",
+            "ReportScheduleDetail",
+            "AlertBaseTable",
+            "AlertDetails",
+            "Attachments",
+            "EnterCredit",
+            "GlobalSettings",
+            "Integration",
+            "MakeDeposits",
+            "OTCalculator",
+            "Report",
+            "BudgetActivity",
+            "BudgetExpense",
+            "BillingScheduleDetail",
+            "ReviewSection",
+            "Benefit",
+            "NoteStatus",
+            "NoteCategory",
+            "EmployeePayroll",
+            "EmployeeReview",
+            "EmployeeIncident",
+            "EmployeeSalaryHistory",
+            "EmployeeBenefit",
+            "EmployeeBenefitUsage",
+            "EmployeeTermination",
+            "NotApplicable",
+            "Drawing",
+            "RFI",
+            "Submittal",
+            "ValueLists",
+            "SkillTable",
+            "SkillAssignment",
+            "Event",
+            "MemorizeReports",
+            "EventAttendee",
+            "EventType",
+            "CustomField",
+            "ModelCustomField",
+            "EntityCustomField",
+            "ThirdPartySetting",
+            "ClassList",
+            "ColumnChooser",
+            "ColumnChooserDetail",
+            "VendorGroup",
+            "ClientGroup",
+            "ProjectGroup",
+            "ActivityGroup",
+            "ExpenseGroup",
+            "CommunicationTypes",
+            "ContactGroup",
+            "General",
+            "EventRecurrencePattern",
+            "SubmittalStatusHistory",
+            "ProjectTemplate",
+            "MonitorProfile",
+            "BankFeed",
+            "ClientContact",
+            "ClientNotes",
+            "ClientToDos",
+            "EmployeeContact",
+            "EmployeeNotes",
+            "EmployeeToDo",
+            "ProjectNotes",
+            "ProjectToDo",
+            "VendorContact",
+            "VendorNotes",
+            "VendorToDo",
+            "EmployeeDocuments",
+            "VendorDocuments",
+            "ProjectDocuments",
+            "ClientDocuments",
+            "STC",
+            "Statement",
+            "EstimateExpense",
+            "RecurringCheck",
+            "RecurringBill",
+            "Account",
+            "ReceiveItems",
+            "Visit",
+            "Favourite",
+            "RecurringInvoice",
+            "ActivityDocuments",
+            "ExpenseDocuments",
+            "TimeEntryDocuments",
+            "ExpenseEntryDocuments",
+            "PTODocuments",
+            "VendorBillsDocuments",
+            "PaymentDocuments",
+            "PurchaseOrderDocuments",
+            "AccountQuickReport",
+            "AccountQuickReportCash",
+            "UndepositAccountRegister",
+            "MSTAccountRegister",
+            "METAccountRegister",
+            "ServiceTaxRegister",
+            "ExpenseTaxRegister",
+            "PayrollRegister",
+            "OpeningBalanceRegister",
+            "RetainerRegister",
+            "LegacyPaymentRegister",
+            "Forcasting",
+            "FeedRule",
+            "FeedRuleSpent",
+            "FeedRuleReceived",
+            "ListWidgets",
+            "GraphWidgets",
+            "FutureTimePeriods",
+            "EmployeeReviewDetail",
+            "Image",
+            "InvoiceTemplate",
+            "Audit",
+            "ManageSubscriptions",
+            "ManageUsers",
+            "ManageCompanies",
+            "EstimateActivity",
+            "TaskAllocationProject",
+            "TaskAllocationEmployee",
+            "DistributiveEmployeeMonthly",
+            "DistributiveEmployeeWeekly",
+            "DistributiveProjectMonthly",
+            "DistributiveProjectWeekly",
+            "SmartEmployeeMonthly",
+            "SmartEmployeeWeekly",
+            "SmartProjectMonthly",
+            "SmartProjectWeekly",
+            "StartWeekEmployeeMonthly",
+            "StartWeekEmployeeWeekly",
+            "StartWeekProjectMonthly",
+            "StartWeekProjectWeekly",
+            "Address",
+            "Item",
+            "Notification",
+            "Performance",
+            "Reimbursable",
+            "RetainedEarning",
+            "Register",
+            "ConnectedBank",
+            "ActivityExpenseGroup",
+            "FinancialReports",
+            "TimeEntryDetail",
+            "ExpenseEntryDetail",
+            "ManualInvoiceTimeDetail",
+            "ManualInvoiceExpenseDetail",
+            "FeedRuleAmount",
+            "EmployeeManager",
+            "Forecasting",
+            "Ledes",
+            "GanttChart",
+            "IntegrationSchedule",
+            "DepositClientLineItems",
+            "HrForm",
+            "ReviewTemplate",
+            "Question",
+            "QuestionType",
+            "Response",
+            "CrmLead",
+            "Prospect",
+            "ProspectGroup",
+            "Opportunity",
+            "CrmIndustry",
+            "LeadSource",
+            "Region",
+            "CampaignType",
+            "Proposal",
+            "ProposalTemplate",
+            "CommissionProfile",
+            "CommissionProfileDetail",
+            "EmailTemplate",
+            "CampaignStatus",
+            "CommissionType",
+            "Competition",
+            "OpportunityStage",
+            "Priority",
+            "Campaign",
+            "CampaignRecipient",
+            "Promotion",
+            "PromotionDetail",
+            "OpportunityType",
+            "Source",
+            "SalesGoal",
+            "SalesGoalDetail",
+            "Reseller",
+            "CrmStatus",
+            "EmployeeBenefitUsageDocuments",
+            "EmployeeSalaryHistoryDocuments",
+            "IncidentType",
+            "Journal",
+            "JournalType",
+            "JournalStatus",
+            "ToDoType",
+            "LeadGroup",
+            "FeeScheduleDocuments",
+            "Tags",
+            "BudgetDocuments",
+            "EstimateDocuments",
+            "EmployeeReviewDocuments",
+            "MessageDocuments",
+            "Resources",
+            "OpportunityGroup",
+            "Xero",
+            "AccountRight",
+            "EmployeeIncidentDocuments",
+            "EmployeeJournalDocuments",
+            "BillPaymentDetails",
+            "Agency",
+            "CompensationCode",
+            "JobPosition",
+            "Withholding",
+            "LeadCampaign",
+            "ProspectCampaign",
+            "Quote",
+            "PaymentCategory",
+            "EmployeeBankInfo",
+            "EmployeeDependent",
+            "EmployeeRecurringPayment",
+            "EmployeeTax",
+            "EmployeeWithholding",
+            "PayCode",
+            "BalanceSheetWidget",
+            "ProfitAndLossWidget",
+            "AccountReconciliationWidget",
+            "EmployeePosition",
+            "FeeScheduleActivity",
+            "PurchaseOrderTransaction",
+            "BankFeedMatchedTransaction",
+            "EventDocuments",
+            "InvoiceDocuments",
+            "RFIDocuments",
+            "SubmittalDocuments",
+            "ToDoTaskDocuments",
+            "InvoiceReviewDocuments",
+            "PayrollTaxCode",
+            "PayrollEmployerTaxCode",
+            "WithholdingCategory",
+            "PayrollCycle",
+            "PayrollTimeExpense",
+            "PayrollTaxtype",
+            "DeviceInfo",
+            "DrawingDocuments",
+            "NoteDocuments",
+            "Incidents",
+            "EmployeeJournals",
+            "HrInformation",
+            "DropDown",
+            "ScreenFilter",
+            "PaymentService",
+            "QuoteActivity",
+            "QuoteExpense",
+            "QuoteTemplate",
+            "QuoteTemplateActivity",
+            "QuoteTemplateExpense",
+            "GeneralJournalDocuments",
+            "DepositDocuments",
+            "EmployeeSecurity",
+            "VendorSecurity",
+            "DefaultScreen",
+            "ProspectPerformanceWidget",
+            "OpportunityPerformanceWidget",
+            "OpportunityDocuments",
+            "CampaignDocuments",
+            "LeadDocuments",
+            "ProspectDocuments",
+            "QuoteDocuments",
+            "ProspectTODO",
+            "CampaignTODO",
+            "QuoteTemplateDocuments",
+            "ResourceLibrary",
+            "LeadTODO",
+            "EmailHistory",
+            "FinancialBudget",
+            "FollowUp",
+            "LeadNotes",
+            "ProspectNotes",
+            "OpportunityNotes",
+            "ProposalNotes",
+            "CampaignNotes",
+            "InvoiceReviewTimeDetails",
+            "InvoiceReviewExpenseDetails",
+            "ClientTransactions",
+            "DepositDetail",
+            "TrustFundAccountJournal",
+            "VendorExpenseEntryDetail",
+            "TaskAllocationWidget",
+            "PayrollEmployee",
+            "PayrollWages",
+            "PayrollGroups",
+            "OnDemandPayCheck",
+            "PayrollTaxes",
+            "PayrollDeduction",
+            "Payroll",
+            "OpportunityToDo",
+            "CheckDocument",
+            "CreditCardTransactionDocument",
+            "AgencyToDo",
+            "AgencyNotes",
+            "AgencyDocuments",
+            "ProspectContact",
+            "Score",
+            "NoteType",
+            "QuoteNotes",
+            "FollowUpNotes",
+            "EmployeePositionDetail",
+            "ProposalTODO",
+            "QuoteToDo",
+            "EmployeePayItems",
+            "AgencyPayable",
+            "VendorWithholding",
+            "FundTransferDocuments",
+            "ChartOfAccountsDocuments",
+            "CRM",
+            "AccountReconciliationItem",
+            "VendorDependent",
+            "CompanyDocument",
+            "RetainerTransfer",
+            "VendorCreditDocuments",
+            "AgencyContact",
+            "CreditMemoDocuments",
+            "EmailWorkFlowOperation",
+            "ProjectControlActivity",
+            "ProjectControlExpense",
+            "ProjectControlTeamMembers",
+            "BackgroundTask",
+            "CreditMemoRefund",
+            "TrustFundRetainer",
+            "ProjectStructureContractAnalysis",
+            "ProjectStructureBudgetComparison",
+            "ReplyEmail",
+            "ForwardEmail",
+            "SalesForecast",
+            "SalesForecastDistributive",
+            "SalesForecastSummarized",
+            "SalesForecast_Opportunity",
+            "CSVMapping",
+            "Google",
+            "DocuSign",
+            "PayrollForms"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ModuleNames",
+            "Values": [
+              {
+                "Name": "None",
+                "Description": "Represents any CORE module",
+                "Value": 0
+              },
+              {
+                "Name": "Activity",
+                "Description": "Represents the Activity",
+                "Value": 1
+              },
+              {
+                "Name": "BillingSchedule",
+                "Description": "Represents the Billing Schedule for projects",
+                "Value": 2
+              },
+              {
+                "Name": "ArchiveRestore",
+                "Description": "Represents Archive and Restore data",
+                "Value": 3
+              },
+              {
+                "Name": "BillingReview",
+                "Description": "Represents the Create Batch Invoice module",
+                "Value": 4
+              },
+              {
+                "Name": "Budget",
+                "Description": "Represents the Budgets for projects",
+                "Value": 5
+              },
+              {
+                "Name": "Client",
+                "Description": "Represents the Clients module",
+                "Value": 6
+              },
+              {
+                "Name": "Company",
+                "Description": "Represents the Company profile",
+                "Value": 7
+              },
+              {
+                "Name": "TimeEntry",
+                "Description": "Represents the Time Entries module",
+                "Value": 8
+              },
+              {
+                "Name": "Employee",
+                "Description": "Represents the Employees module",
+                "Value": 9
+              },
+              {
+                "Name": "ExpenseLog",
+                "Description": "Represents the Expense Entries module",
+                "Value": 10
+              },
+              {
+                "Name": "FeeSchedule",
+                "Description": "Represents the Fee Schedules services module",
+                "Value": 11
+              },
+              {
+                "Name": "FeeScheduleExp",
+                "Description": "Represents the Fee Schedules expenses module",
+                "Value": 12
+              },
+              {
+                "Name": "InvoiceReview",
+                "Description": "Represents the Invoices module",
+                "Value": 13
+              },
+              {
+                "Name": "Payment",
+                "Description": "Represents the Payments module",
+                "Value": 14
+              },
+              {
+                "Name": "Preference",
+                "Description": "Represents User Preferences",
+                "Value": 15
+              },
+              {
+                "Name": "Project",
+                "Description": "Represents the Projects module",
+                "Value": 16
+              },
+              {
+                "Name": "StandardReportsMenu",
+                "Description": "Represents the standard reports in CORE",
+                "Value": 17
+              },
+              {
+                "Name": "CustomReportsMenu",
+                "Description": "Represents the custom reports in CORE",
+                "Value": 18
+              },
+              {
+                "Name": "Reports",
+                "Description": "Represents the Reports module",
+                "Value": 19
+              },
+              {
+                "Name": "Settings",
+                "Description": "Represents Global Settings",
+                "Value": 20
+              },
+              {
+                "Name": "Expense",
+                "Description": "Represents the Expense Items module",
+                "Value": 21
+              },
+              {
+                "Name": "Utilities",
+                "Description": "Represents utilities",
+                "Value": 22
+              },
+              {
+                "Name": "Timer",
+                "Description": "Represents the stopwatch Timers",
+                "Value": 23
+              },
+              {
+                "Name": "Import",
+                "Description": "Represents the Import function",
+                "Value": 24
+              },
+              {
+                "Name": "Export",
+                "Description": "Represents the Export function",
+                "Value": 25
+              },
+              {
+                "Name": "Reminder",
+                "Description": "Represents the Reminders module",
+                "Value": 26
+              },
+              {
+                "Name": "Search",
+                "Description": "Represents Global Search",
+                "Value": 27
+              },
+              {
+                "Name": "Security",
+                "Description": "Represents Security Permissions",
+                "Value": 28
+              },
+              {
+                "Name": "Vendor",
+                "Description": "Represents the Vendors module",
+                "Value": 29
+              },
+              {
+                "Name": "CustomLabels",
+                "Description": "Represents the Custom Labels module",
+                "Value": 30
+              },
+              {
+                "Name": "ProjectControl",
+                "Description": "Represents the Project Assignments for employees, expenses and activities",
+                "Value": 31
+              },
+              {
+                "Name": "QuickBooks",
+                "Description": "Represents QuickBooks Online",
+                "Value": 32
+              },
+              {
+                "Name": "Estimate",
+                "Description": "Represents the Estimates for projects",
+                "Value": 33
+              },
+              {
+                "Name": "DocumentManagement",
+                "Description": "Represents the Documents module",
+                "Value": 34
+              },
+              {
+                "Name": "LogViewer",
+                "Description": "Represents the Log Viewer module",
+                "Value": 35
+              },
+              {
+                "Name": "CurrencyMultiplier",
+                "Description": "Represents the Currency Multiplier module",
+                "Value": 36
+              },
+              {
+                "Name": "Message",
+                "Description": "Represents the Messages module",
+                "Value": 37
+              },
+              {
+                "Name": "Terms",
+                "Description": "Represents the Terms for payments",
+                "Value": 38
+              },
+              {
+                "Name": "Retainer",
+                "Description": "Represents the Retainers module",
+                "Value": 39
+              },
+              {
+                "Name": "AutoComplete",
+                "Description": "Represents the Auto Complete function",
+                "Value": 40
+              },
+              {
+                "Name": "CreditMemo",
+                "Description": "Represents the Credit Memos module",
+                "Value": 41
+              },
+              {
+                "Name": "Note",
+                "Description": "Represents the Notes for vaious modules",
+                "Value": 42
+              },
+              {
+                "Name": "Navigator",
+                "Description": "Represents the navigator",
+                "Value": 43
+              },
+              {
+                "Name": "PurchaseOrder",
+                "Description": "Represents the Purchase Orders module",
+                "Value": 44
+              },
+              {
+                "Name": "ChartOfAccounts",
+                "Description": "Represents the Chart of Accounts module",
+                "Value": 45
+              },
+              {
+                "Name": "VendorBill",
+                "Description": "Represents the Vendor Bills module",
+                "Value": 46
+              },
+              {
+                "Name": "Dashboard",
+                "Description": "Represents the Dashboard module",
+                "Value": 47
+              },
+              {
+                "Name": "ProjectNoteCategory",
+                "Description": "Represents the Note Categories module",
+                "Value": 48
+              },
+              {
+                "Name": "PTO",
+                "Description": "Represents the Personal Time Off module",
+                "Value": 49
+              },
+              {
+                "Name": "Reviewer",
+                "Description": "Represents the Time and Expense Reviewer",
+                "Value": 50
+              },
+              {
+                "Name": "Assign",
+                "Description": "Represents assign",
+                "Value": 52
+              },
+              {
+                "Name": "RecurringSchedule",
+                "Description": "Represents Recurring Schedule",
+                "Value": 53
+              },
+              {
+                "Name": "Allocate",
+                "Description": "Represents the Allocation and Forecasting module",
+                "Value": 54
+              },
+              {
+                "Name": "ToDoTask",
+                "Description": "Represents the To-Do tasks",
+                "Value": 55
+              },
+              {
+                "Name": "WorkFlow",
+                "Description": "Represents the workflow",
+                "Value": 56
+              },
+              {
+                "Name": "Deposit",
+                "Description": "Represents the Deposits module",
+                "Value": 57
+              },
+              {
+                "Name": "BillPayment",
+                "Description": "Represents the Bill Payments module",
+                "Value": 58
+              },
+              {
+                "Name": "Check",
+                "Description": "Represents the Checks module",
+                "Value": 59
+              },
+              {
+                "Name": "FundTransfer",
+                "Description": "Represents the Fund Transfers module",
+                "Value": 60
+              },
+              {
+                "Name": "GeneralJournal",
+                "Description": "Represents the General Journal module",
+                "Value": 61
+              },
+              {
+                "Name": "AccountsPayable",
+                "Description": "Represents the accounts payable module",
+                "Value": 62
+              },
+              {
+                "Name": "AccountsReceivable",
+                "Description": "Represents the accounts receivable module",
+                "Value": 63
+              },
+              {
+                "Name": "AccountJournal",
+                "Description": "Represents the account register",
+                "Value": 64
+              },
+              {
+                "Name": "BankAccountJournal",
+                "Description": "Represents the bank account register",
+                "Value": 65
+              },
+              {
+                "Name": "CreditCardTransaction",
+                "Description": "Represents the credit card transaction",
+                "Value": 66
+              },
+              {
+                "Name": "CreditCardPayment",
+                "Description": "Represents credit card payment",
+                "Value": 67
+              },
+              {
+                "Name": "BillCredit",
+                "Description": "Represents the bill credit",
+                "Value": 68
+              },
+              {
+                "Name": "AP_PrintChecks",
+                "Description": "Represents the account payable Print Checks module",
+                "Value": 69
+              },
+              {
+                "Name": "AccountReconciliation",
+                "Description": "Represents the Account Reconciliation module",
+                "Value": 70
+              },
+              {
+                "Name": "ProjectCenter",
+                "Description": "Represents project center",
+                "Value": 71
+              },
+              {
+                "Name": "Collections",
+                "Description": "Represents the Invoice Collections module",
+                "Value": 72
+              },
+              {
+                "Name": "RecalculateOvertime",
+                "Description": "Represents the Overtime Calculator module",
+                "Value": 73
+              },
+              {
+                "Name": "EmployeeGroup",
+                "Description": "Represents the employee group",
+                "Value": 74
+              },
+              {
+                "Name": "EmployeeGroupDetail",
+                "Description": "Represents the employee group details",
+                "Value": 75
+              },
+              {
+                "Name": "Contact",
+                "Description": "Represents the client contact",
+                "Value": 76
+              },
+              {
+                "Name": "EmployeeControl",
+                "Description": "Represents the Employee Control module",
+                "Value": 77
+              },
+              {
+                "Name": "ManualInvoice",
+                "Description": "Represents the Manual Invoice module",
+                "Value": 78
+              },
+              {
+                "Name": "CustomList",
+                "Description": "Represents the Custom List module",
+                "Value": 79
+              },
+              {
+                "Name": "Group",
+                "Description": "Represents the group details",
+                "Value": 80
+              },
+              {
+                "Name": "CostPoolList",
+                "Description": "Represents the Cost Pools module",
+                "Value": 81
+              },
+              {
+                "Name": "VendorCredit",
+                "Description": "Represents the Vendor Credits module",
+                "Value": 82
+              },
+              {
+                "Name": "LinkedFiles",
+                "Description": "Represents the Documents module",
+                "Value": 83
+              },
+              {
+                "Name": "AccountsPayableRegistryJournal",
+                "Description": "Represents the accounts payable register",
+                "Value": 84
+              },
+              {
+                "Name": "AccountsReceivableRegistryJournal",
+                "Description": "Represents the accounts receivable register",
+                "Value": 85
+              },
+              {
+                "Name": "AccountRegistryJournal",
+                "Description": "Represents the Registers module",
+                "Value": 86
+              },
+              {
+                "Name": "Agent",
+                "Description": "Represents agent",
+                "Value": 87
+              },
+              {
+                "Name": "ReportSchedule",
+                "Description": "Represents the Schedule Reports module",
+                "Value": 88
+              },
+              {
+                "Name": "EmailTracking",
+                "Description": "Represents email tracking",
+                "Value": 89
+              },
+              {
+                "Name": "ExpenseMonitor",
+                "Description": "Represents expense monitor",
+                "Value": 90
+              },
+              {
+                "Name": "ReportScheduleDetail",
+                "Description": "Represents the Scheduled Reports group",
+                "Value": 91
+              },
+              {
+                "Name": "AlertBaseTable",
+                "Description": "Represents alert base table",
+                "Value": 92
+              },
+              {
+                "Name": "AlertDetails",
+                "Description": "Represents alert details",
+                "Value": 93
+              },
+              {
+                "Name": "Attachments",
+                "Description": "Represents the document attachments",
+                "Value": 94
+              },
+              {
+                "Name": "EnterCredit",
+                "Description": "Represents enter credit",
+                "Value": 95
+              },
+              {
+                "Name": "GlobalSettings",
+                "Description": "Represents the Global Settings",
+                "Value": 96
+              },
+              {
+                "Name": "Integration",
+                "Description": "Represents the data integration module",
+                "Value": 97
+              },
+              {
+                "Name": "MakeDeposits",
+                "Description": "Represents make deposits",
+                "Value": 98
+              },
+              {
+                "Name": "OTCalculator",
+                "Description": "Represents the Overtime Calculator module",
+                "Value": 99
+              },
+              {
+                "Name": "Report",
+                "Description": "Represents the Reports module",
+                "Value": 100
+              },
+              {
+                "Name": "BudgetActivity",
+                "Description": "Represents the Budgets service items",
+                "Value": 101
+              },
+              {
+                "Name": "BudgetExpense",
+                "Description": "Represents the Budgets expense items",
+                "Value": 102
+              },
+              {
+                "Name": "BillingScheduleDetail",
+                "Description": "Represents the Billing Schedule details",
+                "Value": 103
+              },
+              {
+                "Name": "ReviewSection",
+                "Description": "Represents review section",
+                "Value": 104
+              },
+              {
+                "Name": "Benefit",
+                "Description": "Represents the Benefits module",
+                "Value": 105
+              },
+              {
+                "Name": "NoteStatus",
+                "Description": "Represents note status",
+                "Value": 106
+              },
+              {
+                "Name": "NoteCategory",
+                "Description": "Represents the Note Categories module",
+                "Value": 107
+              },
+              {
+                "Name": "EmployeePayroll",
+                "Description": "Represents employee payroll",
+                "Value": 108
+              },
+              {
+                "Name": "EmployeeReview",
+                "Description": "Represents employee review",
+                "Value": 109
+              },
+              {
+                "Name": "EmployeeIncident",
+                "Description": "Represents employee incident",
+                "Value": 110
+              },
+              {
+                "Name": "EmployeeSalaryHistory",
+                "Description": "Represents the Salary History module",
+                "Value": 111
+              },
+              {
+                "Name": "EmployeeBenefit",
+                "Description": "Represents the Assign Benefit module",
+                "Value": 112
+              },
+              {
+                "Name": "EmployeeBenefitUsage",
+                "Description": "Represents the Benefit Usage module",
+                "Value": 113
+              },
+              {
+                "Name": "EmployeeTermination",
+                "Description": "Represents employee termination",
+                "Value": 114
+              },
+              {
+                "Name": "NotApplicable",
+                "Description": "Represents not applicable",
+                "Value": 115
+              },
+              {
+                "Name": "Drawing",
+                "Description": "Represents the Drawings module",
+                "Value": 116
+              },
+              {
+                "Name": "RFI",
+                "Description": "Represents the Requests for Information module",
+                "Value": 117
+              },
+              {
+                "Name": "Submittal",
+                "Description": "Represents the Submittals module",
+                "Value": 118
+              },
+              {
+                "Name": "ValueLists",
+                "Description": "Represents value lists",
+                "Value": 120
+              },
+              {
+                "Name": "SkillTable",
+                "Description": "Represents skill table",
+                "Value": 123
+              },
+              {
+                "Name": "SkillAssignment",
+                "Description": "Represents skill assignment",
+                "Value": 124
+              },
+              {
+                "Name": "Event",
+                "Description": "Represents event",
+                "Value": 125
+              },
+              {
+                "Name": "MemorizeReports",
+                "Description": "Represents the Memorize Reports function",
+                "Value": 126
+              },
+              {
+                "Name": "EventAttendee",
+                "Description": "Represents the Event Attendee option",
+                "Value": 127
+              },
+              {
+                "Name": "EventType",
+                "Description": "Represents event type",
+                "Value": 128
+              },
+              {
+                "Name": "CustomField",
+                "Description": "Represents the Custom Fields module",
+                "Value": 129
+              },
+              {
+                "Name": "ModelCustomField",
+                "Description": "Represents model custom field",
+                "Value": 130
+              },
+              {
+                "Name": "EntityCustomField",
+                "Description": "Represents entity custom field",
+                "Value": 131
+              },
+              {
+                "Name": "ThirdPartySetting",
+                "Description": "Represents third party setting",
+                "Value": 132
+              },
+              {
+                "Name": "ClassList",
+                "Description": "Represents class list",
+                "Value": 133
+              },
+              {
+                "Name": "ColumnChooser",
+                "Description": "Represents column chooser",
+                "Value": 134
+              },
+              {
+                "Name": "ColumnChooserDetail",
+                "Description": "Represents column chooser detail",
+                "Value": 135
+              },
+              {
+                "Name": "VendorGroup",
+                "Description": "Represents vendor group",
+                "Value": 136
+              },
+              {
+                "Name": "ClientGroup",
+                "Description": "Represents client group",
+                "Value": 137
+              },
+              {
+                "Name": "ProjectGroup",
+                "Description": "Represents project group",
+                "Value": 138
+              },
+              {
+                "Name": "ActivityGroup",
+                "Description": "Represents activity group",
+                "Value": 139
+              },
+              {
+                "Name": "ExpenseGroup",
+                "Description": "Represents expense group",
+                "Value": 140
+              },
+              {
+                "Name": "CommunicationTypes",
+                "Description": "Represents communication types",
+                "Value": 141
+              },
+              {
+                "Name": "ContactGroup",
+                "Description": "Represents contact group",
+                "Value": 142
+              },
+              {
+                "Name": "General",
+                "Description": "Represents general",
+                "Value": 143
+              },
+              {
+                "Name": "EventRecurrencePattern",
+                "Description": "Represents event recurrence pattern",
+                "Value": 144
+              },
+              {
+                "Name": "SubmittalStatusHistory",
+                "Description": "Represents submittal status history",
+                "Value": 145
+              },
+              {
+                "Name": "ProjectTemplate",
+                "Description": "Represents project template",
+                "Value": 146
+              },
+              {
+                "Name": "MonitorProfile",
+                "Description": "Represents monitor profile",
+                "Value": 147
+              },
+              {
+                "Name": "BankFeed",
+                "Description": "Represents bank feed",
+                "Value": 148
+              },
+              {
+                "Name": "ClientContact",
+                "Description": "Represents client contact",
+                "Value": 149
+              },
+              {
+                "Name": "ClientNotes",
+                "Description": "Represents client notes",
+                "Value": 150
+              },
+              {
+                "Name": "ClientToDos",
+                "Description": "Represents client To-Do",
+                "Value": 151
+              },
+              {
+                "Name": "EmployeeContact",
+                "Description": "Represents employee contact",
+                "Value": 152
+              },
+              {
+                "Name": "EmployeeNotes",
+                "Description": "Represents employee notes",
+                "Value": 153
+              },
+              {
+                "Name": "EmployeeToDo",
+                "Description": "Represents employee To-Do",
+                "Value": 154
+              },
+              {
+                "Name": "ProjectNotes",
+                "Description": "Represents project notes",
+                "Value": 155
+              },
+              {
+                "Name": "ProjectToDo",
+                "Description": "Represents project To-Do",
+                "Value": 156
+              },
+              {
+                "Name": "VendorContact",
+                "Description": "Represents vendor contact",
+                "Value": 157
+              },
+              {
+                "Name": "VendorNotes",
+                "Description": "Represents vendor notes",
+                "Value": 158
+              },
+              {
+                "Name": "VendorToDo",
+                "Description": "Represents vendor To-Do",
+                "Value": 159
+              },
+              {
+                "Name": "EmployeeDocuments",
+                "Description": "Represents employee documents",
+                "Value": 160
+              },
+              {
+                "Name": "VendorDocuments",
+                "Description": "Represents vendor documents",
+                "Value": 161
+              },
+              {
+                "Name": "ProjectDocuments",
+                "Description": "Represents project documents",
+                "Value": 162
+              },
+              {
+                "Name": "ClientDocuments",
+                "Description": "Represents client documents",
+                "Value": 163
+              },
+              {
+                "Name": "STC",
+                "Description": "Represents Time Card",
+                "Value": 164
+              },
+              {
+                "Name": "Statement",
+                "Description": "Represents statement",
+                "Value": 165
+              },
+              {
+                "Name": "EstimateExpense",
+                "Description": "Represents estimate expense",
+                "Value": 166
+              },
+              {
+                "Name": "RecurringCheck",
+                "Description": "Represents recurring checks",
+                "Value": 167
+              },
+              {
+                "Name": "RecurringBill",
+                "Description": "Represents recurring bills",
+                "Value": 168
+              },
+              {
+                "Name": "Account",
+                "Description": "Represents account",
+                "Value": 169
+              },
+              {
+                "Name": "ReceiveItems",
+                "Description": "Represents receive items",
+                "Value": 170
+              },
+              {
+                "Name": "Visit",
+                "Description": "Represents visit",
+                "Value": 171
+              },
+              {
+                "Name": "Favourite",
+                "Description": "Represents favourite",
+                "Value": 172
+              },
+              {
+                "Name": "RecurringInvoice",
+                "Description": "Represents recurring invoices",
+                "Value": 173
+              },
+              {
+                "Name": "ActivityDocuments",
+                "Description": "Represents activity documents",
+                "Value": 174
+              },
+              {
+                "Name": "ExpenseDocuments",
+                "Description": "Represents expense documents",
+                "Value": 175
+              },
+              {
+                "Name": "TimeEntryDocuments",
+                "Description": "Represents time entry documents",
+                "Value": 176
+              },
+              {
+                "Name": "ExpenseEntryDocuments",
+                "Description": "Represents expense entry documents",
+                "Value": 177
+              },
+              {
+                "Name": "PTODocuments",
+                "Description": "Represents personal time off documents",
+                "Value": 178
+              },
+              {
+                "Name": "VendorBillsDocuments",
+                "Description": "Represents vendor bills documents",
+                "Value": 179
+              },
+              {
+                "Name": "PaymentDocuments",
+                "Description": "Represents payment documents",
+                "Value": 180
+              },
+              {
+                "Name": "PurchaseOrderDocuments",
+                "Description": "Represents purchase order documents",
+                "Value": 181
+              },
+              {
+                "Name": "AccountQuickReport",
+                "Description": "Represents account quick report",
+                "Value": 182
+              },
+              {
+                "Name": "AccountQuickReportCash",
+                "Description": "Represents account quick report cash",
+                "Value": 183
+              },
+              {
+                "Name": "UndepositAccountRegister",
+                "Description": "Represents undeposit account register",
+                "Value": 184
+              },
+              {
+                "Name": "MSTAccountRegister",
+                "Description": "Represents MST account register",
+                "Value": 185
+              },
+              {
+                "Name": "METAccountRegister",
+                "Description": "Represents MET account register",
+                "Value": 186
+              },
+              {
+                "Name": "ServiceTaxRegister",
+                "Description": "Represents service tax register",
+                "Value": 187
+              },
+              {
+                "Name": "ExpenseTaxRegister",
+                "Description": "Represents expense tax register",
+                "Value": 188
+              },
+              {
+                "Name": "PayrollRegister",
+                "Description": "Represents payroll register",
+                "Value": 189
+              },
+              {
+                "Name": "OpeningBalanceRegister",
+                "Description": "Represents opening balance register",
+                "Value": 190
+              },
+              {
+                "Name": "RetainerRegister",
+                "Description": "Represents retainer register",
+                "Value": 191
+              },
+              {
+                "Name": "LegacyPaymentRegister",
+                "Description": "Represents legacy payment register",
+                "Value": 192
+              },
+              {
+                "Name": "Forcasting",
+                "Description": "Represents forcasting",
+                "Value": 193
+              },
+              {
+                "Name": "FeedRule",
+                "Description": "Represents feed rule",
+                "Value": 194
+              },
+              {
+                "Name": "FeedRuleSpent",
+                "Description": "Represents feed rule spent",
+                "Value": 195
+              },
+              {
+                "Name": "FeedRuleReceived",
+                "Description": "Represents feed rule received",
+                "Value": 196
+              },
+              {
+                "Name": "ListWidgets",
+                "Description": "Represents list widgets",
+                "Value": 197
+              },
+              {
+                "Name": "GraphWidgets",
+                "Description": "Represents graph widgets",
+                "Value": 198
+              },
+              {
+                "Name": "FutureTimePeriods",
+                "Description": "Represents future time periods",
+                "Value": 199
+              },
+              {
+                "Name": "EmployeeReviewDetail",
+                "Description": "Represents employee review detail",
+                "Value": 200
+              },
+              {
+                "Name": "Image",
+                "Description": "Represents image",
+                "Value": 201
+              },
+              {
+                "Name": "InvoiceTemplate",
+                "Description": "Represents invoice template",
+                "Value": 202
+              },
+              {
+                "Name": "Audit",
+                "Description": "Represents audit trail",
+                "Value": 203
+              },
+              {
+                "Name": "ManageSubscriptions",
+                "Description": "Represents manager subscriptions",
+                "Value": 204
+              },
+              {
+                "Name": "ManageUsers",
+                "Description": "Represents manager users",
+                "Value": 205
+              },
+              {
+                "Name": "ManageCompanies",
+                "Description": "Represents manage companies",
+                "Value": 206
+              },
+              {
+                "Name": "EstimateActivity",
+                "Description": "Represents estimate activity",
+                "Value": 207
+              },
+              {
+                "Name": "TaskAllocationProject",
+                "Description": "Represents task allocation project",
+                "Value": 208
+              },
+              {
+                "Name": "TaskAllocationEmployee",
+                "Description": "Represents task allocation employee",
+                "Value": 209
+              },
+              {
+                "Name": "DistributiveEmployeeMonthly",
+                "Description": "Represents forcasting allocation employee monthly",
+                "Value": 210
+              },
+              {
+                "Name": "DistributiveEmployeeWeekly",
+                "Description": "Represents forcasting allocation employee weekly",
+                "Value": 211
+              },
+              {
+                "Name": "DistributiveProjectMonthly",
+                "Description": "Represents forcasting allocation project monthly",
+                "Value": 212
+              },
+              {
+                "Name": "DistributiveProjectWeekly",
+                "Description": "Represents forcasting allocation project weekly",
+                "Value": 213
+              },
+              {
+                "Name": "SmartEmployeeMonthly",
+                "Description": "Represents forcasting allocation smart employee monthly",
+                "Value": 214
+              },
+              {
+                "Name": "SmartEmployeeWeekly",
+                "Description": "Represents forcasting allocation- smart employee weekly",
+                "Value": 215
+              },
+              {
+                "Name": "SmartProjectMonthly",
+                "Description": "Represents forcasting allocation-smart project monthly",
+                "Value": 216
+              },
+              {
+                "Name": "SmartProjectWeekly",
+                "Description": "Represents forcasting allocation-smart project weekly",
+                "Value": 217
+              },
+              {
+                "Name": "StartWeekEmployeeMonthly",
+                "Description": "Represents forcasting allocation-start week employee monthly",
+                "Value": 218
+              },
+              {
+                "Name": "StartWeekEmployeeWeekly",
+                "Description": "Represents forcasting allocation-start week emplyee weekly",
+                "Value": 219
+              },
+              {
+                "Name": "StartWeekProjectMonthly",
+                "Description": "Represents forcasting allocation-start week project monthly",
+                "Value": 220
+              },
+              {
+                "Name": "StartWeekProjectWeekly",
+                "Description": "Represents forcasting allocation-start week project weekly",
+                "Value": 221
+              },
+              {
+                "Name": "Address",
+                "Description": "Represents address",
+                "Value": 222
+              },
+              {
+                "Name": "Item",
+                "Description": "Represents item (Activity/Expense)",
+                "Value": 223
+              },
+              {
+                "Name": "Notification",
+                "Description": "Represents notification",
+                "Value": 224
+              },
+              {
+                "Name": "Performance",
+                "Description": "Represents performance filters",
+                "Value": 225
+              },
+              {
+                "Name": "Reimbursable",
+                "Description": "Represents reimbursable expense",
+                "Value": 226
+              },
+              {
+                "Name": "RetainedEarning",
+                "Description": "Represents retained earning",
+                "Value": 227
+              },
+              {
+                "Name": "Register",
+                "Description": "Represents register",
+                "Value": 228
+              },
+              {
+                "Name": "ConnectedBank",
+                "Description": "Represents bank feed",
+                "Value": 229
+              },
+              {
+                "Name": "ActivityExpenseGroup",
+                "Description": "Represents activity expense group",
+                "Value": 230
+              },
+              {
+                "Name": "FinancialReports",
+                "Description": "Represents financial reports",
+                "Value": 231
+              },
+              {
+                "Name": "TimeEntryDetail",
+                "Description": "Represents time entry detail",
+                "Value": 232
+              },
+              {
+                "Name": "ExpenseEntryDetail",
+                "Description": "Represents expense entry detail",
+                "Value": 233
+              },
+              {
+                "Name": "ManualInvoiceTimeDetail",
+                "Description": "Represents manual invoice time detail",
+                "Value": 234
+              },
+              {
+                "Name": "ManualInvoiceExpenseDetail",
+                "Description": "Represents manual invoice expense detail",
+                "Value": 235
+              },
+              {
+                "Name": "FeedRuleAmount",
+                "Description": "Represents feed rule amount",
+                "Value": 236
+              },
+              {
+                "Name": "EmployeeManager",
+                "Description": "Represents employee manager",
+                "Value": 237
+              },
+              {
+                "Name": "Forecasting",
+                "Description": "Represents forecasting",
+                "Value": 238
+              },
+              {
+                "Name": "Ledes",
+                "Description": "Represents gantt chart",
+                "Value": 239
+              },
+              {
+                "Name": "GanttChart",
+                "Description": "",
+                "Value": 240
+              },
+              {
+                "Name": "IntegrationSchedule",
+                "Description": "",
+                "Value": 241
+              },
+              {
+                "Name": "DepositClientLineItems",
+                "Description": "",
+                "Value": 242
+              },
+              {
+                "Name": "HrForm",
+                "Description": "",
+                "Value": 243
+              },
+              {
+                "Name": "ReviewTemplate",
+                "Description": "",
+                "Value": 244
+              },
+              {
+                "Name": "Question",
+                "Description": "",
+                "Value": 245
+              },
+              {
+                "Name": "QuestionType",
+                "Description": "",
+                "Value": 246
+              },
+              {
+                "Name": "Response",
+                "Description": "",
+                "Value": 247
+              },
+              {
+                "Name": "CrmLead",
+                "Description": "Represents leads",
+                "Value": 248
+              },
+              {
+                "Name": "Prospect",
+                "Description": "Represents prospects",
+                "Value": 249
+              },
+              {
+                "Name": "ProspectGroup",
+                "Description": "Represents prospect groups",
+                "Value": 250
+              },
+              {
+                "Name": "Opportunity",
+                "Description": "Represents opportunities",
+                "Value": 251
+              },
+              {
+                "Name": "CrmIndustry",
+                "Description": "Represents industries",
+                "Value": 252
+              },
+              {
+                "Name": "LeadSource",
+                "Description": "Represents lead sources",
+                "Value": 253
+              },
+              {
+                "Name": "Region",
+                "Description": "Represents regions",
+                "Value": 254
+              },
+              {
+                "Name": "CampaignType",
+                "Description": "Represents campaign types",
+                "Value": 255
+              },
+              {
+                "Name": "Proposal",
+                "Description": "Represents proposals",
+                "Value": 256
+              },
+              {
+                "Name": "ProposalTemplate",
+                "Description": "Represents proposal templates",
+                "Value": 257
+              },
+              {
+                "Name": "CommissionProfile",
+                "Description": "Represents commission profiles",
+                "Value": 258
+              },
+              {
+                "Name": "CommissionProfileDetail",
+                "Description": "Represents commission profile details",
+                "Value": 259
+              },
+              {
+                "Name": "EmailTemplate",
+                "Description": "Represents email templates",
+                "Value": 260
+              },
+              {
+                "Name": "CampaignStatus",
+                "Description": "Represents campaign status",
+                "Value": 261
+              },
+              {
+                "Name": "CommissionType",
+                "Description": "Represents commission type",
+                "Value": 262
+              },
+              {
+                "Name": "Competition",
+                "Description": "Represents competitions",
+                "Value": 263
+              },
+              {
+                "Name": "OpportunityStage",
+                "Description": "Represents opportunity stages",
+                "Value": 264
+              },
+              {
+                "Name": "Priority",
+                "Description": "Represents priorities",
+                "Value": 265
+              },
+              {
+                "Name": "Campaign",
+                "Description": "Represents campaigns",
+                "Value": 266
+              },
+              {
+                "Name": "CampaignRecipient",
+                "Description": "Represents campaign recipients",
+                "Value": 267
+              },
+              {
+                "Name": "Promotion",
+                "Description": "Represents promotions",
+                "Value": 268
+              },
+              {
+                "Name": "PromotionDetail",
+                "Description": "Represents promotion details",
+                "Value": 269
+              },
+              {
+                "Name": "OpportunityType",
+                "Description": "Represents opportunity types",
+                "Value": 270
+              },
+              {
+                "Name": "Source",
+                "Description": "Represents sources",
+                "Value": 271
+              },
+              {
+                "Name": "SalesGoal",
+                "Description": "Represents sales goals",
+                "Value": 272
+              },
+              {
+                "Name": "SalesGoalDetail",
+                "Description": "Represents sales goal details",
+                "Value": 273
+              },
+              {
+                "Name": "Reseller",
+                "Description": "",
+                "Value": 274
+              },
+              {
+                "Name": "CrmStatus",
+                "Description": "",
+                "Value": 275
+              },
+              {
+                "Name": "EmployeeBenefitUsageDocuments",
+                "Description": "",
+                "Value": 276
+              },
+              {
+                "Name": "EmployeeSalaryHistoryDocuments",
+                "Description": "",
+                "Value": 277
+              },
+              {
+                "Name": "IncidentType",
+                "Description": "",
+                "Value": 278
+              },
+              {
+                "Name": "Journal",
+                "Description": "",
+                "Value": 279
+              },
+              {
+                "Name": "JournalType",
+                "Description": "",
+                "Value": 280
+              },
+              {
+                "Name": "JournalStatus",
+                "Description": "",
+                "Value": 281
+              },
+              {
+                "Name": "ToDoType",
+                "Description": "",
+                "Value": 282
+              },
+              {
+                "Name": "LeadGroup",
+                "Description": "Represents lead groups",
+                "Value": 283
+              },
+              {
+                "Name": "FeeScheduleDocuments",
+                "Description": "Represents fee schedule documents",
+                "Value": 284
+              },
+              {
+                "Name": "Tags",
+                "Description": "",
+                "Value": 285
+              },
+              {
+                "Name": "BudgetDocuments",
+                "Description": "Represents budget documents",
+                "Value": 286
+              },
+              {
+                "Name": "EstimateDocuments",
+                "Description": "Represents estimate documents",
+                "Value": 287
+              },
+              {
+                "Name": "EmployeeReviewDocuments",
+                "Description": "",
+                "Value": 288
+              },
+              {
+                "Name": "MessageDocuments",
+                "Description": "",
+                "Value": 289
+              },
+              {
+                "Name": "Resources",
+                "Description": "",
+                "Value": 290
+              },
+              {
+                "Name": "OpportunityGroup",
+                "Description": "Represents opportunity groups",
+                "Value": 291
+              },
+              {
+                "Name": "Xero",
+                "Description": "",
+                "Value": 292
+              },
+              {
+                "Name": "AccountRight",
+                "Description": "",
+                "Value": 293
+              },
+              {
+                "Name": "EmployeeIncidentDocuments",
+                "Description": "",
+                "Value": 294
+              },
+              {
+                "Name": "EmployeeJournalDocuments",
+                "Description": "",
+                "Value": 295
+              },
+              {
+                "Name": "BillPaymentDetails",
+                "Description": "Represents bill payment details",
+                "Value": 296
+              },
+              {
+                "Name": "Agency",
+                "Description": "",
+                "Value": 297
+              },
+              {
+                "Name": "CompensationCode",
+                "Description": "",
+                "Value": 298
+              },
+              {
+                "Name": "JobPosition",
+                "Description": "",
+                "Value": 299
+              },
+              {
+                "Name": "Withholding",
+                "Description": "",
+                "Value": 300
+              },
+              {
+                "Name": "LeadCampaign",
+                "Description": "Represents lead campaign",
+                "Value": 301
+              },
+              {
+                "Name": "ProspectCampaign",
+                "Description": "Represents prospect campaign",
+                "Value": 302
+              },
+              {
+                "Name": "Quote",
+                "Description": "Represents quotes",
+                "Value": 303
+              },
+              {
+                "Name": "PaymentCategory",
+                "Description": "",
+                "Value": 304
+              },
+              {
+                "Name": "EmployeeBankInfo",
+                "Description": "",
+                "Value": 305
+              },
+              {
+                "Name": "EmployeeDependent",
+                "Description": "",
+                "Value": 306
+              },
+              {
+                "Name": "EmployeeRecurringPayment",
+                "Description": "",
+                "Value": 307
+              },
+              {
+                "Name": "EmployeeTax",
+                "Description": "",
+                "Value": 308
+              },
+              {
+                "Name": "EmployeeWithholding",
+                "Description": "",
+                "Value": 309
+              },
+              {
+                "Name": "PayCode",
+                "Description": "",
+                "Value": 310
+              },
+              {
+                "Name": "BalanceSheetWidget",
+                "Description": "",
+                "Value": 311
+              },
+              {
+                "Name": "ProfitAndLossWidget",
+                "Description": "",
+                "Value": 312
+              },
+              {
+                "Name": "AccountReconciliationWidget",
+                "Description": "",
+                "Value": 313
+              },
+              {
+                "Name": "EmployeePosition",
+                "Description": "",
+                "Value": 314
+              },
+              {
+                "Name": "FeeScheduleActivity",
+                "Description": "",
+                "Value": 315
+              },
+              {
+                "Name": "PurchaseOrderTransaction",
+                "Description": "",
+                "Value": 316
+              },
+              {
+                "Name": "BankFeedMatchedTransaction",
+                "Description": "",
+                "Value": 317
+              },
+              {
+                "Name": "EventDocuments",
+                "Description": "",
+                "Value": 318
+              },
+              {
+                "Name": "InvoiceDocuments",
+                "Description": "",
+                "Value": 319
+              },
+              {
+                "Name": "RFIDocuments",
+                "Description": "",
+                "Value": 320
+              },
+              {
+                "Name": "SubmittalDocuments",
+                "Description": "",
+                "Value": 321
+              },
+              {
+                "Name": "ToDoTaskDocuments",
+                "Description": "",
+                "Value": 322
+              },
+              {
+                "Name": "InvoiceReviewDocuments",
+                "Description": "",
+                "Value": 323
+              },
+              {
+                "Name": "PayrollTaxCode",
+                "Description": "",
+                "Value": 324
+              },
+              {
+                "Name": "PayrollEmployerTaxCode",
+                "Description": "",
+                "Value": 325
+              },
+              {
+                "Name": "WithholdingCategory",
+                "Description": "",
+                "Value": 326
+              },
+              {
+                "Name": "PayrollCycle",
+                "Description": "",
+                "Value": 327
+              },
+              {
+                "Name": "PayrollTimeExpense",
+                "Description": "",
+                "Value": 328
+              },
+              {
+                "Name": "PayrollTaxtype",
+                "Description": "",
+                "Value": 329
+              },
+              {
+                "Name": "DeviceInfo",
+                "Description": "",
+                "Value": 330
+              },
+              {
+                "Name": "DrawingDocuments",
+                "Description": "",
+                "Value": 331
+              },
+              {
+                "Name": "NoteDocuments",
+                "Description": "",
+                "Value": 332
+              },
+              {
+                "Name": "Incidents",
+                "Description": "",
+                "Value": 333
+              },
+              {
+                "Name": "EmployeeJournals",
+                "Description": "",
+                "Value": 334
+              },
+              {
+                "Name": "HrInformation",
+                "Description": "",
+                "Value": 335
+              },
+              {
+                "Name": "DropDown",
+                "Description": "",
+                "Value": 336
+              },
+              {
+                "Name": "ScreenFilter",
+                "Description": "",
+                "Value": 337
+              },
+              {
+                "Name": "PaymentService",
+                "Description": "",
+                "Value": 338
+              },
+              {
+                "Name": "QuoteActivity",
+                "Description": "Represents quote activities",
+                "Value": 339
+              },
+              {
+                "Name": "QuoteExpense",
+                "Description": "Represents quote expenses",
+                "Value": 340
+              },
+              {
+                "Name": "QuoteTemplate",
+                "Description": "Represents quote templates",
+                "Value": 341
+              },
+              {
+                "Name": "QuoteTemplateActivity",
+                "Description": "Represents quote template activities",
+                "Value": 342
+              },
+              {
+                "Name": "QuoteTemplateExpense",
+                "Description": "Represents quote template expenses",
+                "Value": 343
+              },
+              {
+                "Name": "GeneralJournalDocuments",
+                "Description": "Represents general journal documents",
+                "Value": 344
+              },
+              {
+                "Name": "DepositDocuments",
+                "Description": "Represents deposit documents",
+                "Value": 345
+              },
+              {
+                "Name": "EmployeeSecurity",
+                "Description": "",
+                "Value": 346
+              },
+              {
+                "Name": "VendorSecurity",
+                "Description": "",
+                "Value": 347
+              },
+              {
+                "Name": "DefaultScreen",
+                "Description": "",
+                "Value": 348
+              },
+              {
+                "Name": "ProspectPerformanceWidget",
+                "Description": "",
+                "Value": 349
+              },
+              {
+                "Name": "OpportunityPerformanceWidget",
+                "Description": "",
+                "Value": 350
+              },
+              {
+                "Name": "OpportunityDocuments",
+                "Description": "Represents opportunity documents",
+                "Value": 351
+              },
+              {
+                "Name": "CampaignDocuments",
+                "Description": "Represents campaign documents",
+                "Value": 352
+              },
+              {
+                "Name": "LeadDocuments",
+                "Description": "Represents lead documents",
+                "Value": 353
+              },
+              {
+                "Name": "ProspectDocuments",
+                "Description": "Represents prospect documents",
+                "Value": 354
+              },
+              {
+                "Name": "QuoteDocuments",
+                "Description": "Represents quote documents",
+                "Value": 355
+              },
+              {
+                "Name": "ProspectTODO",
+                "Description": "Represents prospect to-dos",
+                "Value": 356
+              },
+              {
+                "Name": "CampaignTODO",
+                "Description": "Represents campaign to-dos",
+                "Value": 357
+              },
+              {
+                "Name": "QuoteTemplateDocuments",
+                "Description": "Represents quote template documents",
+                "Value": 358
+              },
+              {
+                "Name": "ResourceLibrary",
+                "Description": "",
+                "Value": 359
+              },
+              {
+                "Name": "LeadTODO",
+                "Description": "Represents lead to-dos",
+                "Value": 360
+              },
+              {
+                "Name": "EmailHistory",
+                "Description": "",
+                "Value": 361
+              },
+              {
+                "Name": "FinancialBudget",
+                "Description": "",
+                "Value": 362
+              },
+              {
+                "Name": "FollowUp",
+                "Description": "Represents follow-ups",
+                "Value": 363
+              },
+              {
+                "Name": "LeadNotes",
+                "Description": "Represents lead notes",
+                "Value": 364
+              },
+              {
+                "Name": "ProspectNotes",
+                "Description": "Represents prospect notes",
+                "Value": 365
+              },
+              {
+                "Name": "OpportunityNotes",
+                "Description": "Represents opportunity notes",
+                "Value": 366
+              },
+              {
+                "Name": "ProposalNotes",
+                "Description": "Represents proposal notes",
+                "Value": 367
+              },
+              {
+                "Name": "CampaignNotes",
+                "Description": "Represents campaign notes",
+                "Value": 368
+              },
+              {
+                "Name": "InvoiceReviewTimeDetails",
+                "Description": "",
+                "Value": 369
+              },
+              {
+                "Name": "InvoiceReviewExpenseDetails",
+                "Description": "",
+                "Value": 370
+              },
+              {
+                "Name": "ClientTransactions",
+                "Description": "",
+                "Value": 371
+              },
+              {
+                "Name": "DepositDetail",
+                "Description": "",
+                "Value": 372
+              },
+              {
+                "Name": "TrustFundAccountJournal",
+                "Description": "",
+                "Value": 373
+              },
+              {
+                "Name": "VendorExpenseEntryDetail",
+                "Description": "",
+                "Value": 374
+              },
+              {
+                "Name": "TaskAllocationWidget",
+                "Description": "",
+                "Value": 375
+              },
+              {
+                "Name": "PayrollEmployee",
+                "Description": "",
+                "Value": 376
+              },
+              {
+                "Name": "PayrollWages",
+                "Description": "",
+                "Value": 377
+              },
+              {
+                "Name": "PayrollGroups",
+                "Description": "",
+                "Value": 378
+              },
+              {
+                "Name": "OnDemandPayCheck",
+                "Description": "",
+                "Value": 379
+              },
+              {
+                "Name": "PayrollTaxes",
+                "Description": "",
+                "Value": 380
+              },
+              {
+                "Name": "PayrollDeduction",
+                "Description": "",
+                "Value": 381
+              },
+              {
+                "Name": "Payroll",
+                "Description": "",
+                "Value": 382
+              },
+              {
+                "Name": "OpportunityToDo",
+                "Description": "Represents opportunity to-dos",
+                "Value": 383
+              },
+              {
+                "Name": "CheckDocument",
+                "Description": "",
+                "Value": 384
+              },
+              {
+                "Name": "CreditCardTransactionDocument",
+                "Description": "",
+                "Value": 385
+              },
+              {
+                "Name": "AgencyToDo",
+                "Description": "",
+                "Value": 386
+              },
+              {
+                "Name": "AgencyNotes",
+                "Description": "",
+                "Value": 387
+              },
+              {
+                "Name": "AgencyDocuments",
+                "Description": "",
+                "Value": 388
+              },
+              {
+                "Name": "ProspectContact",
+                "Description": "Represents prospect contacts",
+                "Value": 389
+              },
+              {
+                "Name": "Score",
+                "Description": "Represents scores",
+                "Value": 390
+              },
+              {
+                "Name": "NoteType",
+                "Description": "",
+                "Value": 391
+              },
+              {
+                "Name": "QuoteNotes",
+                "Description": "Represents quote notes",
+                "Value": 392
+              },
+              {
+                "Name": "FollowUpNotes",
+                "Description": "Represents follow-up notes",
+                "Value": 393
+              },
+              {
+                "Name": "EmployeePositionDetail",
+                "Description": "",
+                "Value": 394
+              },
+              {
+                "Name": "ProposalTODO",
+                "Description": "Represents proposal to-dos",
+                "Value": 395
+              },
+              {
+                "Name": "QuoteToDo",
+                "Description": "Represents quote to-dos",
+                "Value": 396
+              },
+              {
+                "Name": "EmployeePayItems",
+                "Description": "",
+                "Value": 397
+              },
+              {
+                "Name": "AgencyPayable",
+                "Description": "",
+                "Value": 398
+              },
+              {
+                "Name": "VendorWithholding",
+                "Description": "",
+                "Value": 399
+              },
+              {
+                "Name": "FundTransferDocuments",
+                "Description": "",
+                "Value": 400
+              },
+              {
+                "Name": "ChartOfAccountsDocuments",
+                "Description": "",
+                "Value": 401
+              },
+              {
+                "Name": "CRM",
+                "Description": "",
+                "Value": 402
+              },
+              {
+                "Name": "AccountReconciliationItem",
+                "Description": "",
+                "Value": 403
+              },
+              {
+                "Name": "VendorDependent",
+                "Description": "",
+                "Value": 404
+              },
+              {
+                "Name": "CompanyDocument",
+                "Description": "",
+                "Value": 405
+              },
+              {
+                "Name": "RetainerTransfer",
+                "Description": "",
+                "Value": 406
+              },
+              {
+                "Name": "VendorCreditDocuments",
+                "Description": "",
+                "Value": 407
+              },
+              {
+                "Name": "AgencyContact",
+                "Description": "",
+                "Value": 408
+              },
+              {
+                "Name": "CreditMemoDocuments",
+                "Description": "",
+                "Value": 409
+              },
+              {
+                "Name": "EmailWorkFlowOperation",
+                "Description": "",
+                "Value": 410
+              },
+              {
+                "Name": "ProjectControlActivity",
+                "Description": "",
+                "Value": 411
+              },
+              {
+                "Name": "ProjectControlExpense",
+                "Description": "",
+                "Value": 412
+              },
+              {
+                "Name": "ProjectControlTeamMembers",
+                "Description": "",
+                "Value": 413
+              },
+              {
+                "Name": "BackgroundTask",
+                "Description": "",
+                "Value": 414
+              },
+              {
+                "Name": "CreditMemoRefund",
+                "Description": "",
+                "Value": 415
+              },
+              {
+                "Name": "TrustFundRetainer",
+                "Description": "",
+                "Value": 416
+              },
+              {
+                "Name": "ProjectStructureContractAnalysis",
+                "Description": "",
+                "Value": 417
+              },
+              {
+                "Name": "ProjectStructureBudgetComparison",
+                "Description": "",
+                "Value": 418
+              },
+              {
+                "Name": "ReplyEmail",
+                "Description": "",
+                "Value": 419
+              },
+              {
+                "Name": "ForwardEmail",
+                "Description": "",
+                "Value": 420
+              },
+              {
+                "Name": "SalesForecast",
+                "Description": "",
+                "Value": 421
+              },
+              {
+                "Name": "SalesForecastDistributive",
+                "Description": "",
+                "Value": 422
+              },
+              {
+                "Name": "SalesForecastSummarized",
+                "Description": "",
+                "Value": 423
+              },
+              {
+                "Name": "SalesForecast_Opportunity",
+                "Description": "",
+                "Value": 424
+              },
+              {
+                "Name": "CSVMapping",
+                "Description": "",
+                "Value": 425
+              },
+              {
+                "Name": "Google",
+                "Description": "",
+                "Value": 426
+              },
+              {
+                "Name": "DocuSign",
+                "Description": "",
+                "Value": 427
+              },
+              {
+                "Name": "PayrollForms",
+                "Description": "",
+                "Value": 428
+              }
+            ]
+          },
+          "x-enumDetails": {
+            "Name": "ModuleNames",
+            "Values": [
+              {
+                "Name": "None",
+                "Description": "Represents any CORE module",
+                "Value": 0
+              },
+              {
+                "Name": "Activity",
+                "Description": "Represents the Activity",
+                "Value": 1
+              },
+              {
+                "Name": "BillingSchedule",
+                "Description": "Represents the Billing Schedule for projects",
+                "Value": 2
+              },
+              {
+                "Name": "ArchiveRestore",
+                "Description": "Represents Archive and Restore data",
+                "Value": 3
+              },
+              {
+                "Name": "BillingReview",
+                "Description": "Represents the Create Batch Invoice module",
+                "Value": 4
+              },
+              {
+                "Name": "Budget",
+                "Description": "Represents the Budgets for projects",
+                "Value": 5
+              },
+              {
+                "Name": "Client",
+                "Description": "Represents the Clients module",
+                "Value": 6
+              },
+              {
+                "Name": "Company",
+                "Description": "Represents the Company profile",
+                "Value": 7
+              },
+              {
+                "Name": "TimeEntry",
+                "Description": "Represents the Time Entries module",
+                "Value": 8
+              },
+              {
+                "Name": "Employee",
+                "Description": "Represents the Employees module",
+                "Value": 9
+              },
+              {
+                "Name": "ExpenseLog",
+                "Description": "Represents the Expense Entries module",
+                "Value": 10
+              },
+              {
+                "Name": "FeeSchedule",
+                "Description": "Represents the Fee Schedules services module",
+                "Value": 11
+              },
+              {
+                "Name": "FeeScheduleExp",
+                "Description": "Represents the Fee Schedules expenses module",
+                "Value": 12
+              },
+              {
+                "Name": "InvoiceReview",
+                "Description": "Represents the Invoices module",
+                "Value": 13
+              },
+              {
+                "Name": "Payment",
+                "Description": "Represents the Payments module",
+                "Value": 14
+              },
+              {
+                "Name": "Preference",
+                "Description": "Represents User Preferences",
+                "Value": 15
+              },
+              {
+                "Name": "Project",
+                "Description": "Represents the Projects module",
+                "Value": 16
+              },
+              {
+                "Name": "StandardReportsMenu",
+                "Description": "Represents the standard reports in CORE",
+                "Value": 17
+              },
+              {
+                "Name": "CustomReportsMenu",
+                "Description": "Represents the custom reports in CORE",
+                "Value": 18
+              },
+              {
+                "Name": "Reports",
+                "Description": "Represents the Reports module",
+                "Value": 19
+              },
+              {
+                "Name": "Settings",
+                "Description": "Represents Global Settings",
+                "Value": 20
+              },
+              {
+                "Name": "Expense",
+                "Description": "Represents the Expense Items module",
+                "Value": 21
+              },
+              {
+                "Name": "Utilities",
+                "Description": "Represents utilities",
+                "Value": 22
+              },
+              {
+                "Name": "Timer",
+                "Description": "Represents the stopwatch Timers",
+                "Value": 23
+              },
+              {
+                "Name": "Import",
+                "Description": "Represents the Import function",
+                "Value": 24
+              },
+              {
+                "Name": "Export",
+                "Description": "Represents the Export function",
+                "Value": 25
+              },
+              {
+                "Name": "Reminder",
+                "Description": "Represents the Reminders module",
+                "Value": 26
+              },
+              {
+                "Name": "Search",
+                "Description": "Represents Global Search",
+                "Value": 27
+              },
+              {
+                "Name": "Security",
+                "Description": "Represents Security Permissions",
+                "Value": 28
+              },
+              {
+                "Name": "Vendor",
+                "Description": "Represents the Vendors module",
+                "Value": 29
+              },
+              {
+                "Name": "CustomLabels",
+                "Description": "Represents the Custom Labels module",
+                "Value": 30
+              },
+              {
+                "Name": "ProjectControl",
+                "Description": "Represents the Project Assignments for employees, expenses and activities",
+                "Value": 31
+              },
+              {
+                "Name": "QuickBooks",
+                "Description": "Represents QuickBooks Online",
+                "Value": 32
+              },
+              {
+                "Name": "Estimate",
+                "Description": "Represents the Estimates for projects",
+                "Value": 33
+              },
+              {
+                "Name": "DocumentManagement",
+                "Description": "Represents the Documents module",
+                "Value": 34
+              },
+              {
+                "Name": "LogViewer",
+                "Description": "Represents the Log Viewer module",
+                "Value": 35
+              },
+              {
+                "Name": "CurrencyMultiplier",
+                "Description": "Represents the Currency Multiplier module",
+                "Value": 36
+              },
+              {
+                "Name": "Message",
+                "Description": "Represents the Messages module",
+                "Value": 37
+              },
+              {
+                "Name": "Terms",
+                "Description": "Represents the Terms for payments",
+                "Value": 38
+              },
+              {
+                "Name": "Retainer",
+                "Description": "Represents the Retainers module",
+                "Value": 39
+              },
+              {
+                "Name": "AutoComplete",
+                "Description": "Represents the Auto Complete function",
+                "Value": 40
+              },
+              {
+                "Name": "CreditMemo",
+                "Description": "Represents the Credit Memos module",
+                "Value": 41
+              },
+              {
+                "Name": "Note",
+                "Description": "Represents the Notes for vaious modules",
+                "Value": 42
+              },
+              {
+                "Name": "Navigator",
+                "Description": "Represents the navigator",
+                "Value": 43
+              },
+              {
+                "Name": "PurchaseOrder",
+                "Description": "Represents the Purchase Orders module",
+                "Value": 44
+              },
+              {
+                "Name": "ChartOfAccounts",
+                "Description": "Represents the Chart of Accounts module",
+                "Value": 45
+              },
+              {
+                "Name": "VendorBill",
+                "Description": "Represents the Vendor Bills module",
+                "Value": 46
+              },
+              {
+                "Name": "Dashboard",
+                "Description": "Represents the Dashboard module",
+                "Value": 47
+              },
+              {
+                "Name": "ProjectNoteCategory",
+                "Description": "Represents the Note Categories module",
+                "Value": 48
+              },
+              {
+                "Name": "PTO",
+                "Description": "Represents the Personal Time Off module",
+                "Value": 49
+              },
+              {
+                "Name": "Reviewer",
+                "Description": "Represents the Time and Expense Reviewer",
+                "Value": 50
+              },
+              {
+                "Name": "Assign",
+                "Description": "Represents assign",
+                "Value": 52
+              },
+              {
+                "Name": "RecurringSchedule",
+                "Description": "Represents Recurring Schedule",
+                "Value": 53
+              },
+              {
+                "Name": "Allocate",
+                "Description": "Represents the Allocation and Forecasting module",
+                "Value": 54
+              },
+              {
+                "Name": "ToDoTask",
+                "Description": "Represents the To-Do tasks",
+                "Value": 55
+              },
+              {
+                "Name": "WorkFlow",
+                "Description": "Represents the workflow",
+                "Value": 56
+              },
+              {
+                "Name": "Deposit",
+                "Description": "Represents the Deposits module",
+                "Value": 57
+              },
+              {
+                "Name": "BillPayment",
+                "Description": "Represents the Bill Payments module",
+                "Value": 58
+              },
+              {
+                "Name": "Check",
+                "Description": "Represents the Checks module",
+                "Value": 59
+              },
+              {
+                "Name": "FundTransfer",
+                "Description": "Represents the Fund Transfers module",
+                "Value": 60
+              },
+              {
+                "Name": "GeneralJournal",
+                "Description": "Represents the General Journal module",
+                "Value": 61
+              },
+              {
+                "Name": "AccountsPayable",
+                "Description": "Represents the accounts payable module",
+                "Value": 62
+              },
+              {
+                "Name": "AccountsReceivable",
+                "Description": "Represents the accounts receivable module",
+                "Value": 63
+              },
+              {
+                "Name": "AccountJournal",
+                "Description": "Represents the account register",
+                "Value": 64
+              },
+              {
+                "Name": "BankAccountJournal",
+                "Description": "Represents the bank account register",
+                "Value": 65
+              },
+              {
+                "Name": "CreditCardTransaction",
+                "Description": "Represents the credit card transaction",
+                "Value": 66
+              },
+              {
+                "Name": "CreditCardPayment",
+                "Description": "Represents credit card payment",
+                "Value": 67
+              },
+              {
+                "Name": "BillCredit",
+                "Description": "Represents the bill credit",
+                "Value": 68
+              },
+              {
+                "Name": "AP_PrintChecks",
+                "Description": "Represents the account payable Print Checks module",
+                "Value": 69
+              },
+              {
+                "Name": "AccountReconciliation",
+                "Description": "Represents the Account Reconciliation module",
+                "Value": 70
+              },
+              {
+                "Name": "ProjectCenter",
+                "Description": "Represents project center",
+                "Value": 71
+              },
+              {
+                "Name": "Collections",
+                "Description": "Represents the Invoice Collections module",
+                "Value": 72
+              },
+              {
+                "Name": "RecalculateOvertime",
+                "Description": "Represents the Overtime Calculator module",
+                "Value": 73
+              },
+              {
+                "Name": "EmployeeGroup",
+                "Description": "Represents the employee group",
+                "Value": 74
+              },
+              {
+                "Name": "EmployeeGroupDetail",
+                "Description": "Represents the employee group details",
+                "Value": 75
+              },
+              {
+                "Name": "Contact",
+                "Description": "Represents the client contact",
+                "Value": 76
+              },
+              {
+                "Name": "EmployeeControl",
+                "Description": "Represents the Employee Control module",
+                "Value": 77
+              },
+              {
+                "Name": "ManualInvoice",
+                "Description": "Represents the Manual Invoice module",
+                "Value": 78
+              },
+              {
+                "Name": "CustomList",
+                "Description": "Represents the Custom List module",
+                "Value": 79
+              },
+              {
+                "Name": "Group",
+                "Description": "Represents the group details",
+                "Value": 80
+              },
+              {
+                "Name": "CostPoolList",
+                "Description": "Represents the Cost Pools module",
+                "Value": 81
+              },
+              {
+                "Name": "VendorCredit",
+                "Description": "Represents the Vendor Credits module",
+                "Value": 82
+              },
+              {
+                "Name": "LinkedFiles",
+                "Description": "Represents the Documents module",
+                "Value": 83
+              },
+              {
+                "Name": "AccountsPayableRegistryJournal",
+                "Description": "Represents the accounts payable register",
+                "Value": 84
+              },
+              {
+                "Name": "AccountsReceivableRegistryJournal",
+                "Description": "Represents the accounts receivable register",
+                "Value": 85
+              },
+              {
+                "Name": "AccountRegistryJournal",
+                "Description": "Represents the Registers module",
+                "Value": 86
+              },
+              {
+                "Name": "Agent",
+                "Description": "Represents agent",
+                "Value": 87
+              },
+              {
+                "Name": "ReportSchedule",
+                "Description": "Represents the Schedule Reports module",
+                "Value": 88
+              },
+              {
+                "Name": "EmailTracking",
+                "Description": "Represents email tracking",
+                "Value": 89
+              },
+              {
+                "Name": "ExpenseMonitor",
+                "Description": "Represents expense monitor",
+                "Value": 90
+              },
+              {
+                "Name": "ReportScheduleDetail",
+                "Description": "Represents the Scheduled Reports group",
+                "Value": 91
+              },
+              {
+                "Name": "AlertBaseTable",
+                "Description": "Represents alert base table",
+                "Value": 92
+              },
+              {
+                "Name": "AlertDetails",
+                "Description": "Represents alert details",
+                "Value": 93
+              },
+              {
+                "Name": "Attachments",
+                "Description": "Represents the document attachments",
+                "Value": 94
+              },
+              {
+                "Name": "EnterCredit",
+                "Description": "Represents enter credit",
+                "Value": 95
+              },
+              {
+                "Name": "GlobalSettings",
+                "Description": "Represents the Global Settings",
+                "Value": 96
+              },
+              {
+                "Name": "Integration",
+                "Description": "Represents the data integration module",
+                "Value": 97
+              },
+              {
+                "Name": "MakeDeposits",
+                "Description": "Represents make deposits",
+                "Value": 98
+              },
+              {
+                "Name": "OTCalculator",
+                "Description": "Represents the Overtime Calculator module",
+                "Value": 99
+              },
+              {
+                "Name": "Report",
+                "Description": "Represents the Reports module",
+                "Value": 100
+              },
+              {
+                "Name": "BudgetActivity",
+                "Description": "Represents the Budgets service items",
+                "Value": 101
+              },
+              {
+                "Name": "BudgetExpense",
+                "Description": "Represents the Budgets expense items",
+                "Value": 102
+              },
+              {
+                "Name": "BillingScheduleDetail",
+                "Description": "Represents the Billing Schedule details",
+                "Value": 103
+              },
+              {
+                "Name": "ReviewSection",
+                "Description": "Represents review section",
+                "Value": 104
+              },
+              {
+                "Name": "Benefit",
+                "Description": "Represents the Benefits module",
+                "Value": 105
+              },
+              {
+                "Name": "NoteStatus",
+                "Description": "Represents note status",
+                "Value": 106
+              },
+              {
+                "Name": "NoteCategory",
+                "Description": "Represents the Note Categories module",
+                "Value": 107
+              },
+              {
+                "Name": "EmployeePayroll",
+                "Description": "Represents employee payroll",
+                "Value": 108
+              },
+              {
+                "Name": "EmployeeReview",
+                "Description": "Represents employee review",
+                "Value": 109
+              },
+              {
+                "Name": "EmployeeIncident",
+                "Description": "Represents employee incident",
+                "Value": 110
+              },
+              {
+                "Name": "EmployeeSalaryHistory",
+                "Description": "Represents the Salary History module",
+                "Value": 111
+              },
+              {
+                "Name": "EmployeeBenefit",
+                "Description": "Represents the Assign Benefit module",
+                "Value": 112
+              },
+              {
+                "Name": "EmployeeBenefitUsage",
+                "Description": "Represents the Benefit Usage module",
+                "Value": 113
+              },
+              {
+                "Name": "EmployeeTermination",
+                "Description": "Represents employee termination",
+                "Value": 114
+              },
+              {
+                "Name": "NotApplicable",
+                "Description": "Represents not applicable",
+                "Value": 115
+              },
+              {
+                "Name": "Drawing",
+                "Description": "Represents the Drawings module",
+                "Value": 116
+              },
+              {
+                "Name": "RFI",
+                "Description": "Represents the Requests for Information module",
+                "Value": 117
+              },
+              {
+                "Name": "Submittal",
+                "Description": "Represents the Submittals module",
+                "Value": 118
+              },
+              {
+                "Name": "ValueLists",
+                "Description": "Represents value lists",
+                "Value": 120
+              },
+              {
+                "Name": "SkillTable",
+                "Description": "Represents skill table",
+                "Value": 123
+              },
+              {
+                "Name": "SkillAssignment",
+                "Description": "Represents skill assignment",
+                "Value": 124
+              },
+              {
+                "Name": "Event",
+                "Description": "Represents event",
+                "Value": 125
+              },
+              {
+                "Name": "MemorizeReports",
+                "Description": "Represents the Memorize Reports function",
+                "Value": 126
+              },
+              {
+                "Name": "EventAttendee",
+                "Description": "Represents the Event Attendee option",
+                "Value": 127
+              },
+              {
+                "Name": "EventType",
+                "Description": "Represents event type",
+                "Value": 128
+              },
+              {
+                "Name": "CustomField",
+                "Description": "Represents the Custom Fields module",
+                "Value": 129
+              },
+              {
+                "Name": "ModelCustomField",
+                "Description": "Represents model custom field",
+                "Value": 130
+              },
+              {
+                "Name": "EntityCustomField",
+                "Description": "Represents entity custom field",
+                "Value": 131
+              },
+              {
+                "Name": "ThirdPartySetting",
+                "Description": "Represents third party setting",
+                "Value": 132
+              },
+              {
+                "Name": "ClassList",
+                "Description": "Represents class list",
+                "Value": 133
+              },
+              {
+                "Name": "ColumnChooser",
+                "Description": "Represents column chooser",
+                "Value": 134
+              },
+              {
+                "Name": "ColumnChooserDetail",
+                "Description": "Represents column chooser detail",
+                "Value": 135
+              },
+              {
+                "Name": "VendorGroup",
+                "Description": "Represents vendor group",
+                "Value": 136
+              },
+              {
+                "Name": "ClientGroup",
+                "Description": "Represents client group",
+                "Value": 137
+              },
+              {
+                "Name": "ProjectGroup",
+                "Description": "Represents project group",
+                "Value": 138
+              },
+              {
+                "Name": "ActivityGroup",
+                "Description": "Represents activity group",
+                "Value": 139
+              },
+              {
+                "Name": "ExpenseGroup",
+                "Description": "Represents expense group",
+                "Value": 140
+              },
+              {
+                "Name": "CommunicationTypes",
+                "Description": "Represents communication types",
+                "Value": 141
+              },
+              {
+                "Name": "ContactGroup",
+                "Description": "Represents contact group",
+                "Value": 142
+              },
+              {
+                "Name": "General",
+                "Description": "Represents general",
+                "Value": 143
+              },
+              {
+                "Name": "EventRecurrencePattern",
+                "Description": "Represents event recurrence pattern",
+                "Value": 144
+              },
+              {
+                "Name": "SubmittalStatusHistory",
+                "Description": "Represents submittal status history",
+                "Value": 145
+              },
+              {
+                "Name": "ProjectTemplate",
+                "Description": "Represents project template",
+                "Value": 146
+              },
+              {
+                "Name": "MonitorProfile",
+                "Description": "Represents monitor profile",
+                "Value": 147
+              },
+              {
+                "Name": "BankFeed",
+                "Description": "Represents bank feed",
+                "Value": 148
+              },
+              {
+                "Name": "ClientContact",
+                "Description": "Represents client contact",
+                "Value": 149
+              },
+              {
+                "Name": "ClientNotes",
+                "Description": "Represents client notes",
+                "Value": 150
+              },
+              {
+                "Name": "ClientToDos",
+                "Description": "Represents client To-Do",
+                "Value": 151
+              },
+              {
+                "Name": "EmployeeContact",
+                "Description": "Represents employee contact",
+                "Value": 152
+              },
+              {
+                "Name": "EmployeeNotes",
+                "Description": "Represents employee notes",
+                "Value": 153
+              },
+              {
+                "Name": "EmployeeToDo",
+                "Description": "Represents employee To-Do",
+                "Value": 154
+              },
+              {
+                "Name": "ProjectNotes",
+                "Description": "Represents project notes",
+                "Value": 155
+              },
+              {
+                "Name": "ProjectToDo",
+                "Description": "Represents project To-Do",
+                "Value": 156
+              },
+              {
+                "Name": "VendorContact",
+                "Description": "Represents vendor contact",
+                "Value": 157
+              },
+              {
+                "Name": "VendorNotes",
+                "Description": "Represents vendor notes",
+                "Value": 158
+              },
+              {
+                "Name": "VendorToDo",
+                "Description": "Represents vendor To-Do",
+                "Value": 159
+              },
+              {
+                "Name": "EmployeeDocuments",
+                "Description": "Represents employee documents",
+                "Value": 160
+              },
+              {
+                "Name": "VendorDocuments",
+                "Description": "Represents vendor documents",
+                "Value": 161
+              },
+              {
+                "Name": "ProjectDocuments",
+                "Description": "Represents project documents",
+                "Value": 162
+              },
+              {
+                "Name": "ClientDocuments",
+                "Description": "Represents client documents",
+                "Value": 163
+              },
+              {
+                "Name": "STC",
+                "Description": "Represents Time Card",
+                "Value": 164
+              },
+              {
+                "Name": "Statement",
+                "Description": "Represents statement",
+                "Value": 165
+              },
+              {
+                "Name": "EstimateExpense",
+                "Description": "Represents estimate expense",
+                "Value": 166
+              },
+              {
+                "Name": "RecurringCheck",
+                "Description": "Represents recurring checks",
+                "Value": 167
+              },
+              {
+                "Name": "RecurringBill",
+                "Description": "Represents recurring bills",
+                "Value": 168
+              },
+              {
+                "Name": "Account",
+                "Description": "Represents account",
+                "Value": 169
+              },
+              {
+                "Name": "ReceiveItems",
+                "Description": "Represents receive items",
+                "Value": 170
+              },
+              {
+                "Name": "Visit",
+                "Description": "Represents visit",
+                "Value": 171
+              },
+              {
+                "Name": "Favourite",
+                "Description": "Represents favourite",
+                "Value": 172
+              },
+              {
+                "Name": "RecurringInvoice",
+                "Description": "Represents recurring invoices",
+                "Value": 173
+              },
+              {
+                "Name": "ActivityDocuments",
+                "Description": "Represents activity documents",
+                "Value": 174
+              },
+              {
+                "Name": "ExpenseDocuments",
+                "Description": "Represents expense documents",
+                "Value": 175
+              },
+              {
+                "Name": "TimeEntryDocuments",
+                "Description": "Represents time entry documents",
+                "Value": 176
+              },
+              {
+                "Name": "ExpenseEntryDocuments",
+                "Description": "Represents expense entry documents",
+                "Value": 177
+              },
+              {
+                "Name": "PTODocuments",
+                "Description": "Represents personal time off documents",
+                "Value": 178
+              },
+              {
+                "Name": "VendorBillsDocuments",
+                "Description": "Represents vendor bills documents",
+                "Value": 179
+              },
+              {
+                "Name": "PaymentDocuments",
+                "Description": "Represents payment documents",
+                "Value": 180
+              },
+              {
+                "Name": "PurchaseOrderDocuments",
+                "Description": "Represents purchase order documents",
+                "Value": 181
+              },
+              {
+                "Name": "AccountQuickReport",
+                "Description": "Represents account quick report",
+                "Value": 182
+              },
+              {
+                "Name": "AccountQuickReportCash",
+                "Description": "Represents account quick report cash",
+                "Value": 183
+              },
+              {
+                "Name": "UndepositAccountRegister",
+                "Description": "Represents undeposit account register",
+                "Value": 184
+              },
+              {
+                "Name": "MSTAccountRegister",
+                "Description": "Represents MST account register",
+                "Value": 185
+              },
+              {
+                "Name": "METAccountRegister",
+                "Description": "Represents MET account register",
+                "Value": 186
+              },
+              {
+                "Name": "ServiceTaxRegister",
+                "Description": "Represents service tax register",
+                "Value": 187
+              },
+              {
+                "Name": "ExpenseTaxRegister",
+                "Description": "Represents expense tax register",
+                "Value": 188
+              },
+              {
+                "Name": "PayrollRegister",
+                "Description": "Represents payroll register",
+                "Value": 189
+              },
+              {
+                "Name": "OpeningBalanceRegister",
+                "Description": "Represents opening balance register",
+                "Value": 190
+              },
+              {
+                "Name": "RetainerRegister",
+                "Description": "Represents retainer register",
+                "Value": 191
+              },
+              {
+                "Name": "LegacyPaymentRegister",
+                "Description": "Represents legacy payment register",
+                "Value": 192
+              },
+              {
+                "Name": "Forcasting",
+                "Description": "Represents forcasting",
+                "Value": 193
+              },
+              {
+                "Name": "FeedRule",
+                "Description": "Represents feed rule",
+                "Value": 194
+              },
+              {
+                "Name": "FeedRuleSpent",
+                "Description": "Represents feed rule spent",
+                "Value": 195
+              },
+              {
+                "Name": "FeedRuleReceived",
+                "Description": "Represents feed rule received",
+                "Value": 196
+              },
+              {
+                "Name": "ListWidgets",
+                "Description": "Represents list widgets",
+                "Value": 197
+              },
+              {
+                "Name": "GraphWidgets",
+                "Description": "Represents graph widgets",
+                "Value": 198
+              },
+              {
+                "Name": "FutureTimePeriods",
+                "Description": "Represents future time periods",
+                "Value": 199
+              },
+              {
+                "Name": "EmployeeReviewDetail",
+                "Description": "Represents employee review detail",
+                "Value": 200
+              },
+              {
+                "Name": "Image",
+                "Description": "Represents image",
+                "Value": 201
+              },
+              {
+                "Name": "InvoiceTemplate",
+                "Description": "Represents invoice template",
+                "Value": 202
+              },
+              {
+                "Name": "Audit",
+                "Description": "Represents audit trail",
+                "Value": 203
+              },
+              {
+                "Name": "ManageSubscriptions",
+                "Description": "Represents manager subscriptions",
+                "Value": 204
+              },
+              {
+                "Name": "ManageUsers",
+                "Description": "Represents manager users",
+                "Value": 205
+              },
+              {
+                "Name": "ManageCompanies",
+                "Description": "Represents manage companies",
+                "Value": 206
+              },
+              {
+                "Name": "EstimateActivity",
+                "Description": "Represents estimate activity",
+                "Value": 207
+              },
+              {
+                "Name": "TaskAllocationProject",
+                "Description": "Represents task allocation project",
+                "Value": 208
+              },
+              {
+                "Name": "TaskAllocationEmployee",
+                "Description": "Represents task allocation employee",
+                "Value": 209
+              },
+              {
+                "Name": "DistributiveEmployeeMonthly",
+                "Description": "Represents forcasting allocation employee monthly",
+                "Value": 210
+              },
+              {
+                "Name": "DistributiveEmployeeWeekly",
+                "Description": "Represents forcasting allocation employee weekly",
+                "Value": 211
+              },
+              {
+                "Name": "DistributiveProjectMonthly",
+                "Description": "Represents forcasting allocation project monthly",
+                "Value": 212
+              },
+              {
+                "Name": "DistributiveProjectWeekly",
+                "Description": "Represents forcasting allocation project weekly",
+                "Value": 213
+              },
+              {
+                "Name": "SmartEmployeeMonthly",
+                "Description": "Represents forcasting allocation smart employee monthly",
+                "Value": 214
+              },
+              {
+                "Name": "SmartEmployeeWeekly",
+                "Description": "Represents forcasting allocation- smart employee weekly",
+                "Value": 215
+              },
+              {
+                "Name": "SmartProjectMonthly",
+                "Description": "Represents forcasting allocation-smart project monthly",
+                "Value": 216
+              },
+              {
+                "Name": "SmartProjectWeekly",
+                "Description": "Represents forcasting allocation-smart project weekly",
+                "Value": 217
+              },
+              {
+                "Name": "StartWeekEmployeeMonthly",
+                "Description": "Represents forcasting allocation-start week employee monthly",
+                "Value": 218
+              },
+              {
+                "Name": "StartWeekEmployeeWeekly",
+                "Description": "Represents forcasting allocation-start week emplyee weekly",
+                "Value": 219
+              },
+              {
+                "Name": "StartWeekProjectMonthly",
+                "Description": "Represents forcasting allocation-start week project monthly",
+                "Value": 220
+              },
+              {
+                "Name": "StartWeekProjectWeekly",
+                "Description": "Represents forcasting allocation-start week project weekly",
+                "Value": 221
+              },
+              {
+                "Name": "Address",
+                "Description": "Represents address",
+                "Value": 222
+              },
+              {
+                "Name": "Item",
+                "Description": "Represents item (Activity/Expense)",
+                "Value": 223
+              },
+              {
+                "Name": "Notification",
+                "Description": "Represents notification",
+                "Value": 224
+              },
+              {
+                "Name": "Performance",
+                "Description": "Represents performance filters",
+                "Value": 225
+              },
+              {
+                "Name": "Reimbursable",
+                "Description": "Represents reimbursable expense",
+                "Value": 226
+              },
+              {
+                "Name": "RetainedEarning",
+                "Description": "Represents retained earning",
+                "Value": 227
+              },
+              {
+                "Name": "Register",
+                "Description": "Represents register",
+                "Value": 228
+              },
+              {
+                "Name": "ConnectedBank",
+                "Description": "Represents bank feed",
+                "Value": 229
+              },
+              {
+                "Name": "ActivityExpenseGroup",
+                "Description": "Represents activity expense group",
+                "Value": 230
+              },
+              {
+                "Name": "FinancialReports",
+                "Description": "Represents financial reports",
+                "Value": 231
+              },
+              {
+                "Name": "TimeEntryDetail",
+                "Description": "Represents time entry detail",
+                "Value": 232
+              },
+              {
+                "Name": "ExpenseEntryDetail",
+                "Description": "Represents expense entry detail",
+                "Value": 233
+              },
+              {
+                "Name": "ManualInvoiceTimeDetail",
+                "Description": "Represents manual invoice time detail",
+                "Value": 234
+              },
+              {
+                "Name": "ManualInvoiceExpenseDetail",
+                "Description": "Represents manual invoice expense detail",
+                "Value": 235
+              },
+              {
+                "Name": "FeedRuleAmount",
+                "Description": "Represents feed rule amount",
+                "Value": 236
+              },
+              {
+                "Name": "EmployeeManager",
+                "Description": "Represents employee manager",
+                "Value": 237
+              },
+              {
+                "Name": "Forecasting",
+                "Description": "Represents forecasting",
+                "Value": 238
+              },
+              {
+                "Name": "Ledes",
+                "Description": "Represents gantt chart",
+                "Value": 239
+              },
+              {
+                "Name": "GanttChart",
+                "Description": "",
+                "Value": 240
+              },
+              {
+                "Name": "IntegrationSchedule",
+                "Description": "",
+                "Value": 241
+              },
+              {
+                "Name": "DepositClientLineItems",
+                "Description": "",
+                "Value": 242
+              },
+              {
+                "Name": "HrForm",
+                "Description": "",
+                "Value": 243
+              },
+              {
+                "Name": "ReviewTemplate",
+                "Description": "",
+                "Value": 244
+              },
+              {
+                "Name": "Question",
+                "Description": "",
+                "Value": 245
+              },
+              {
+                "Name": "QuestionType",
+                "Description": "",
+                "Value": 246
+              },
+              {
+                "Name": "Response",
+                "Description": "",
+                "Value": 247
+              },
+              {
+                "Name": "CrmLead",
+                "Description": "Represents leads",
+                "Value": 248
+              },
+              {
+                "Name": "Prospect",
+                "Description": "Represents prospects",
+                "Value": 249
+              },
+              {
+                "Name": "ProspectGroup",
+                "Description": "Represents prospect groups",
+                "Value": 250
+              },
+              {
+                "Name": "Opportunity",
+                "Description": "Represents opportunities",
+                "Value": 251
+              },
+              {
+                "Name": "CrmIndustry",
+                "Description": "Represents industries",
+                "Value": 252
+              },
+              {
+                "Name": "LeadSource",
+                "Description": "Represents lead sources",
+                "Value": 253
+              },
+              {
+                "Name": "Region",
+                "Description": "Represents regions",
+                "Value": 254
+              },
+              {
+                "Name": "CampaignType",
+                "Description": "Represents campaign types",
+                "Value": 255
+              },
+              {
+                "Name": "Proposal",
+                "Description": "Represents proposals",
+                "Value": 256
+              },
+              {
+                "Name": "ProposalTemplate",
+                "Description": "Represents proposal templates",
+                "Value": 257
+              },
+              {
+                "Name": "CommissionProfile",
+                "Description": "Represents commission profiles",
+                "Value": 258
+              },
+              {
+                "Name": "CommissionProfileDetail",
+                "Description": "Represents commission profile details",
+                "Value": 259
+              },
+              {
+                "Name": "EmailTemplate",
+                "Description": "Represents email templates",
+                "Value": 260
+              },
+              {
+                "Name": "CampaignStatus",
+                "Description": "Represents campaign status",
+                "Value": 261
+              },
+              {
+                "Name": "CommissionType",
+                "Description": "Represents commission type",
+                "Value": 262
+              },
+              {
+                "Name": "Competition",
+                "Description": "Represents competitions",
+                "Value": 263
+              },
+              {
+                "Name": "OpportunityStage",
+                "Description": "Represents opportunity stages",
+                "Value": 264
+              },
+              {
+                "Name": "Priority",
+                "Description": "Represents priorities",
+                "Value": 265
+              },
+              {
+                "Name": "Campaign",
+                "Description": "Represents campaigns",
+                "Value": 266
+              },
+              {
+                "Name": "CampaignRecipient",
+                "Description": "Represents campaign recipients",
+                "Value": 267
+              },
+              {
+                "Name": "Promotion",
+                "Description": "Represents promotions",
+                "Value": 268
+              },
+              {
+                "Name": "PromotionDetail",
+                "Description": "Represents promotion details",
+                "Value": 269
+              },
+              {
+                "Name": "OpportunityType",
+                "Description": "Represents opportunity types",
+                "Value": 270
+              },
+              {
+                "Name": "Source",
+                "Description": "Represents sources",
+                "Value": 271
+              },
+              {
+                "Name": "SalesGoal",
+                "Description": "Represents sales goals",
+                "Value": 272
+              },
+              {
+                "Name": "SalesGoalDetail",
+                "Description": "Represents sales goal details",
+                "Value": 273
+              },
+              {
+                "Name": "Reseller",
+                "Description": "",
+                "Value": 274
+              },
+              {
+                "Name": "CrmStatus",
+                "Description": "",
+                "Value": 275
+              },
+              {
+                "Name": "EmployeeBenefitUsageDocuments",
+                "Description": "",
+                "Value": 276
+              },
+              {
+                "Name": "EmployeeSalaryHistoryDocuments",
+                "Description": "",
+                "Value": 277
+              },
+              {
+                "Name": "IncidentType",
+                "Description": "",
+                "Value": 278
+              },
+              {
+                "Name": "Journal",
+                "Description": "",
+                "Value": 279
+              },
+              {
+                "Name": "JournalType",
+                "Description": "",
+                "Value": 280
+              },
+              {
+                "Name": "JournalStatus",
+                "Description": "",
+                "Value": 281
+              },
+              {
+                "Name": "ToDoType",
+                "Description": "",
+                "Value": 282
+              },
+              {
+                "Name": "LeadGroup",
+                "Description": "Represents lead groups",
+                "Value": 283
+              },
+              {
+                "Name": "FeeScheduleDocuments",
+                "Description": "Represents fee schedule documents",
+                "Value": 284
+              },
+              {
+                "Name": "Tags",
+                "Description": "",
+                "Value": 285
+              },
+              {
+                "Name": "BudgetDocuments",
+                "Description": "Represents budget documents",
+                "Value": 286
+              },
+              {
+                "Name": "EstimateDocuments",
+                "Description": "Represents estimate documents",
+                "Value": 287
+              },
+              {
+                "Name": "EmployeeReviewDocuments",
+                "Description": "",
+                "Value": 288
+              },
+              {
+                "Name": "MessageDocuments",
+                "Description": "",
+                "Value": 289
+              },
+              {
+                "Name": "Resources",
+                "Description": "",
+                "Value": 290
+              },
+              {
+                "Name": "OpportunityGroup",
+                "Description": "Represents opportunity groups",
+                "Value": 291
+              },
+              {
+                "Name": "Xero",
+                "Description": "",
+                "Value": 292
+              },
+              {
+                "Name": "AccountRight",
+                "Description": "",
+                "Value": 293
+              },
+              {
+                "Name": "EmployeeIncidentDocuments",
+                "Description": "",
+                "Value": 294
+              },
+              {
+                "Name": "EmployeeJournalDocuments",
+                "Description": "",
+                "Value": 295
+              },
+              {
+                "Name": "BillPaymentDetails",
+                "Description": "Represents bill payment details",
+                "Value": 296
+              },
+              {
+                "Name": "Agency",
+                "Description": "",
+                "Value": 297
+              },
+              {
+                "Name": "CompensationCode",
+                "Description": "",
+                "Value": 298
+              },
+              {
+                "Name": "JobPosition",
+                "Description": "",
+                "Value": 299
+              },
+              {
+                "Name": "Withholding",
+                "Description": "",
+                "Value": 300
+              },
+              {
+                "Name": "LeadCampaign",
+                "Description": "Represents lead campaign",
+                "Value": 301
+              },
+              {
+                "Name": "ProspectCampaign",
+                "Description": "Represents prospect campaign",
+                "Value": 302
+              },
+              {
+                "Name": "Quote",
+                "Description": "Represents quotes",
+                "Value": 303
+              },
+              {
+                "Name": "PaymentCategory",
+                "Description": "",
+                "Value": 304
+              },
+              {
+                "Name": "EmployeeBankInfo",
+                "Description": "",
+                "Value": 305
+              },
+              {
+                "Name": "EmployeeDependent",
+                "Description": "",
+                "Value": 306
+              },
+              {
+                "Name": "EmployeeRecurringPayment",
+                "Description": "",
+                "Value": 307
+              },
+              {
+                "Name": "EmployeeTax",
+                "Description": "",
+                "Value": 308
+              },
+              {
+                "Name": "EmployeeWithholding",
+                "Description": "",
+                "Value": 309
+              },
+              {
+                "Name": "PayCode",
+                "Description": "",
+                "Value": 310
+              },
+              {
+                "Name": "BalanceSheetWidget",
+                "Description": "",
+                "Value": 311
+              },
+              {
+                "Name": "ProfitAndLossWidget",
+                "Description": "",
+                "Value": 312
+              },
+              {
+                "Name": "AccountReconciliationWidget",
+                "Description": "",
+                "Value": 313
+              },
+              {
+                "Name": "EmployeePosition",
+                "Description": "",
+                "Value": 314
+              },
+              {
+                "Name": "FeeScheduleActivity",
+                "Description": "",
+                "Value": 315
+              },
+              {
+                "Name": "PurchaseOrderTransaction",
+                "Description": "",
+                "Value": 316
+              },
+              {
+                "Name": "BankFeedMatchedTransaction",
+                "Description": "",
+                "Value": 317
+              },
+              {
+                "Name": "EventDocuments",
+                "Description": "",
+                "Value": 318
+              },
+              {
+                "Name": "InvoiceDocuments",
+                "Description": "",
+                "Value": 319
+              },
+              {
+                "Name": "RFIDocuments",
+                "Description": "",
+                "Value": 320
+              },
+              {
+                "Name": "SubmittalDocuments",
+                "Description": "",
+                "Value": 321
+              },
+              {
+                "Name": "ToDoTaskDocuments",
+                "Description": "",
+                "Value": 322
+              },
+              {
+                "Name": "InvoiceReviewDocuments",
+                "Description": "",
+                "Value": 323
+              },
+              {
+                "Name": "PayrollTaxCode",
+                "Description": "",
+                "Value": 324
+              },
+              {
+                "Name": "PayrollEmployerTaxCode",
+                "Description": "",
+                "Value": 325
+              },
+              {
+                "Name": "WithholdingCategory",
+                "Description": "",
+                "Value": 326
+              },
+              {
+                "Name": "PayrollCycle",
+                "Description": "",
+                "Value": 327
+              },
+              {
+                "Name": "PayrollTimeExpense",
+                "Description": "",
+                "Value": 328
+              },
+              {
+                "Name": "PayrollTaxtype",
+                "Description": "",
+                "Value": 329
+              },
+              {
+                "Name": "DeviceInfo",
+                "Description": "",
+                "Value": 330
+              },
+              {
+                "Name": "DrawingDocuments",
+                "Description": "",
+                "Value": 331
+              },
+              {
+                "Name": "NoteDocuments",
+                "Description": "",
+                "Value": 332
+              },
+              {
+                "Name": "Incidents",
+                "Description": "",
+                "Value": 333
+              },
+              {
+                "Name": "EmployeeJournals",
+                "Description": "",
+                "Value": 334
+              },
+              {
+                "Name": "HrInformation",
+                "Description": "",
+                "Value": 335
+              },
+              {
+                "Name": "DropDown",
+                "Description": "",
+                "Value": 336
+              },
+              {
+                "Name": "ScreenFilter",
+                "Description": "",
+                "Value": 337
+              },
+              {
+                "Name": "PaymentService",
+                "Description": "",
+                "Value": 338
+              },
+              {
+                "Name": "QuoteActivity",
+                "Description": "Represents quote activities",
+                "Value": 339
+              },
+              {
+                "Name": "QuoteExpense",
+                "Description": "Represents quote expenses",
+                "Value": 340
+              },
+              {
+                "Name": "QuoteTemplate",
+                "Description": "Represents quote templates",
+                "Value": 341
+              },
+              {
+                "Name": "QuoteTemplateActivity",
+                "Description": "Represents quote template activities",
+                "Value": 342
+              },
+              {
+                "Name": "QuoteTemplateExpense",
+                "Description": "Represents quote template expenses",
+                "Value": 343
+              },
+              {
+                "Name": "GeneralJournalDocuments",
+                "Description": "Represents general journal documents",
+                "Value": 344
+              },
+              {
+                "Name": "DepositDocuments",
+                "Description": "Represents deposit documents",
+                "Value": 345
+              },
+              {
+                "Name": "EmployeeSecurity",
+                "Description": "",
+                "Value": 346
+              },
+              {
+                "Name": "VendorSecurity",
+                "Description": "",
+                "Value": 347
+              },
+              {
+                "Name": "DefaultScreen",
+                "Description": "",
+                "Value": 348
+              },
+              {
+                "Name": "ProspectPerformanceWidget",
+                "Description": "",
+                "Value": 349
+              },
+              {
+                "Name": "OpportunityPerformanceWidget",
+                "Description": "",
+                "Value": 350
+              },
+              {
+                "Name": "OpportunityDocuments",
+                "Description": "Represents opportunity documents",
+                "Value": 351
+              },
+              {
+                "Name": "CampaignDocuments",
+                "Description": "Represents campaign documents",
+                "Value": 352
+              },
+              {
+                "Name": "LeadDocuments",
+                "Description": "Represents lead documents",
+                "Value": 353
+              },
+              {
+                "Name": "ProspectDocuments",
+                "Description": "Represents prospect documents",
+                "Value": 354
+              },
+              {
+                "Name": "QuoteDocuments",
+                "Description": "Represents quote documents",
+                "Value": 355
+              },
+              {
+                "Name": "ProspectTODO",
+                "Description": "Represents prospect to-dos",
+                "Value": 356
+              },
+              {
+                "Name": "CampaignTODO",
+                "Description": "Represents campaign to-dos",
+                "Value": 357
+              },
+              {
+                "Name": "QuoteTemplateDocuments",
+                "Description": "Represents quote template documents",
+                "Value": 358
+              },
+              {
+                "Name": "ResourceLibrary",
+                "Description": "",
+                "Value": 359
+              },
+              {
+                "Name": "LeadTODO",
+                "Description": "Represents lead to-dos",
+                "Value": 360
+              },
+              {
+                "Name": "EmailHistory",
+                "Description": "",
+                "Value": 361
+              },
+              {
+                "Name": "FinancialBudget",
+                "Description": "",
+                "Value": 362
+              },
+              {
+                "Name": "FollowUp",
+                "Description": "Represents follow-ups",
+                "Value": 363
+              },
+              {
+                "Name": "LeadNotes",
+                "Description": "Represents lead notes",
+                "Value": 364
+              },
+              {
+                "Name": "ProspectNotes",
+                "Description": "Represents prospect notes",
+                "Value": 365
+              },
+              {
+                "Name": "OpportunityNotes",
+                "Description": "Represents opportunity notes",
+                "Value": 366
+              },
+              {
+                "Name": "ProposalNotes",
+                "Description": "Represents proposal notes",
+                "Value": 367
+              },
+              {
+                "Name": "CampaignNotes",
+                "Description": "Represents campaign notes",
+                "Value": 368
+              },
+              {
+                "Name": "InvoiceReviewTimeDetails",
+                "Description": "",
+                "Value": 369
+              },
+              {
+                "Name": "InvoiceReviewExpenseDetails",
+                "Description": "",
+                "Value": 370
+              },
+              {
+                "Name": "ClientTransactions",
+                "Description": "",
+                "Value": 371
+              },
+              {
+                "Name": "DepositDetail",
+                "Description": "",
+                "Value": 372
+              },
+              {
+                "Name": "TrustFundAccountJournal",
+                "Description": "",
+                "Value": 373
+              },
+              {
+                "Name": "VendorExpenseEntryDetail",
+                "Description": "",
+                "Value": 374
+              },
+              {
+                "Name": "TaskAllocationWidget",
+                "Description": "",
+                "Value": 375
+              },
+              {
+                "Name": "PayrollEmployee",
+                "Description": "",
+                "Value": 376
+              },
+              {
+                "Name": "PayrollWages",
+                "Description": "",
+                "Value": 377
+              },
+              {
+                "Name": "PayrollGroups",
+                "Description": "",
+                "Value": 378
+              },
+              {
+                "Name": "OnDemandPayCheck",
+                "Description": "",
+                "Value": 379
+              },
+              {
+                "Name": "PayrollTaxes",
+                "Description": "",
+                "Value": 380
+              },
+              {
+                "Name": "PayrollDeduction",
+                "Description": "",
+                "Value": 381
+              },
+              {
+                "Name": "Payroll",
+                "Description": "",
+                "Value": 382
+              },
+              {
+                "Name": "OpportunityToDo",
+                "Description": "Represents opportunity to-dos",
+                "Value": 383
+              },
+              {
+                "Name": "CheckDocument",
+                "Description": "",
+                "Value": 384
+              },
+              {
+                "Name": "CreditCardTransactionDocument",
+                "Description": "",
+                "Value": 385
+              },
+              {
+                "Name": "AgencyToDo",
+                "Description": "",
+                "Value": 386
+              },
+              {
+                "Name": "AgencyNotes",
+                "Description": "",
+                "Value": 387
+              },
+              {
+                "Name": "AgencyDocuments",
+                "Description": "",
+                "Value": 388
+              },
+              {
+                "Name": "ProspectContact",
+                "Description": "Represents prospect contacts",
+                "Value": 389
+              },
+              {
+                "Name": "Score",
+                "Description": "Represents scores",
+                "Value": 390
+              },
+              {
+                "Name": "NoteType",
+                "Description": "",
+                "Value": 391
+              },
+              {
+                "Name": "QuoteNotes",
+                "Description": "Represents quote notes",
+                "Value": 392
+              },
+              {
+                "Name": "FollowUpNotes",
+                "Description": "Represents follow-up notes",
+                "Value": 393
+              },
+              {
+                "Name": "EmployeePositionDetail",
+                "Description": "",
+                "Value": 394
+              },
+              {
+                "Name": "ProposalTODO",
+                "Description": "Represents proposal to-dos",
+                "Value": 395
+              },
+              {
+                "Name": "QuoteToDo",
+                "Description": "Represents quote to-dos",
+                "Value": 396
+              },
+              {
+                "Name": "EmployeePayItems",
+                "Description": "",
+                "Value": 397
+              },
+              {
+                "Name": "AgencyPayable",
+                "Description": "",
+                "Value": 398
+              },
+              {
+                "Name": "VendorWithholding",
+                "Description": "",
+                "Value": 399
+              },
+              {
+                "Name": "FundTransferDocuments",
+                "Description": "",
+                "Value": 400
+              },
+              {
+                "Name": "ChartOfAccountsDocuments",
+                "Description": "",
+                "Value": 401
+              },
+              {
+                "Name": "CRM",
+                "Description": "",
+                "Value": 402
+              },
+              {
+                "Name": "AccountReconciliationItem",
+                "Description": "",
+                "Value": 403
+              },
+              {
+                "Name": "VendorDependent",
+                "Description": "",
+                "Value": 404
+              },
+              {
+                "Name": "CompanyDocument",
+                "Description": "",
+                "Value": 405
+              },
+              {
+                "Name": "RetainerTransfer",
+                "Description": "",
+                "Value": 406
+              },
+              {
+                "Name": "VendorCreditDocuments",
+                "Description": "",
+                "Value": 407
+              },
+              {
+                "Name": "AgencyContact",
+                "Description": "",
+                "Value": 408
+              },
+              {
+                "Name": "CreditMemoDocuments",
+                "Description": "",
+                "Value": 409
+              },
+              {
+                "Name": "EmailWorkFlowOperation",
+                "Description": "",
+                "Value": 410
+              },
+              {
+                "Name": "ProjectControlActivity",
+                "Description": "",
+                "Value": 411
+              },
+              {
+                "Name": "ProjectControlExpense",
+                "Description": "",
+                "Value": 412
+              },
+              {
+                "Name": "ProjectControlTeamMembers",
+                "Description": "",
+                "Value": 413
+              },
+              {
+                "Name": "BackgroundTask",
+                "Description": "",
+                "Value": 414
+              },
+              {
+                "Name": "CreditMemoRefund",
+                "Description": "",
+                "Value": 415
+              },
+              {
+                "Name": "TrustFundRetainer",
+                "Description": "",
+                "Value": 416
+              },
+              {
+                "Name": "ProjectStructureContractAnalysis",
+                "Description": "",
+                "Value": 417
+              },
+              {
+                "Name": "ProjectStructureBudgetComparison",
+                "Description": "",
+                "Value": 418
+              },
+              {
+                "Name": "ReplyEmail",
+                "Description": "",
+                "Value": 419
+              },
+              {
+                "Name": "ForwardEmail",
+                "Description": "",
+                "Value": 420
+              },
+              {
+                "Name": "SalesForecast",
+                "Description": "",
+                "Value": 421
+              },
+              {
+                "Name": "SalesForecastDistributive",
+                "Description": "",
+                "Value": 422
+              },
+              {
+                "Name": "SalesForecastSummarized",
+                "Description": "",
+                "Value": 423
+              },
+              {
+                "Name": "SalesForecast_Opportunity",
+                "Description": "",
+                "Value": 424
+              },
+              {
+                "Name": "CSVMapping",
+                "Description": "",
+                "Value": 425
+              },
+              {
+                "Name": "Google",
+                "Description": "",
+                "Value": 426
+              },
+              {
+                "Name": "DocuSign",
+                "Description": "",
+                "Value": 427
+              },
+              {
+                "Name": "PayrollForms",
+                "Description": "",
+                "Value": 428
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "linkedEntityId": {
+      "format": "uuid",
+      "description": "Identifier of the entity associated with a note, e.g., Time Entry, Expense Log, Invoice Review",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "linkedEntity": {
+      "description": "Name of the entity associated with a note, e.g., Time Entry, Expense Log, Invoice Review",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "linkedEntityType": {
+      "description": "Type of entity associated with a note, e.g., Time Entry, Expense Log, Invoice Review",
+      "enum": [
+        "TimeEntry",
+        "ExpenseEntry",
+        "Invoice"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "enum": [
+            "TimeEntry",
+            "ExpenseEntry",
+            "Invoice"
+          ],
+          "type": "string",
+          "x-enumDetails": {
+            "Name": "NoteLinkedEntityType",
+            "Values": [
+              {
+                "Name": "TimeEntry",
+                "Description": "Note linked entity type is time entry",
+                "Value": 8
+              },
+              {
+                "Name": "ExpenseEntry",
+                "Description": "Note linked entity type is expense log",
+                "Value": 10
+              },
+              {
+                "Name": "Invoice",
+                "Description": "Note linked entity type is invoice",
+                "Value": 13
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      },
+      "x-enumDetails": {
+        "Name": "NoteLinkedEntityType",
+        "Values": [
+          {
+            "Name": "TimeEntry",
+            "Description": "Note linked entity type is time entry",
+            "Value": 8
+          },
+          {
+            "Name": "ExpenseEntry",
+            "Description": "Note linked entity type is expense log",
+            "Value": 10
+          },
+          {
+            "Name": "Invoice",
+            "Description": "Note linked entity type is invoice",
+            "Value": 13
+          }
+        ]
+      }
+    },
+    "noteCategoryId": {
+      "format": "uuid",
+      "description": "Identifier of a note category. Note categories are used to tag notes for efficient referencing, filtering and reporting",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "noteCategory": {
+      "description": "Name of a note category",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "noteStatusId": {
+      "format": "uuid",
+      "description": "Note status identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "noteStatus": {
+      "description": "Represents the status of the note e.g., approved, pending, open etc.",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,1308 @@
+{
+  "description": "",
+  "required": [
+    "activityId",
+    "date",
+    "description",
+    "projectId",
+    "resourceId"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "date": {
+      "format": "date-time",
+      "description": "Date of a time entry in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "activityId": {
+      "format": "uuid",
+      "description": "Identifier of an activity for which time is entered",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true
+      }
+    },
+    "activity": {
+      "description": "Name of an activity for which time is entered",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "1"
+      }
+    },
+    "projectId": {
+      "format": "uuid",
+      "description": "Identifier of a project on which activity is performed",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "project": {
+      "description": "Name of a project on which activity is performed",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "resourceId": {
+      "format": "uuid",
+      "description": "Identifier of an employee or vendor working on a project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "resource": {
+      "description": "Name of an employee or vendor working on a project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "billable": {
+      "description": "Indicates whether a time entry is billable or not",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "billStatus": {
+      "description": "Provides the status of a time entry, e.g., un-billed etc.",
+      "enum": [
+        "UnBilled",
+        "Locked",
+        "Processed"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "UnBilled",
+            "Locked",
+            "Processed"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "BilledStatus",
+            "Values": [
+              {
+                "Name": "UnBilled",
+                "Description": "Status is un-billed",
+                "Value": 0
+              },
+              {
+                "Name": "Locked",
+                "Description": "Status is locked",
+                "Value": 1
+              },
+              {
+                "Name": "Processed",
+                "Description": "Status is billed",
+                "Value": 2
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      },
+      "x-enumDetails": {
+        "Name": "BilledStatus",
+        "Values": [
+          {
+            "Name": "UnBilled",
+            "Description": "Status is un-billed",
+            "Value": 0
+          },
+          {
+            "Name": "Locked",
+            "Description": "Status is locked",
+            "Value": 1
+          },
+          {
+            "Name": "Processed",
+            "Description": "Status is billed",
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "description": {
+      "description": "Description of an activity performed",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100",
+        "required": true
+      }
+    },
+    "actualHours": {
+      "format": "double",
+      "description": "Actual hours worked on a project",
+      "type": "number"
+    },
+    "clientHours": {
+      "format": "double",
+      "description": "Hours billed or charged to a client for work done on a project",
+      "type": "number"
+    },
+    "billRate": {
+      "format": "double",
+      "description": "Rate at which a client is billed for per hour of work done by an employee or a vendor on a project",
+      "type": "number"
+    },
+    "costRate": {
+      "format": "double",
+      "description": "Value representing the cost to your company for per hour of work done by an employee or a vendor working on a project",
+      "type": "number"
+    },
+    "overtime": {
+      "description": "Indicates whether the time entry is marked as overtime",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "compensationTime": {
+      "description": "Indicates whether the time entry is marked as compensation time",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "invoiceId": {
+      "format": "uuid",
+      "description": "Identifier of an invoice associated with a time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "0"
+      }
+    },
+    "invoiceNumber": {
+      "description": "Invoice number of an invoice associated with a time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "classification": {
+      "description": "Job classification or title of a timekeeper (employee or vendor)",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100"
+      }
+    },
+    "tax1": {
+      "format": "double",
+      "description": "Tax 1 rate used to compute item tax as part of the bill amount",
+      "type": "number"
+    },
+    "tax2": {
+      "format": "double",
+      "description": "Tax 2 rate used to compute item tax as part of the bill amount",
+      "type": "number"
+    },
+    "tax3": {
+      "format": "double",
+      "description": "Tax 3 rate used to compute item tax as part of the bill amount",
+      "type": "number"
+    },
+    "memo": {
+      "description": "Records any extra information or details about a time entry",
+      "type": "string"
+    },
+    "extra": {
+      "description": "Indicates whether a time entry is marked as extra or not",
+      "type": "boolean"
+    },
+    "incomeAccountId": {
+      "format": "uuid",
+      "description": "Identifier of an income account associated with a time entry",
+      "type": "string"
+    },
+    "incomeAccount": {
+      "description": "Name of an income account associated with a time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "expenseAccountId": {
+      "format": "uuid",
+      "description": "Identifier of an expense account associated with a time entry",
+      "type": "string"
+    },
+    "expenseAccount": {
+      "description": "Name of an expense account associated with a time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "startInterval": {
+      "format": "int32",
+      "description": "This is the start time duration of a time entry in minutes, e.g a time entry that starts at 9:00 A.M will have the start interval as 9*60 = 540. \r\nWhere 9 represents the hours from the start of the day and 60 are the minutes in an hour.",
+      "type": "integer"
+    },
+    "startTime": {
+      "description": "Represents the time when a time entry was started",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "stopInterval": {
+      "format": "int32",
+      "description": "This is the stop time duration of a time entry in minutes, e.g a time entry that stops at 6:00 P.M will have the stop interval as 18*60 = 1080. \r\nWhere 18 represents the hours from the start of the day and 60 are the minutes in an hour.",
+      "type": "integer"
+    },
+    "stopTime": {
+      "description": "Represents the time when a time entry was stopped",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "vendorBillId": {
+      "format": "uuid",
+      "description": "Identifier of a vendor bill associated with a time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "vendorBillNumber": {
+      "description": "Vendor bill number associated with a time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "client": {
+      "description": "Name of a client associated with the time entry",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "0"
+      }
+    },
+    "classId": {
+      "format": "uuid",
+      "description": "Identifier of the class",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "class": {
+      "description": "Name of the class",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "workflow": {
+      "description": "Represents the list of workflow",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "actionById"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "date": {
+            "format": "date-time",
+            "description": "Represents the date when an event took place in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string"
+          },
+          "action": {
+            "description": "Determines the action to be taken, e.g., submit, approve, forward, etc.",
+            "enum": [
+              "UnSubmit",
+              "Submit",
+              "Approve",
+              "Forward",
+              "Reject",
+              "UnApprove"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum WorkflowAction",
+                "enum": [
+                  "UnSubmit",
+                  "Submit",
+                  "Approve",
+                  "Forward",
+                  "Reject",
+                  "UnApprove"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "WorkflowAction",
+                  "Values": [
+                    {
+                      "Name": "UnSubmit",
+                      "Description": "Workflow action is un-submitted",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Submit",
+                      "Description": "Workflow action is submitted",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Approve",
+                      "Description": "Workflow action is approved",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Forward",
+                      "Description": "Workflow action is forwarded",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Reject",
+                      "Description": "Workflow action is rejected",
+                      "Value": 4
+                    },
+                    {
+                      "Name": "UnApprove",
+                      "Description": "Workflow action is un-approved",
+                      "Value": 5
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            },
+            "x-enumDetails": {
+              "Name": "WorkflowAction",
+              "Values": [
+                {
+                  "Name": "UnSubmit",
+                  "Description": "Workflow action is un-submitted",
+                  "Value": 0
+                },
+                {
+                  "Name": "Submit",
+                  "Description": "Workflow action is submitted",
+                  "Value": 1
+                },
+                {
+                  "Name": "Approve",
+                  "Description": "Workflow action is approved",
+                  "Value": 2
+                },
+                {
+                  "Name": "Forward",
+                  "Description": "Workflow action is forwarded",
+                  "Value": 3
+                },
+                {
+                  "Name": "Reject",
+                  "Description": "Workflow action is rejected",
+                  "Value": 4
+                },
+                {
+                  "Name": "UnApprove",
+                  "Description": "Workflow action is un-approved",
+                  "Value": 5
+                }
+              ]
+            }
+          },
+          "type": {
+            "description": "Determines the workflow type, e.g., billing, payroll, payment",
+            "enum": [
+              "BillingAndPayroll",
+              "Billing",
+              "Payroll",
+              "Payment",
+              "NotSpecified"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "BillingAndPayroll",
+                  "Billing",
+                  "Payroll",
+                  "Payment",
+                  "NotSpecified"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "WorkflowType",
+                  "Values": [
+                    {
+                      "Name": "BillingAndPayroll",
+                      "Description": "Workflow type is billing and payroll",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Billing",
+                      "Description": "Workflow type is billing",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Payroll",
+                      "Description": "Workflow type is payroll",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Payment",
+                      "Description": "Workflow type is payment",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "NotSpecified",
+                      "Description": "Workflow type is not specifed and the value will be calculated",
+                      "Value": -1
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            },
+            "x-enumDetails": {
+              "Name": "WorkflowType",
+              "Values": [
+                {
+                  "Name": "BillingAndPayroll",
+                  "Description": "Workflow type is billing and payroll",
+                  "Value": 0
+                },
+                {
+                  "Name": "Billing",
+                  "Description": "Workflow type is billing",
+                  "Value": 1
+                },
+                {
+                  "Name": "Payroll",
+                  "Description": "Workflow type is payroll",
+                  "Value": 2
+                },
+                {
+                  "Name": "Payment",
+                  "Description": "Workflow type is payment",
+                  "Value": 3
+                },
+                {
+                  "Name": "NotSpecified",
+                  "Description": "Workflow type is not specifed and the value will be calculated",
+                  "Value": -1
+                }
+              ]
+            }
+          },
+          "sendToId": {
+            "format": "uuid",
+            "description": "Identifier of a person to whom the event was sent for further action",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "sendTo": {
+            "description": "Name of a person to whom the event was sent for further action",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True",
+              "coreParameter": "0"
+            }
+          },
+          "actionById": {
+            "format": "uuid",
+            "description": "Identifier of an employee or a vendor who has taken some action on the entry, e.g., A manager approved a time entry",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true,
+              "coreParameter": "0"
+            }
+          },
+          "actionBy": {
+            "description": "Name of an employee or a vendor who has taken some action on the entry, e.g., A manager approved a time entry",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True",
+              "coreParameter": "0"
+            }
+          },
+          "memo": {
+            "description": "Records any extra information or details about a workflow",
+            "type": "string"
+          },
+          "submitTo": {
+            "description": "Determines to whom the workflow was submitted, e.g., client manager, project manager, my manager",
+            "enum": [
+              "Specific",
+              "ClientManager",
+              "ProjectManager",
+              "MyManager",
+              "Default"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum SubmitToOption",
+                "enum": [
+                  "Specific",
+                  "ClientManager",
+                  "ProjectManager",
+                  "MyManager",
+                  "Default"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "SubmitToOption",
+                  "Values": [
+                    {
+                      "Name": "Specific",
+                      "Description": "Submit to option represents a specific resource",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "ClientManager",
+                      "Description": "Submit to option represents client manager",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "ProjectManager",
+                      "Description": "Submit to option represents project manager",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "MyManager",
+                      "Description": "Submit to option represents my manager",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Default",
+                      "Description": "Submit to option represents default",
+                      "Value": -1
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "SubmitToOption",
+              "Values": [
+                {
+                  "Name": "Specific",
+                  "Description": "Submit to option represents a specific resource",
+                  "Value": 0
+                },
+                {
+                  "Name": "ClientManager",
+                  "Description": "Submit to option represents client manager",
+                  "Value": 1
+                },
+                {
+                  "Name": "ProjectManager",
+                  "Description": "Submit to option represents project manager",
+                  "Value": 2
+                },
+                {
+                  "Name": "MyManager",
+                  "Description": "Submit to option represents my manager",
+                  "Value": 3
+                },
+                {
+                  "Name": "Default",
+                  "Description": "Submit to option represents default",
+                  "Value": -1
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "customFields": {
+      "description": "Represents the custom fields",
+      "type": "array",
+      "items": {
+        "required": [
+          "definitionId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "value": {
+            "description": "Value contained in the custom field",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "label": {
+            "description": "Name of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "definitionId": {
+            "format": "uuid",
+            "description": "Gets or sets the definition identifier.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "type": {
+            "description": "Type of custom field, e.g., text, date, etc.",
+            "enum": [
+              "Text",
+              "Date",
+              "Numeric",
+              "Currency",
+              "Decimal",
+              "Memo",
+              "RTF",
+              "Boolean",
+              "Enum",
+              "Guid",
+              "Html",
+              "Dropdown",
+              "TextboxWithoutAutoComplete",
+              "NumericUpDown",
+              "List"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Text",
+                  "Date",
+                  "Numeric",
+                  "Currency",
+                  "Decimal",
+                  "Memo",
+                  "RTF",
+                  "Boolean",
+                  "Enum",
+                  "Guid",
+                  "Html",
+                  "Dropdown",
+                  "TextboxWithoutAutoComplete",
+                  "NumericUpDown",
+                  "List"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "CustomFieldType",
+                  "Values": [
+                    {
+                      "Name": "Text",
+                      "Description": "Custom field type is plain text",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Date",
+                      "Description": "Custom field type is date",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Numeric",
+                      "Description": "Custom field type is numeric",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Currency",
+                      "Description": "Custom field type is currency",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Decimal",
+                      "Description": "Custom field type is decimal",
+                      "Value": 4
+                    },
+                    {
+                      "Name": "Memo",
+                      "Description": "Custom field type is memo",
+                      "Value": 5
+                    },
+                    {
+                      "Name": "RTF",
+                      "Description": "Custom field type is rich text format",
+                      "Value": 6
+                    },
+                    {
+                      "Name": "Boolean",
+                      "Description": "Custom field type is boolean",
+                      "Value": 7
+                    },
+                    {
+                      "Name": "Enum",
+                      "Description": "Custom field type is enum",
+                      "Value": 8
+                    },
+                    {
+                      "Name": "Guid",
+                      "Description": "Custom field type is unique identifier",
+                      "Value": 9
+                    },
+                    {
+                      "Name": "Html",
+                      "Description": "Custom field type is html",
+                      "Value": 10
+                    },
+                    {
+                      "Name": "Dropdown",
+                      "Description": "Custom field type is drop-down",
+                      "Value": 11
+                    },
+                    {
+                      "Name": "TextboxWithoutAutoComplete",
+                      "Description": "Custom field type is text box without auto-complete",
+                      "Value": 12
+                    },
+                    {
+                      "Name": "NumericUpDown",
+                      "Description": "Custom field type is numeric up-down",
+                      "Value": 13
+                    },
+                    {
+                      "Name": "List",
+                      "Description": "Custom field type is a list",
+                      "Value": 14
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            },
+            "x-enumDetails": {
+              "Name": "CustomFieldType",
+              "Values": [
+                {
+                  "Name": "Text",
+                  "Description": "Custom field type is plain text",
+                  "Value": 0
+                },
+                {
+                  "Name": "Date",
+                  "Description": "Custom field type is date",
+                  "Value": 1
+                },
+                {
+                  "Name": "Numeric",
+                  "Description": "Custom field type is numeric",
+                  "Value": 2
+                },
+                {
+                  "Name": "Currency",
+                  "Description": "Custom field type is currency",
+                  "Value": 3
+                },
+                {
+                  "Name": "Decimal",
+                  "Description": "Custom field type is decimal",
+                  "Value": 4
+                },
+                {
+                  "Name": "Memo",
+                  "Description": "Custom field type is memo",
+                  "Value": 5
+                },
+                {
+                  "Name": "RTF",
+                  "Description": "Custom field type is rich text format",
+                  "Value": 6
+                },
+                {
+                  "Name": "Boolean",
+                  "Description": "Custom field type is boolean",
+                  "Value": 7
+                },
+                {
+                  "Name": "Enum",
+                  "Description": "Custom field type is enum",
+                  "Value": 8
+                },
+                {
+                  "Name": "Guid",
+                  "Description": "Custom field type is unique identifier",
+                  "Value": 9
+                },
+                {
+                  "Name": "Html",
+                  "Description": "Custom field type is html",
+                  "Value": 10
+                },
+                {
+                  "Name": "Dropdown",
+                  "Description": "Custom field type is drop-down",
+                  "Value": 11
+                },
+                {
+                  "Name": "TextboxWithoutAutoComplete",
+                  "Description": "Custom field type is text box without auto-complete",
+                  "Value": 12
+                },
+                {
+                  "Name": "NumericUpDown",
+                  "Description": "Custom field type is numeric up-down",
+                  "Value": 13
+                },
+                {
+                  "Name": "List",
+                  "Description": "Custom field type is a list",
+                  "Value": 14
+                }
+              ]
+            }
+          }
+        }
+      },
+      "x-propertyAttributes": {
+        "allowPatch": true
+      }
+    },
+    "wudPercent": {
+      "format": "double",
+      "description": "Percentage at which billable hours are written up or down.",
+      "type": "number",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "1"
+      }
+    },
+    "wudMultiplier": {
+      "format": "double",
+      "description": "Multiplier at which billable hours are written up or down.",
+      "type": "number",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "flag1": {
+      "description": "Tracks any characteristic of the time entry.\r\nFor example, to mark time entries that are tax deductible, you can select this flag for them",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "flag2": {
+      "description": "Tracks any characteristic of the time entry.\r\nFor example, to mark time entries that are tax deductible, you can select this flag for them",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "flag3": {
+      "description": "Tracks any characteristic of the time entry.\r\nFor example, to mark time entries that are tax deductible, you can select this flag for them",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

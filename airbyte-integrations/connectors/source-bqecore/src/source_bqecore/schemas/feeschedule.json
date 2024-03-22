@@ -1,0 +1,829 @@
+{
+  "description": "",
+  "required": [
+    "name"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "name": {
+      "description": "The name of the fee schedule",
+      "maxLength": 65,
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "maxLength": "65",
+        "coreParameter": "2"
+      }
+    },
+    "description": {
+      "description": "The description of the fee schedule",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100"
+      }
+    },
+    "status": {
+      "description": "Determines the status of a fee schedule, e.g., active or in-active",
+      "enum": [
+        "InActive",
+        "Active"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "InActive",
+            "Active"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "FeeScheduleStatus",
+            "Values": [
+              {
+                "Name": "InActive",
+                "Description": "Fee schedule status is in-active",
+                "Value": 0
+              },
+              {
+                "Name": "Active",
+                "Description": "Fee schedule status is active",
+                "Value": 1
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "FeeScheduleStatus",
+        "Values": [
+          {
+            "Name": "InActive",
+            "Description": "Fee schedule status is in-active",
+            "Value": 0
+          },
+          {
+            "Name": "Active",
+            "Description": "Fee schedule status is active",
+            "Value": 1
+          }
+        ]
+      }
+    },
+    "services": {
+      "description": "List of fee schedule service line items",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "feeScheduleId",
+          "isResourceGroup",
+          "itemId",
+          "itemType",
+          "resourceId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "feeScheduleId": {
+            "format": "uuid",
+            "description": "Identifier of a fee schedule, e.g., expense fee schedule or service fee schedule",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true,
+              "coreParameter": "0"
+            }
+          },
+          "resourceId": {
+            "format": "uuid",
+            "description": "Identifier of the resource of a fee schedule, e.g., employee, outside consultant, contract employee, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "resource": {
+            "description": "Name of the resource of a fee schedule, e.g., employee, outside consultant, contract employee, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "isResourceGroup": {
+            "description": "Indicates whether a resource is part of a group or not",
+            "type": "boolean",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "itemId": {
+            "format": "uuid",
+            "description": "Identifier of an item, e.g., activity, activity group, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "item": {
+            "description": "Name of an item, e.g., activity, activity group, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "classification": {
+            "description": "Allows you to enter a category to classify items. It enables you to set up different categories other than the default ones.",
+            "maxLength": 100,
+            "type": "string",
+            "x-propertyAttributes": {
+              "maxLength": "100"
+            }
+          },
+          "itemType": {
+            "description": "Determines the type of item",
+            "enum": [
+              "Activity",
+              "Expense",
+              "ActivityGroup",
+              "ExpenseGroup"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Activity",
+                  "Expense",
+                  "ActivityGroup",
+                  "ExpenseGroup"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ItemType",
+                  "Values": [
+                    {
+                      "Name": "Activity",
+                      "Description": "Allocated item type is activity",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Expense",
+                      "Description": "Allocated item type is expense",
+                      "Value": 21
+                    },
+                    {
+                      "Name": "ActivityGroup",
+                      "Description": "Allocated item type is activity group",
+                      "Value": 139
+                    },
+                    {
+                      "Name": "ExpenseGroup",
+                      "Description": "Allocated item type is expense group",
+                      "Value": 140
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "required": true
+            },
+            "x-enumDetails": {
+              "Name": "ItemType",
+              "Values": [
+                {
+                  "Name": "Activity",
+                  "Description": "Allocated item type is activity",
+                  "Value": 1
+                },
+                {
+                  "Name": "Expense",
+                  "Description": "Allocated item type is expense",
+                  "Value": 21
+                },
+                {
+                  "Name": "ActivityGroup",
+                  "Description": "Allocated item type is activity group",
+                  "Value": 139
+                },
+                {
+                  "Name": "ExpenseGroup",
+                  "Description": "Allocated item type is expense group",
+                  "Value": 140
+                }
+              ]
+            }
+          },
+          "costRate": {
+            "format": "double",
+            "description": "Represents the special cost rate assigned to a fee schedule",
+            "type": "number"
+          },
+          "tax1": {
+            "format": "double",
+            "description": "Tax 1 rate assigned to a fee schedule. They are summed to calculate bill amount for time/expense entry",
+            "type": "number"
+          },
+          "tax2": {
+            "format": "double",
+            "description": "Tax 2 rate assigned to a fee schedule. They are summed to calculate bill amount for time/expense entry",
+            "type": "number"
+          },
+          "tax3": {
+            "format": "double",
+            "description": "Tax 3 rate assigned to a fee schedule. They are summed to calculate bill amount for time/expense entry",
+            "type": "number"
+          },
+          "memo": {
+            "description": "Records any extra information or details about a fee schedule",
+            "type": "string"
+          },
+          "priority": {
+            "format": "int32",
+            "description": "Represents a number assigned automatically to each fee schedule as they are created.\r\nIt determines which rate to fetch from the fee schedule in case of multiple matches.",
+            "type": "integer"
+          },
+          "billRate": {
+            "format": "double",
+            "description": "This is the special bill rate assigned to a combination of employee/employee group and activity/activity group",
+            "type": "number"
+          },
+          "overtimeMultiplier": {
+            "format": "double",
+            "description": "Represents a number that you multiply with the bill rate to arrive at the overtime bill rate when a time entry qualifies as overtime",
+            "type": "number"
+          },
+          "minimumHours": {
+            "format": "double",
+            "description": "This is the minimum billable time logged by an employee",
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expenses": {
+      "description": "List of fee schedule expense line items",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "feeScheduleId",
+          "isResourceGroup",
+          "itemId",
+          "itemType",
+          "resourceId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "feeScheduleId": {
+            "format": "uuid",
+            "description": "Identifier of a fee schedule, e.g., expense fee schedule or service fee schedule",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true,
+              "coreParameter": "0"
+            }
+          },
+          "resourceId": {
+            "format": "uuid",
+            "description": "Identifier of the resource of a fee schedule, e.g., employee, outside consultant, contract employee, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "resource": {
+            "description": "Name of the resource of a fee schedule, e.g., employee, outside consultant, contract employee, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "isResourceGroup": {
+            "description": "Indicates whether a resource is part of a group or not",
+            "type": "boolean",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "itemId": {
+            "format": "uuid",
+            "description": "Identifier of an item, e.g., activity, activity group, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "item": {
+            "description": "Name of an item, e.g., activity, activity group, etc.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "classification": {
+            "description": "Allows you to enter a category to classify items. It enables you to set up different categories other than the default ones.",
+            "maxLength": 100,
+            "type": "string",
+            "x-propertyAttributes": {
+              "maxLength": "100"
+            }
+          },
+          "itemType": {
+            "description": "Determines the type of item",
+            "enum": [
+              "Activity",
+              "Expense",
+              "ActivityGroup",
+              "ExpenseGroup"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Activity",
+                  "Expense",
+                  "ActivityGroup",
+                  "ExpenseGroup"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ItemType",
+                  "Values": [
+                    {
+                      "Name": "Activity",
+                      "Description": "Allocated item type is activity",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Expense",
+                      "Description": "Allocated item type is expense",
+                      "Value": 21
+                    },
+                    {
+                      "Name": "ActivityGroup",
+                      "Description": "Allocated item type is activity group",
+                      "Value": 139
+                    },
+                    {
+                      "Name": "ExpenseGroup",
+                      "Description": "Allocated item type is expense group",
+                      "Value": 140
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "required": true
+            },
+            "x-enumDetails": {
+              "Name": "ItemType",
+              "Values": [
+                {
+                  "Name": "Activity",
+                  "Description": "Allocated item type is activity",
+                  "Value": 1
+                },
+                {
+                  "Name": "Expense",
+                  "Description": "Allocated item type is expense",
+                  "Value": 21
+                },
+                {
+                  "Name": "ActivityGroup",
+                  "Description": "Allocated item type is activity group",
+                  "Value": 139
+                },
+                {
+                  "Name": "ExpenseGroup",
+                  "Description": "Allocated item type is expense group",
+                  "Value": 140
+                }
+              ]
+            }
+          },
+          "costRate": {
+            "format": "double",
+            "description": "Represents the special cost rate assigned to a fee schedule",
+            "type": "number"
+          },
+          "tax1": {
+            "format": "double",
+            "description": "Tax 1 rate assigned to a fee schedule. They are summed to calculate bill amount for time/expense entry",
+            "type": "number"
+          },
+          "tax2": {
+            "format": "double",
+            "description": "Tax 2 rate assigned to a fee schedule. They are summed to calculate bill amount for time/expense entry",
+            "type": "number"
+          },
+          "tax3": {
+            "format": "double",
+            "description": "Tax 3 rate assigned to a fee schedule. They are summed to calculate bill amount for time/expense entry",
+            "type": "number"
+          },
+          "memo": {
+            "description": "Records any extra information or details about a fee schedule",
+            "type": "string"
+          },
+          "priority": {
+            "format": "int32",
+            "description": "Represents a number assigned automatically to each fee schedule as they are created.\r\nIt determines which rate to fetch from the fee schedule in case of multiple matches.",
+            "type": "integer"
+          },
+          "markup": {
+            "format": "double",
+            "description": "Represents percentage increase or decrease in the cost rate of expense",
+            "type": "number"
+          },
+          "costAmount": {
+            "format": "double",
+            "description": "This is cost amount of the expense including markup",
+            "type": "number",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

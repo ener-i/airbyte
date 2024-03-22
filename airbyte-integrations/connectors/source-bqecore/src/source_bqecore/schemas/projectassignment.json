@@ -1,0 +1,254 @@
+{
+  "description": "",
+  "required": [
+    "projectId",
+    "resourceId",
+    "resourceType"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "projectId": {
+      "format": "uuid",
+      "description": "Identifier of the project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "project": {
+      "description": "Name of the project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "resourceId": {
+      "format": "uuid",
+      "description": "Identifier of the resource assigned to a project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "resource": {
+      "description": "Name of the resource assigned to a project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "resourceType": {
+      "description": "Represents the type of resource assigned to a project",
+      "enum": [
+        "Employee",
+        "Vendor",
+        "EmployeeGroup",
+        "VendorGroup"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "enum": [
+            "Employee",
+            "Vendor",
+            "EmployeeGroup",
+            "VendorGroup"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "AssignedResourceType",
+            "Values": [
+              {
+                "Name": "Employee",
+                "Description": "Resource type is employee",
+                "Value": 9
+              },
+              {
+                "Name": "Vendor",
+                "Description": "Resource type is vendor",
+                "Value": 29
+              },
+              {
+                "Name": "EmployeeGroup",
+                "Description": "Resource type is employee group",
+                "Value": 74
+              },
+              {
+                "Name": "VendorGroup",
+                "Description": "Resource type is vendor group",
+                "Value": 136
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      },
+      "x-enumDetails": {
+        "Name": "AssignedResourceType",
+        "Values": [
+          {
+            "Name": "Employee",
+            "Description": "Resource type is employee",
+            "Value": 9
+          },
+          {
+            "Name": "Vendor",
+            "Description": "Resource type is vendor",
+            "Value": 29
+          },
+          {
+            "Name": "EmployeeGroup",
+            "Description": "Resource type is employee group",
+            "Value": 74
+          },
+          {
+            "Name": "VendorGroup",
+            "Description": "Resource type is vendor group",
+            "Value": 136
+          }
+        ]
+      }
+    },
+    "classification": {
+      "description": "Represents the job title or classification of a team member or employee assigned to a project",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

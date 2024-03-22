@@ -1,0 +1,663 @@
+{
+  "description": "Activity Model",
+  "required": [
+    "code",
+    "description"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "name": {
+      "description": "Name of the activity",
+      "maxLength": 31,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "31",
+        "coreParameter": "2"
+      }
+    },
+    "description": {
+      "description": "Represents the description of an activity",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100",
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "billable": {
+      "description": "Indicates whether an activity is billable or not. If true, the activity is billable",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "code": {
+      "description": "Represents the activity item code",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100",
+        "required": true
+      }
+    },
+    "sub": {
+      "description": "Represents the activity item sub-code",
+      "maxLength": 15,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "15"
+      }
+    },
+    "costRate": {
+      "format": "double",
+      "description": "Hourly cost rate of the time logged when performing an activity",
+      "type": "number",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "billRate": {
+      "format": "double",
+      "description": "Hourly bill rate of the time logged when performing an activity",
+      "type": "number",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "tax1": {
+      "format": "double",
+      "description": "In addition to the main service tax, Tax1 rate is applied to an invoice. These taxes (Tax1,Tax2,Tax3) are combined to calculate the bill amount",
+      "type": "number"
+    },
+    "tax2": {
+      "format": "double",
+      "description": "In addition to the main service tax, Tax2 rate is applied to an invoice. These taxes (Tax1,Tax2,Tax3) are combined to calculate the bill amount",
+      "type": "number"
+    },
+    "tax3": {
+      "format": "double",
+      "description": "In addition to the main service tax, Tax3 rate is applied to an invoice. These taxes (Tax1,Tax2,Tax3) are combined to calculate the bill amount",
+      "type": "number"
+    },
+    "minimumHours": {
+      "format": "double",
+      "description": "Minimum number of hours required to work on an activity",
+      "type": "number"
+    },
+    "memo": {
+      "description": "Records any extra information or details about an activity",
+      "type": "string"
+    },
+    "isActive": {
+      "description": "If true, activity status is active",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "overTimeBillRate": {
+      "format": "double",
+      "description": "Rate used when a time entry against an activity is marked as overtime",
+      "type": "number"
+    },
+    "incomeAccountId": {
+      "format": "uuid",
+      "description": "Identifier of an activity income account used to track income from the services provided",
+      "type": "string"
+    },
+    "expenseAccountId": {
+      "format": "uuid",
+      "description": "Identifier of an activity expense account used to track expenses associated with services provided",
+      "type": "string"
+    },
+    "incomeAccount": {
+      "description": "Name of an income account associated with an activity",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "expenseAccount": {
+      "description": "Name of an expense account associated with an activity",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "defaultGroupId": {
+      "format": "uuid",
+      "description": "Identifier of the default group to which an activity item belongs. By default, the activity belongs to all activities group",
+      "type": "string"
+    },
+    "defaultGroup": {
+      "description": "Name of the default group to which an activity item belongs",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "extra": {
+      "description": "Indicates whether an activity has extra flag or not",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "customFields": {
+      "description": "Represents a list of custom fields",
+      "type": "array",
+      "items": {
+        "required": [
+          "definitionId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "value": {
+            "description": "Value contained in the custom field",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "label": {
+            "description": "Name of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "definitionId": {
+            "format": "uuid",
+            "description": "Gets or sets the definition identifier.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "type": {
+            "description": "Type of custom field, e.g., text, date, etc.",
+            "enum": [
+              "Text",
+              "Date",
+              "Numeric",
+              "Currency",
+              "Decimal",
+              "Memo",
+              "RTF",
+              "Boolean",
+              "Enum",
+              "Guid",
+              "Html",
+              "Dropdown",
+              "TextboxWithoutAutoComplete",
+              "NumericUpDown",
+              "List"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Text",
+                  "Date",
+                  "Numeric",
+                  "Currency",
+                  "Decimal",
+                  "Memo",
+                  "RTF",
+                  "Boolean",
+                  "Enum",
+                  "Guid",
+                  "Html",
+                  "Dropdown",
+                  "TextboxWithoutAutoComplete",
+                  "NumericUpDown",
+                  "List"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "CustomFieldType",
+                  "Values": [
+                    {
+                      "Name": "Text",
+                      "Description": "Custom field type is plain text",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Date",
+                      "Description": "Custom field type is date",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Numeric",
+                      "Description": "Custom field type is numeric",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Currency",
+                      "Description": "Custom field type is currency",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Decimal",
+                      "Description": "Custom field type is decimal",
+                      "Value": 4
+                    },
+                    {
+                      "Name": "Memo",
+                      "Description": "Custom field type is memo",
+                      "Value": 5
+                    },
+                    {
+                      "Name": "RTF",
+                      "Description": "Custom field type is rich text format",
+                      "Value": 6
+                    },
+                    {
+                      "Name": "Boolean",
+                      "Description": "Custom field type is boolean",
+                      "Value": 7
+                    },
+                    {
+                      "Name": "Enum",
+                      "Description": "Custom field type is enum",
+                      "Value": 8
+                    },
+                    {
+                      "Name": "Guid",
+                      "Description": "Custom field type is unique identifier",
+                      "Value": 9
+                    },
+                    {
+                      "Name": "Html",
+                      "Description": "Custom field type is html",
+                      "Value": 10
+                    },
+                    {
+                      "Name": "Dropdown",
+                      "Description": "Custom field type is drop-down",
+                      "Value": 11
+                    },
+                    {
+                      "Name": "TextboxWithoutAutoComplete",
+                      "Description": "Custom field type is text box without auto-complete",
+                      "Value": 12
+                    },
+                    {
+                      "Name": "NumericUpDown",
+                      "Description": "Custom field type is numeric up-down",
+                      "Value": 13
+                    },
+                    {
+                      "Name": "List",
+                      "Description": "Custom field type is a list",
+                      "Value": 14
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            },
+            "x-enumDetails": {
+              "Name": "CustomFieldType",
+              "Values": [
+                {
+                  "Name": "Text",
+                  "Description": "Custom field type is plain text",
+                  "Value": 0
+                },
+                {
+                  "Name": "Date",
+                  "Description": "Custom field type is date",
+                  "Value": 1
+                },
+                {
+                  "Name": "Numeric",
+                  "Description": "Custom field type is numeric",
+                  "Value": 2
+                },
+                {
+                  "Name": "Currency",
+                  "Description": "Custom field type is currency",
+                  "Value": 3
+                },
+                {
+                  "Name": "Decimal",
+                  "Description": "Custom field type is decimal",
+                  "Value": 4
+                },
+                {
+                  "Name": "Memo",
+                  "Description": "Custom field type is memo",
+                  "Value": 5
+                },
+                {
+                  "Name": "RTF",
+                  "Description": "Custom field type is rich text format",
+                  "Value": 6
+                },
+                {
+                  "Name": "Boolean",
+                  "Description": "Custom field type is boolean",
+                  "Value": 7
+                },
+                {
+                  "Name": "Enum",
+                  "Description": "Custom field type is enum",
+                  "Value": 8
+                },
+                {
+                  "Name": "Guid",
+                  "Description": "Custom field type is unique identifier",
+                  "Value": 9
+                },
+                {
+                  "Name": "Html",
+                  "Description": "Custom field type is html",
+                  "Value": 10
+                },
+                {
+                  "Name": "Dropdown",
+                  "Description": "Custom field type is drop-down",
+                  "Value": 11
+                },
+                {
+                  "Name": "TextboxWithoutAutoComplete",
+                  "Description": "Custom field type is text box without auto-complete",
+                  "Value": 12
+                },
+                {
+                  "Name": "NumericUpDown",
+                  "Description": "Custom field type is numeric up-down",
+                  "Value": 13
+                },
+                {
+                  "Name": "List",
+                  "Description": "Custom field type is a list",
+                  "Value": 14
+                }
+              ]
+            }
+          }
+        }
+      },
+      "x-propertyAttributes": {
+        "allowPatch": true
+      }
+    },
+    "classId": {
+      "format": "uuid",
+      "description": "Identifier of the class",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "class": {
+      "description": "Name of the class",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

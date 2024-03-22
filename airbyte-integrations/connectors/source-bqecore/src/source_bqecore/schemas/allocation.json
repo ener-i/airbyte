@@ -1,0 +1,477 @@
+{
+  "required": [
+    "itemId",
+    "itemType",
+    "projectId",
+    "resourceId",
+    "resourceType",
+    "units"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "units": {
+      "format": "double",
+      "description": "Number of hours or units you expect a resource to spend on the selected activity or expense",
+      "type": "number",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "startsOn": {
+      "format": "date-time",
+      "description": "The date when an employee is expected to start work on the assigned task and project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "endsOn": {
+      "format": "date-time",
+      "description": "The date when an employee is expected to end work on the assigned task and project",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "description": {
+      "description": "Description of the allocation",
+      "maxLength": 150,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "150",
+        "coreParameter": "2"
+      }
+    },
+    "percentComplete": {
+      "format": "double",
+      "description": "Reported percentage of completion of the allocated task",
+      "type": "number",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "priority": {
+      "description": "Determines the priority of a task, e.g., high, medium, or low",
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "TaskPriority",
+            "Values": [
+              {
+                "Name": "High",
+                "Description": "Priority allocated to the task is high",
+                "Value": 0
+              },
+              {
+                "Name": "Medium",
+                "Description": "Priority allocated to the task is medium",
+                "Value": 1
+              },
+              {
+                "Name": "Low",
+                "Description": "Priority allocated to the task is low",
+                "Value": 2
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      },
+      "x-enumDetails": {
+        "Name": "TaskPriority",
+        "Values": [
+          {
+            "Name": "High",
+            "Description": "Priority allocated to the task is high",
+            "Value": 0
+          },
+          {
+            "Name": "Medium",
+            "Description": "Priority allocated to the task is medium",
+            "Value": 1
+          },
+          {
+            "Name": "Low",
+            "Description": "Priority allocated to the task is low",
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "delayByDays": {
+      "format": "double",
+      "description": "Number of days an assigned task is delayed\r\nIt helps to keep a gap between tasks by pushing the start date of the task",
+      "type": "number",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "resourceId": {
+      "format": "uuid",
+      "description": "Identifier of the resource allocated",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "resourceType": {
+      "description": "Type of the resource allocated e.g., employee, vendor, employee, etc.",
+      "enum": [
+        "Employee",
+        "Vendor",
+        "EmployeeGroup",
+        "VendorGroup"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "enum": [
+            "Employee",
+            "Vendor",
+            "EmployeeGroup",
+            "VendorGroup"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "AssignedResourceType",
+            "Values": [
+              {
+                "Name": "Employee",
+                "Description": "Resource type is employee",
+                "Value": 9
+              },
+              {
+                "Name": "Vendor",
+                "Description": "Resource type is vendor",
+                "Value": 29
+              },
+              {
+                "Name": "EmployeeGroup",
+                "Description": "Resource type is employee group",
+                "Value": 74
+              },
+              {
+                "Name": "VendorGroup",
+                "Description": "Resource type is vendor group",
+                "Value": 136
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "required": true
+      },
+      "x-enumDetails": {
+        "Name": "AssignedResourceType",
+        "Values": [
+          {
+            "Name": "Employee",
+            "Description": "Resource type is employee",
+            "Value": 9
+          },
+          {
+            "Name": "Vendor",
+            "Description": "Resource type is vendor",
+            "Value": 29
+          },
+          {
+            "Name": "EmployeeGroup",
+            "Description": "Resource type is employee group",
+            "Value": 74
+          },
+          {
+            "Name": "VendorGroup",
+            "Description": "Resource type is vendor group",
+            "Value": 136
+          }
+        ]
+      }
+    },
+    "resource": {
+      "description": "Name of the resource allocated",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "projectId": {
+      "format": "uuid",
+      "description": "Identifier of the project to which a resource is allocated",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "project": {
+      "description": "Name of the project to which a resource is allocated",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "itemId": {
+      "format": "uuid",
+      "description": "Identifier of the item allocated",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "itemType": {
+      "description": "Type of the item allocated e.g., activity, expense, etc.",
+      "enum": [
+        "Activity",
+        "Expense",
+        "ActivityGroup",
+        "ExpenseGroup"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "Activity",
+            "Expense",
+            "ActivityGroup",
+            "ExpenseGroup"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ItemType",
+            "Values": [
+              {
+                "Name": "Activity",
+                "Description": "Allocated item type is activity",
+                "Value": 1
+              },
+              {
+                "Name": "Expense",
+                "Description": "Allocated item type is expense",
+                "Value": 21
+              },
+              {
+                "Name": "ActivityGroup",
+                "Description": "Allocated item type is activity group",
+                "Value": 139
+              },
+              {
+                "Name": "ExpenseGroup",
+                "Description": "Allocated item type is expense group",
+                "Value": 140
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "required": true
+      },
+      "x-enumDetails": {
+        "Name": "ItemType",
+        "Values": [
+          {
+            "Name": "Activity",
+            "Description": "Allocated item type is activity",
+            "Value": 1
+          },
+          {
+            "Name": "Expense",
+            "Description": "Allocated item type is expense",
+            "Value": 21
+          },
+          {
+            "Name": "ActivityGroup",
+            "Description": "Allocated item type is activity group",
+            "Value": 139
+          },
+          {
+            "Name": "ExpenseGroup",
+            "Description": "Allocated item type is expense group",
+            "Value": 140
+          }
+        ]
+      }
+    },
+    "item": {
+      "description": "Name of the allocated item",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "resourceTitle": {
+      "description": "Title of an allocated resource. It does not apply on resource groups, e.g., employee group or vendor group",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "followsAllocationId": {
+      "format": "uuid",
+      "description": "Represents the identifier of the predecessor allocation",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "followsAllocation": {
+      "description": "Name of the predecessor task allocation",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "memo": {
+      "description": "Records any extra information or details about an allocation",
+      "type": "string"
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

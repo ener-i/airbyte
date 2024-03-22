@@ -1,0 +1,309 @@
+{
+  "required": [
+    "amount",
+    "projectId"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "amount": {
+      "format": "double",
+      "description": "Represents the bill amount before any retainer is applied",
+      "type": "number",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "remindOn": {
+      "format": "date-time",
+      "description": "Date when you intend to bill the client",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "retainer": {
+      "format": "double",
+      "description": "Retainer amount applied to the invoice",
+      "type": "number",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "status": {
+      "description": "Determines the status of a billing schedule",
+      "enum": [
+        "UnBilled",
+        "Locked",
+        "Processed"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "UnBilled",
+            "Locked",
+            "Processed"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "BilledStatus",
+            "Values": [
+              {
+                "Name": "UnBilled",
+                "Description": "Status is un-billed",
+                "Value": 0
+              },
+              {
+                "Name": "Locked",
+                "Description": "Status is locked",
+                "Value": 1
+              },
+              {
+                "Name": "Processed",
+                "Description": "Status is billed",
+                "Value": 2
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      },
+      "x-enumDetails": {
+        "Name": "BilledStatus",
+        "Values": [
+          {
+            "Name": "UnBilled",
+            "Description": "Status is un-billed",
+            "Value": 0
+          },
+          {
+            "Name": "Locked",
+            "Description": "Status is locked",
+            "Value": 1
+          },
+          {
+            "Name": "Processed",
+            "Description": "Status is billed",
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "netBill": {
+      "format": "double",
+      "description": "Represents the net bill; the main tax (MST) and billable expenses are added to it",
+      "type": "number",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "processedOn": {
+      "format": "date-time",
+      "description": "Date on which the invoice is processed",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "invoiceNumber": {
+      "description": "Non-editable sequence number for the billing records",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "invoiceId": {
+      "format": "uuid",
+      "description": "Identifier of the invoice",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "memo": {
+      "description": "Records any extra information or details about the billing schedule",
+      "type": "string"
+    },
+    "useMemoOnInvoice": {
+      "description": "Indicates whether memo is used on an invoice or not",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "includeExtraServices": {
+      "description": "Indicates whether extra services are included in the contract amount or not",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "includeExtraExpenses": {
+      "description": "Indicates whether extra expenses are included in the contract amount or not",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "priority": {
+      "format": "int32",
+      "description": "Determines the priority of the billing schedule",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "projectId": {
+      "format": "uuid",
+      "description": "Identifier of the project to which the billing schedule belongs",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "project": {
+      "description": "Name of the project to which the billing schedule belongs",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

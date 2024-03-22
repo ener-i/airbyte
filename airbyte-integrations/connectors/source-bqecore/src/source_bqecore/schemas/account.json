@@ -1,0 +1,838 @@
+{
+  "description": "",
+  "required": [
+    "code",
+    "name",
+    "type"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "code": {
+      "description": "Represents the name of your account along with the ID",
+      "maxLength": 50,
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2",
+        "maxLength": "50"
+      }
+    },
+    "type": {
+      "description": "Determines the type of account, e.g., credit card, bank, etc.",
+      "enum": [
+        "AccountsPayable",
+        "AccountsReceivable",
+        "Bank",
+        "CostofGoodsSold",
+        "CreditCard",
+        "Equity",
+        "Expense",
+        "FixedAsset",
+        "Income",
+        "LongTermLiability",
+        "NonPosting",
+        "OtherAsset",
+        "OtherCurrentAsset",
+        "OtherCurrentLiability",
+        "OtherExpense",
+        "OtherIncome",
+        "NotDefined"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum AccountTypes",
+          "enum": [
+            "AccountsPayable",
+            "AccountsReceivable",
+            "Bank",
+            "CostofGoodsSold",
+            "CreditCard",
+            "Equity",
+            "Expense",
+            "FixedAsset",
+            "Income",
+            "LongTermLiability",
+            "NonPosting",
+            "OtherAsset",
+            "OtherCurrentAsset",
+            "OtherCurrentLiability",
+            "OtherExpense",
+            "OtherIncome",
+            "NotDefined"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "AccountType",
+            "Values": [
+              {
+                "Name": "AccountsPayable",
+                "Description": "Accounts Payable",
+                "Value": 0
+              },
+              {
+                "Name": "AccountsReceivable",
+                "Description": "Accounts Receivable",
+                "Value": 1
+              },
+              {
+                "Name": "Bank",
+                "Description": "Bank account",
+                "Value": 2
+              },
+              {
+                "Name": "CostofGoodsSold",
+                "Description": "Cost of Goods Sold account",
+                "Value": 3
+              },
+              {
+                "Name": "CreditCard",
+                "Description": "Credit Card account",
+                "Value": 4
+              },
+              {
+                "Name": "Equity",
+                "Description": "Equity account",
+                "Value": 5
+              },
+              {
+                "Name": "Expense",
+                "Description": "Expense account",
+                "Value": 6
+              },
+              {
+                "Name": "FixedAsset",
+                "Description": "Fixed Asset account",
+                "Value": 7
+              },
+              {
+                "Name": "Income",
+                "Description": "Income account",
+                "Value": 8
+              },
+              {
+                "Name": "LongTermLiability",
+                "Description": "Long Term Liability account",
+                "Value": 9
+              },
+              {
+                "Name": "NonPosting",
+                "Description": "Non Posting account",
+                "Value": 10
+              },
+              {
+                "Name": "OtherAsset",
+                "Description": "Other Asset account",
+                "Value": 11
+              },
+              {
+                "Name": "OtherCurrentAsset",
+                "Description": "Other Current Asset account",
+                "Value": 12
+              },
+              {
+                "Name": "OtherCurrentLiability",
+                "Description": "Other Current Liability account",
+                "Value": 13
+              },
+              {
+                "Name": "OtherExpense",
+                "Description": "Other Expense account",
+                "Value": 14
+              },
+              {
+                "Name": "OtherIncome",
+                "Description": "Other Income account",
+                "Value": 15
+              },
+              {
+                "Name": "NotDefined",
+                "Description": "Not Defined account",
+                "Value": 16
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      },
+      "x-enumDetails": {
+        "Name": "AccountType",
+        "Values": [
+          {
+            "Name": "AccountsPayable",
+            "Description": "Accounts Payable",
+            "Value": 0
+          },
+          {
+            "Name": "AccountsReceivable",
+            "Description": "Accounts Receivable",
+            "Value": 1
+          },
+          {
+            "Name": "Bank",
+            "Description": "Bank account",
+            "Value": 2
+          },
+          {
+            "Name": "CostofGoodsSold",
+            "Description": "Cost of Goods Sold account",
+            "Value": 3
+          },
+          {
+            "Name": "CreditCard",
+            "Description": "Credit Card account",
+            "Value": 4
+          },
+          {
+            "Name": "Equity",
+            "Description": "Equity account",
+            "Value": 5
+          },
+          {
+            "Name": "Expense",
+            "Description": "Expense account",
+            "Value": 6
+          },
+          {
+            "Name": "FixedAsset",
+            "Description": "Fixed Asset account",
+            "Value": 7
+          },
+          {
+            "Name": "Income",
+            "Description": "Income account",
+            "Value": 8
+          },
+          {
+            "Name": "LongTermLiability",
+            "Description": "Long Term Liability account",
+            "Value": 9
+          },
+          {
+            "Name": "NonPosting",
+            "Description": "Non Posting account",
+            "Value": 10
+          },
+          {
+            "Name": "OtherAsset",
+            "Description": "Other Asset account",
+            "Value": 11
+          },
+          {
+            "Name": "OtherCurrentAsset",
+            "Description": "Other Current Asset account",
+            "Value": 12
+          },
+          {
+            "Name": "OtherCurrentLiability",
+            "Description": "Other Current Liability account",
+            "Value": 13
+          },
+          {
+            "Name": "OtherExpense",
+            "Description": "Other Expense account",
+            "Value": 14
+          },
+          {
+            "Name": "OtherIncome",
+            "Description": "Other Income account",
+            "Value": 15
+          },
+          {
+            "Name": "NotDefined",
+            "Description": "Not Defined account",
+            "Value": 16
+          }
+        ]
+      }
+    },
+    "name": {
+      "description": "Name of an account",
+      "maxLength": 65,
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "maxLength": "65"
+      }
+    },
+    "displayAccount": {
+      "description": "Represents the display account as per Global Settings",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "description": {
+      "description": "Description of your account",
+      "maxLength": 255,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "255"
+      }
+    },
+    "level": {
+      "format": "int32",
+      "description": "Determines the hierarchy level of an account",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "rootAccountId": {
+      "format": "uuid",
+      "description": "Identifier of the root or top-level account",
+      "type": "string"
+    },
+    "isActive": {
+      "description": "If true, account is active",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "parentAccountId": {
+      "format": "uuid",
+      "description": "Identifier of the parent account to which an account belongs",
+      "type": "string"
+    },
+    "parentAccount": {
+      "description": "Name of the parent account to which an account belongs",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "openingBalance": {
+      "format": "double",
+      "description": "Opening balance of an account",
+      "type": "number"
+    },
+    "openingBalanceAsOf": {
+      "format": "date-time",
+      "description": "Represents the opening balance of your account on a specific date in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string"
+    },
+    "routingNumber": {
+      "description": "Routing number of the account",
+      "type": "string"
+    },
+    "runningBalance": {
+      "format": "double",
+      "description": "Represents all reconciled as well as unreconciled transactions",
+      "type": "number",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "taxLine": {
+      "description": "Tax line number, used in preparing a tax return. It is needed only if you prepare your company's tax return using an accounting software that integrates with CORE.",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100"
+      }
+    },
+    "customFields": {
+      "description": "List of custom fields in the account",
+      "type": "array",
+      "items": {
+        "required": [
+          "definitionId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "value": {
+            "description": "Value contained in the custom field",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "label": {
+            "description": "Name of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "definitionId": {
+            "format": "uuid",
+            "description": "Gets or sets the definition identifier.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "type": {
+            "description": "Type of custom field, e.g., text, date, etc.",
+            "enum": [
+              "Text",
+              "Date",
+              "Numeric",
+              "Currency",
+              "Decimal",
+              "Memo",
+              "RTF",
+              "Boolean",
+              "Enum",
+              "Guid",
+              "Html",
+              "Dropdown",
+              "TextboxWithoutAutoComplete",
+              "NumericUpDown",
+              "List"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Text",
+                  "Date",
+                  "Numeric",
+                  "Currency",
+                  "Decimal",
+                  "Memo",
+                  "RTF",
+                  "Boolean",
+                  "Enum",
+                  "Guid",
+                  "Html",
+                  "Dropdown",
+                  "TextboxWithoutAutoComplete",
+                  "NumericUpDown",
+                  "List"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "CustomFieldType",
+                  "Values": [
+                    {
+                      "Name": "Text",
+                      "Description": "Custom field type is plain text",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Date",
+                      "Description": "Custom field type is date",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Numeric",
+                      "Description": "Custom field type is numeric",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Currency",
+                      "Description": "Custom field type is currency",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Decimal",
+                      "Description": "Custom field type is decimal",
+                      "Value": 4
+                    },
+                    {
+                      "Name": "Memo",
+                      "Description": "Custom field type is memo",
+                      "Value": 5
+                    },
+                    {
+                      "Name": "RTF",
+                      "Description": "Custom field type is rich text format",
+                      "Value": 6
+                    },
+                    {
+                      "Name": "Boolean",
+                      "Description": "Custom field type is boolean",
+                      "Value": 7
+                    },
+                    {
+                      "Name": "Enum",
+                      "Description": "Custom field type is enum",
+                      "Value": 8
+                    },
+                    {
+                      "Name": "Guid",
+                      "Description": "Custom field type is unique identifier",
+                      "Value": 9
+                    },
+                    {
+                      "Name": "Html",
+                      "Description": "Custom field type is html",
+                      "Value": 10
+                    },
+                    {
+                      "Name": "Dropdown",
+                      "Description": "Custom field type is drop-down",
+                      "Value": 11
+                    },
+                    {
+                      "Name": "TextboxWithoutAutoComplete",
+                      "Description": "Custom field type is text box without auto-complete",
+                      "Value": 12
+                    },
+                    {
+                      "Name": "NumericUpDown",
+                      "Description": "Custom field type is numeric up-down",
+                      "Value": 13
+                    },
+                    {
+                      "Name": "List",
+                      "Description": "Custom field type is a list",
+                      "Value": 14
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            },
+            "x-enumDetails": {
+              "Name": "CustomFieldType",
+              "Values": [
+                {
+                  "Name": "Text",
+                  "Description": "Custom field type is plain text",
+                  "Value": 0
+                },
+                {
+                  "Name": "Date",
+                  "Description": "Custom field type is date",
+                  "Value": 1
+                },
+                {
+                  "Name": "Numeric",
+                  "Description": "Custom field type is numeric",
+                  "Value": 2
+                },
+                {
+                  "Name": "Currency",
+                  "Description": "Custom field type is currency",
+                  "Value": 3
+                },
+                {
+                  "Name": "Decimal",
+                  "Description": "Custom field type is decimal",
+                  "Value": 4
+                },
+                {
+                  "Name": "Memo",
+                  "Description": "Custom field type is memo",
+                  "Value": 5
+                },
+                {
+                  "Name": "RTF",
+                  "Description": "Custom field type is rich text format",
+                  "Value": 6
+                },
+                {
+                  "Name": "Boolean",
+                  "Description": "Custom field type is boolean",
+                  "Value": 7
+                },
+                {
+                  "Name": "Enum",
+                  "Description": "Custom field type is enum",
+                  "Value": 8
+                },
+                {
+                  "Name": "Guid",
+                  "Description": "Custom field type is unique identifier",
+                  "Value": 9
+                },
+                {
+                  "Name": "Html",
+                  "Description": "Custom field type is html",
+                  "Value": 10
+                },
+                {
+                  "Name": "Dropdown",
+                  "Description": "Custom field type is drop-down",
+                  "Value": 11
+                },
+                {
+                  "Name": "TextboxWithoutAutoComplete",
+                  "Description": "Custom field type is text box without auto-complete",
+                  "Value": 12
+                },
+                {
+                  "Name": "NumericUpDown",
+                  "Description": "Custom field type is numeric up-down",
+                  "Value": 13
+                },
+                {
+                  "Name": "List",
+                  "Description": "Custom field type is a list",
+                  "Value": 14
+                }
+              ]
+            }
+          }
+        }
+      },
+      "x-propertyAttributes": {
+        "allowPatch": true
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,3334 @@
+{
+  "description": "",
+  "required": [
+    "date",
+    "number",
+    "vendorId"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "number": {
+      "description": "This represents a bill number",
+      "maxLength": 50,
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2",
+        "maxLength": "50"
+      }
+    },
+    "date": {
+      "format": "date-time",
+      "description": "Date when a bill is created in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "vendorId": {
+      "format": "uuid",
+      "description": "Identifier of a vendor",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "vendor": {
+      "description": "Name of a vendor",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "memo": {
+      "description": "Records any extra information or details about a bill",
+      "type": "string"
+    },
+    "dueDate": {
+      "format": "date-time",
+      "description": "The due date of a bill based on the payment terms set in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string"
+    },
+    "referenceNumber": {
+      "description": "Reference number used to track a bill",
+      "maxLength": 200,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "200"
+      }
+    },
+    "amount": {
+      "format": "double",
+      "description": "Total amount of a bill",
+      "type": "number",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "lineItems": {
+      "description": "List of line items on a bill",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "itemId",
+          "itemType",
+          "projectId",
+          "rate",
+          "units"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "itemId": {
+            "format": "uuid",
+            "description": "Identifier of an item",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "item": {
+            "description": "Name of an item",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "projectId": {
+            "format": "uuid",
+            "description": "Identifier of a project against which the items are being charged",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "project": {
+            "description": "Name of a project against which the items are being charged",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "rate": {
+            "format": "double",
+            "description": "Represents the rate of service or expense item",
+            "type": "number",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "units": {
+            "format": "double",
+            "description": "Represents the number of service hours or expenses units",
+            "type": "number",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "amount": {
+            "format": "double",
+            "description": "The total cost amount of a service or expense item",
+            "type": "number"
+          },
+          "description": {
+            "description": "Description of a service or an expense item",
+            "maxLength": 100,
+            "type": "string",
+            "x-propertyAttributes": {
+              "maxLength": "100"
+            }
+          },
+          "itemType": {
+            "description": "Represents the type of item e.g., service or expense",
+            "enum": [
+              "Activity",
+              "Expense"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Activity",
+                  "Expense"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "LineItemType",
+                  "Values": [
+                    {
+                      "Name": "Activity",
+                      "Description": "Line item type is activity",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Expense",
+                      "Description": "Line item type is expense",
+                      "Value": 21
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "required": true
+            },
+            "x-enumDetails": {
+              "Name": "LineItemType",
+              "Values": [
+                {
+                  "Name": "Activity",
+                  "Description": "Line item type is activity",
+                  "Value": 1
+                },
+                {
+                  "Name": "Expense",
+                  "Description": "Line item type is expense",
+                  "Value": 21
+                }
+              ]
+            }
+          },
+          "memo": {
+            "description": "Records any extra information or details about a line item",
+            "type": "string"
+          },
+          "billable": {
+            "description": "Indicates whether the item is billable or not",
+            "type": "boolean"
+          },
+          "extra": {
+            "description": "If true, line item is marked as extra",
+            "type": "boolean"
+          },
+          "markup": {
+            "format": "double",
+            "description": "Markup determines the percentage by which you can increase the cost of an expense",
+            "type": "number"
+          },
+          "purchaseTaxRate": {
+            "format": "double",
+            "description": "This is the tax paid by the company on an expense item and is subtracted from the charge amount to avoid double-taxation for a client",
+            "type": "number"
+          },
+          "incomeAccountId": {
+            "format": "uuid",
+            "description": "Identifier of an income account. It determines where the vendor bill line items get posted",
+            "type": "string"
+          },
+          "incomeAccount": {
+            "description": "Name of an income account",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "expenseAccountId": {
+            "format": "uuid",
+            "description": "Identifier of an expense account. It determines where the bill line items get posted",
+            "type": "string"
+          },
+          "expenseAccount": {
+            "description": "Name of an expense account",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "classId": {
+            "format": "uuid",
+            "description": "Identifier of the class",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "class": {
+            "description": "Name of the class",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True",
+              "coreParameter": "2"
+            }
+          },
+          "billRate": {
+            "format": "double",
+            "description": "Gets or sets the bill rate.",
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expenseItems": {
+      "description": "List of expense line items on a bill",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "accountId",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "account": {
+            "description": "Name of an account to which a bill is posted",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "accountId": {
+            "format": "uuid",
+            "description": "Identifier of an account to which a bill is posted",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "amount": {
+            "format": "double",
+            "description": "The total cost amount for a service or expense item",
+            "type": "number",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "memo": {
+            "description": "Records any extra information or details about service/expense items",
+            "type": "string"
+          },
+          "entityId": {
+            "format": "uuid",
+            "description": "Identifier of an entity",
+            "type": "string"
+          },
+          "entity": {
+            "description": "Name of an entity",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "entityType": {
+            "description": "Determines the type of entity",
+            "enum": [
+              "None",
+              "CLIENT",
+              "EMPLOYEE",
+              "PROJECT",
+              "VENDOR",
+              "CHECK",
+              "CREDITCARD",
+              "EMPLOYEEGROUP",
+              "CONTACT",
+              "VENDORGROUP",
+              "ClientGroup",
+              "CLIENTCONTACT"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum PayeeType",
+                "enum": [
+                  "None",
+                  "CLIENT",
+                  "EMPLOYEE",
+                  "PROJECT",
+                  "VENDOR",
+                  "CHECK",
+                  "CREDITCARD",
+                  "EMPLOYEEGROUP",
+                  "CONTACT",
+                  "VENDORGROUP",
+                  "ClientGroup",
+                  "CLIENTCONTACT"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "PayeeType",
+                  "Values": [
+                    {
+                      "Name": "None",
+                      "Description": "No payee type",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "CLIENT",
+                      "Description": "Client is the payee type",
+                      "Value": 6
+                    },
+                    {
+                      "Name": "EMPLOYEE",
+                      "Description": "Employee is the payee type",
+                      "Value": 9
+                    },
+                    {
+                      "Name": "PROJECT",
+                      "Description": "Project is the payee type",
+                      "Value": 16
+                    },
+                    {
+                      "Name": "VENDOR",
+                      "Description": "Vendor is the payee type",
+                      "Value": 29
+                    },
+                    {
+                      "Name": "CHECK",
+                      "Description": "Check is the payee type",
+                      "Value": 59
+                    },
+                    {
+                      "Name": "CREDITCARD",
+                      "Description": "Credit card is the payee type",
+                      "Value": 66
+                    },
+                    {
+                      "Name": "EMPLOYEEGROUP",
+                      "Description": "Employee group is the payee type",
+                      "Value": 74
+                    },
+                    {
+                      "Name": "CONTACT",
+                      "Description": "Contact is the payee type",
+                      "Value": 76
+                    },
+                    {
+                      "Name": "VENDORGROUP",
+                      "Description": "Vendor group is the payee type",
+                      "Value": 136
+                    },
+                    {
+                      "Name": "ClientGroup",
+                      "Description": "Client group is the payee type",
+                      "Value": 137
+                    },
+                    {
+                      "Name": "CLIENTCONTACT",
+                      "Description": "Client contact is the payee type",
+                      "Value": 149
+                    }
+                  ]
+                },
+                "x-enumDetails": {
+                  "Name": "PayeeType",
+                  "Values": [
+                    {
+                      "Name": "None",
+                      "Description": "No payee type",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "CLIENT",
+                      "Description": "Client is the payee type",
+                      "Value": 6
+                    },
+                    {
+                      "Name": "EMPLOYEE",
+                      "Description": "Employee is the payee type",
+                      "Value": 9
+                    },
+                    {
+                      "Name": "PROJECT",
+                      "Description": "Project is the payee type",
+                      "Value": 16
+                    },
+                    {
+                      "Name": "VENDOR",
+                      "Description": "Vendor is the payee type",
+                      "Value": 29
+                    },
+                    {
+                      "Name": "CHECK",
+                      "Description": "Check is the payee type",
+                      "Value": 59
+                    },
+                    {
+                      "Name": "CREDITCARD",
+                      "Description": "Credit card is the payee type",
+                      "Value": 66
+                    },
+                    {
+                      "Name": "EMPLOYEEGROUP",
+                      "Description": "Employee group is the payee type",
+                      "Value": 74
+                    },
+                    {
+                      "Name": "CONTACT",
+                      "Description": "Contact is the payee type",
+                      "Value": 76
+                    },
+                    {
+                      "Name": "VENDORGROUP",
+                      "Description": "Vendor group is the payee type",
+                      "Value": 136
+                    },
+                    {
+                      "Name": "ClientGroup",
+                      "Description": "Client group is the payee type",
+                      "Value": 137
+                    },
+                    {
+                      "Name": "CLIENTCONTACT",
+                      "Description": "Client contact is the payee type",
+                      "Value": 149
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "PayeeType",
+              "Values": [
+                {
+                  "Name": "None",
+                  "Description": "No payee type",
+                  "Value": 0
+                },
+                {
+                  "Name": "CLIENT",
+                  "Description": "Client is the payee type",
+                  "Value": 6
+                },
+                {
+                  "Name": "EMPLOYEE",
+                  "Description": "Employee is the payee type",
+                  "Value": 9
+                },
+                {
+                  "Name": "PROJECT",
+                  "Description": "Project is the payee type",
+                  "Value": 16
+                },
+                {
+                  "Name": "VENDOR",
+                  "Description": "Vendor is the payee type",
+                  "Value": 29
+                },
+                {
+                  "Name": "CHECK",
+                  "Description": "Check is the payee type",
+                  "Value": 59
+                },
+                {
+                  "Name": "CREDITCARD",
+                  "Description": "Credit card is the payee type",
+                  "Value": 66
+                },
+                {
+                  "Name": "EMPLOYEEGROUP",
+                  "Description": "Employee group is the payee type",
+                  "Value": 74
+                },
+                {
+                  "Name": "CONTACT",
+                  "Description": "Contact is the payee type",
+                  "Value": 76
+                },
+                {
+                  "Name": "VENDORGROUP",
+                  "Description": "Vendor group is the payee type",
+                  "Value": 136
+                },
+                {
+                  "Name": "ClientGroup",
+                  "Description": "Client group is the payee type",
+                  "Value": 137
+                },
+                {
+                  "Name": "CLIENTCONTACT",
+                  "Description": "Client contact is the payee type",
+                  "Value": 149
+                }
+              ]
+            }
+          },
+          "classId": {
+            "format": "uuid",
+            "description": "Identifier of the class",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "class": {
+            "description": "Name of the class",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True",
+              "coreParameter": "2"
+            }
+          }
+        }
+      }
+    },
+    "workflow": {
+      "description": "Determines a list of workflow",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "actionById"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "date": {
+            "format": "date-time",
+            "description": "Represents the date when an event took place in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string"
+          },
+          "action": {
+            "description": "Determines the action to be taken, e.g., submit, approve, forward, etc.",
+            "enum": [
+              "UnSubmit",
+              "Submit",
+              "Approve",
+              "Forward",
+              "Reject",
+              "UnApprove"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum WorkflowAction",
+                "enum": [
+                  "UnSubmit",
+                  "Submit",
+                  "Approve",
+                  "Forward",
+                  "Reject",
+                  "UnApprove"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "WorkflowAction",
+                  "Values": [
+                    {
+                      "Name": "UnSubmit",
+                      "Description": "Workflow action is un-submitted",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Submit",
+                      "Description": "Workflow action is submitted",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Approve",
+                      "Description": "Workflow action is approved",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Forward",
+                      "Description": "Workflow action is forwarded",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Reject",
+                      "Description": "Workflow action is rejected",
+                      "Value": 4
+                    },
+                    {
+                      "Name": "UnApprove",
+                      "Description": "Workflow action is un-approved",
+                      "Value": 5
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            },
+            "x-enumDetails": {
+              "Name": "WorkflowAction",
+              "Values": [
+                {
+                  "Name": "UnSubmit",
+                  "Description": "Workflow action is un-submitted",
+                  "Value": 0
+                },
+                {
+                  "Name": "Submit",
+                  "Description": "Workflow action is submitted",
+                  "Value": 1
+                },
+                {
+                  "Name": "Approve",
+                  "Description": "Workflow action is approved",
+                  "Value": 2
+                },
+                {
+                  "Name": "Forward",
+                  "Description": "Workflow action is forwarded",
+                  "Value": 3
+                },
+                {
+                  "Name": "Reject",
+                  "Description": "Workflow action is rejected",
+                  "Value": 4
+                },
+                {
+                  "Name": "UnApprove",
+                  "Description": "Workflow action is un-approved",
+                  "Value": 5
+                }
+              ]
+            }
+          },
+          "type": {
+            "description": "Determines the workflow type, e.g., billing, payroll, payment",
+            "enum": [
+              "BillingAndPayroll",
+              "Billing",
+              "Payroll",
+              "Payment",
+              "NotSpecified"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "BillingAndPayroll",
+                  "Billing",
+                  "Payroll",
+                  "Payment",
+                  "NotSpecified"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "WorkflowType",
+                  "Values": [
+                    {
+                      "Name": "BillingAndPayroll",
+                      "Description": "Workflow type is billing and payroll",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Billing",
+                      "Description": "Workflow type is billing",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Payroll",
+                      "Description": "Workflow type is payroll",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Payment",
+                      "Description": "Workflow type is payment",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "NotSpecified",
+                      "Description": "Workflow type is not specifed and the value will be calculated",
+                      "Value": -1
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            },
+            "x-enumDetails": {
+              "Name": "WorkflowType",
+              "Values": [
+                {
+                  "Name": "BillingAndPayroll",
+                  "Description": "Workflow type is billing and payroll",
+                  "Value": 0
+                },
+                {
+                  "Name": "Billing",
+                  "Description": "Workflow type is billing",
+                  "Value": 1
+                },
+                {
+                  "Name": "Payroll",
+                  "Description": "Workflow type is payroll",
+                  "Value": 2
+                },
+                {
+                  "Name": "Payment",
+                  "Description": "Workflow type is payment",
+                  "Value": 3
+                },
+                {
+                  "Name": "NotSpecified",
+                  "Description": "Workflow type is not specifed and the value will be calculated",
+                  "Value": -1
+                }
+              ]
+            }
+          },
+          "sendToId": {
+            "format": "uuid",
+            "description": "Identifier of a person to whom the event was sent for further action",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "sendTo": {
+            "description": "Name of a person to whom the event was sent for further action",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True",
+              "coreParameter": "0"
+            }
+          },
+          "actionById": {
+            "format": "uuid",
+            "description": "Identifier of an employee or a vendor who has taken some action on the entry, e.g., A manager approved a time entry",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true,
+              "coreParameter": "0"
+            }
+          },
+          "actionBy": {
+            "description": "Name of an employee or a vendor who has taken some action on the entry, e.g., A manager approved a time entry",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True",
+              "coreParameter": "0"
+            }
+          },
+          "memo": {
+            "description": "Records any extra information or details about a workflow",
+            "type": "string"
+          },
+          "submitTo": {
+            "description": "Determines to whom the workflow was submitted, e.g., client manager, project manager, my manager",
+            "enum": [
+              "Specific",
+              "ClientManager",
+              "ProjectManager",
+              "MyManager",
+              "Default"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum SubmitToOption",
+                "enum": [
+                  "Specific",
+                  "ClientManager",
+                  "ProjectManager",
+                  "MyManager",
+                  "Default"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "SubmitToOption",
+                  "Values": [
+                    {
+                      "Name": "Specific",
+                      "Description": "Submit to option represents a specific resource",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "ClientManager",
+                      "Description": "Submit to option represents client manager",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "ProjectManager",
+                      "Description": "Submit to option represents project manager",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "MyManager",
+                      "Description": "Submit to option represents my manager",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Default",
+                      "Description": "Submit to option represents default",
+                      "Value": -1
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "SubmitToOption",
+              "Values": [
+                {
+                  "Name": "Specific",
+                  "Description": "Submit to option represents a specific resource",
+                  "Value": 0
+                },
+                {
+                  "Name": "ClientManager",
+                  "Description": "Submit to option represents client manager",
+                  "Value": 1
+                },
+                {
+                  "Name": "ProjectManager",
+                  "Description": "Submit to option represents project manager",
+                  "Value": 2
+                },
+                {
+                  "Name": "MyManager",
+                  "Description": "Submit to option represents my manager",
+                  "Value": 3
+                },
+                {
+                  "Name": "Default",
+                  "Description": "Submit to option represents default",
+                  "Value": -1
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "accountSplits": {
+      "description": "Represents the account splits",
+      "allOf": [
+        {
+          "description": "",
+          "type": "object",
+          "properties": {
+            "cash": {
+              "description": "List of cash account splits",
+              "type": "array",
+              "items": {
+                "description": "",
+                "type": "object",
+                "properties": {
+                  "accountId": {
+                    "format": "uuid",
+                    "description": "Identifier of the account used in the transaction",
+                    "type": "string"
+                  },
+                  "account": {
+                    "description": "Name of the account used in the transaction",
+                    "type": "string",
+                    "x-propertyAttributes": {
+                      "readOnly": "True"
+                    }
+                  },
+                  "amount": {
+                    "format": "double",
+                    "description": "Transaction amount",
+                    "type": "number"
+                  },
+                  "transactionType": {
+                    "description": "Type of transaction, e.g., Check, Invoice, etc.",
+                    "enum": [
+                      "Check",
+                      "CheckExpense",
+                      "Invoice",
+                      "TimeEntry",
+                      "ExpenseEntry",
+                      "InvoiceDiscount",
+                      "InvoiceMST",
+                      "InvoiceMET",
+                      "InvoiceLineItemsServiceTax",
+                      "InvoiceLineItemsExpenseTax",
+                      "InvoiceFixedFee",
+                      "InvoiceExpenseNoExpenseLog",
+                      "InvoiceServiceNoTimeEntry",
+                      "ManualInvoice",
+                      "ManualInvoiceDetail",
+                      "ManualInvoiceMiscAmount",
+                      "ManualInvoiceServiceNoLineItem",
+                      "ManualInvoiceExpenseNoLineItem",
+                      "Payment",
+                      "PaymentApplied",
+                      "RetainerUsed",
+                      "CreditPayment",
+                      "BadDebt",
+                      "WriteOff",
+                      "RetainerReceived",
+                      "RetainerLiability",
+                      "CreditAsRetainer",
+                      "InvoiceDebit",
+                      "DebitsApplied",
+                      "NSFDebit",
+                      "NSFDebitsApplied",
+                      "Deposit",
+                      "DepositDetail",
+                      "Bill",
+                      "BillExpenseDetail",
+                      "PurchaseTax",
+                      "Transfer",
+                      "TransferDetail",
+                      "BillCredit",
+                      "BillCreditDetail",
+                      "BillPay",
+                      "BillPayDetail",
+                      "BillPayDiscount",
+                      "BillPayCreditCard",
+                      "GenJournal",
+                      "GenJournalDetail",
+                      "CreditCardCharge",
+                      "CreditCardChargeExpense",
+                      "CreditCardCredit",
+                      "CreditCardCreditExpense",
+                      "CreditMemo",
+                      "CreditMemoClientCredit",
+                      "CreditMemoRefundRetainer",
+                      "InvalidTransaction",
+                      "SystemAdjustment",
+                      "Other"
+                    ],
+                    "type": "string",
+                    "allOf": [
+                      {
+                        "description": "Enum AccountingTransactionType",
+                        "enum": [
+                          "Check",
+                          "CheckExpense",
+                          "Invoice",
+                          "TimeEntry",
+                          "ExpenseEntry",
+                          "InvoiceDiscount",
+                          "InvoiceMST",
+                          "InvoiceMET",
+                          "InvoiceLineItemsServiceTax",
+                          "InvoiceLineItemsExpenseTax",
+                          "InvoiceFixedFee",
+                          "InvoiceExpenseNoExpenseLog",
+                          "InvoiceServiceNoTimeEntry",
+                          "ManualInvoice",
+                          "ManualInvoiceDetail",
+                          "ManualInvoiceMiscAmount",
+                          "ManualInvoiceServiceNoLineItem",
+                          "ManualInvoiceExpenseNoLineItem",
+                          "Payment",
+                          "PaymentApplied",
+                          "RetainerUsed",
+                          "CreditPayment",
+                          "BadDebt",
+                          "WriteOff",
+                          "RetainerReceived",
+                          "RetainerLiability",
+                          "CreditAsRetainer",
+                          "InvoiceDebit",
+                          "DebitsApplied",
+                          "NSFDebit",
+                          "NSFDebitsApplied",
+                          "Deposit",
+                          "DepositDetail",
+                          "Bill",
+                          "BillExpenseDetail",
+                          "PurchaseTax",
+                          "Transfer",
+                          "TransferDetail",
+                          "BillCredit",
+                          "BillCreditDetail",
+                          "BillPay",
+                          "BillPayDetail",
+                          "BillPayDiscount",
+                          "BillPayCreditCard",
+                          "GenJournal",
+                          "GenJournalDetail",
+                          "CreditCardCharge",
+                          "CreditCardChargeExpense",
+                          "CreditCardCredit",
+                          "CreditCardCreditExpense",
+                          "CreditMemo",
+                          "CreditMemoClientCredit",
+                          "CreditMemoRefundRetainer",
+                          "InvalidTransaction",
+                          "SystemAdjustment",
+                          "Other"
+                        ],
+                        "type": "string",
+                        "enumDetails": {
+                          "Name": "AccountingTransactionType",
+                          "Values": [
+                            {
+                              "Name": "Check",
+                              "Description": "The check",
+                              "Value": 100
+                            },
+                            {
+                              "Name": "CheckExpense",
+                              "Description": "The check expense",
+                              "Value": 101
+                            },
+                            {
+                              "Name": "Invoice",
+                              "Description": "The invoice",
+                              "Value": 200
+                            },
+                            {
+                              "Name": "TimeEntry",
+                              "Description": "The time entry",
+                              "Value": 201
+                            },
+                            {
+                              "Name": "ExpenseEntry",
+                              "Description": "The expense entry",
+                              "Value": 202
+                            },
+                            {
+                              "Name": "InvoiceDiscount",
+                              "Description": "The invoice discount",
+                              "Value": 203
+                            },
+                            {
+                              "Name": "InvoiceMST",
+                              "Description": "The invoice MST",
+                              "Value": 204
+                            },
+                            {
+                              "Name": "InvoiceMET",
+                              "Description": "The invoice met",
+                              "Value": 205
+                            },
+                            {
+                              "Name": "InvoiceLineItemsServiceTax",
+                              "Description": "The invoice line items service tax",
+                              "Value": 206
+                            },
+                            {
+                              "Name": "InvoiceLineItemsExpenseTax",
+                              "Description": "The invoice line items expense tax",
+                              "Value": 207
+                            },
+                            {
+                              "Name": "InvoiceFixedFee",
+                              "Description": "The invoice fixed fee",
+                              "Value": 208
+                            },
+                            {
+                              "Name": "InvoiceExpenseNoExpenseLog",
+                              "Description": "The invoice expense no expense log",
+                              "Value": 209
+                            },
+                            {
+                              "Name": "InvoiceServiceNoTimeEntry",
+                              "Description": "The invoice service no time entry",
+                              "Value": 210
+                            },
+                            {
+                              "Name": "ManualInvoice",
+                              "Description": "The manual invoice",
+                              "Value": 250
+                            },
+                            {
+                              "Name": "ManualInvoiceDetail",
+                              "Description": "The manual invoice detail",
+                              "Value": 251
+                            },
+                            {
+                              "Name": "ManualInvoiceMiscAmount",
+                              "Description": "The manual invoice misc amount",
+                              "Value": 252
+                            },
+                            {
+                              "Name": "ManualInvoiceServiceNoLineItem",
+                              "Description": "The manual invoice service no line item",
+                              "Value": 253
+                            },
+                            {
+                              "Name": "ManualInvoiceExpenseNoLineItem",
+                              "Description": "The manual invoice expense no line item",
+                              "Value": 254
+                            },
+                            {
+                              "Name": "Payment",
+                              "Description": "The payment",
+                              "Value": 300
+                            },
+                            {
+                              "Name": "PaymentApplied",
+                              "Description": "The payment applied",
+                              "Value": 301
+                            },
+                            {
+                              "Name": "RetainerUsed",
+                              "Description": "The retainer used",
+                              "Value": 310
+                            },
+                            {
+                              "Name": "CreditPayment",
+                              "Description": "The credit payment",
+                              "Value": 320
+                            },
+                            {
+                              "Name": "BadDebt",
+                              "Description": "The bad debt",
+                              "Value": 321
+                            },
+                            {
+                              "Name": "WriteOff",
+                              "Description": "The write off",
+                              "Value": 330
+                            },
+                            {
+                              "Name": "RetainerReceived",
+                              "Description": "The retainer received",
+                              "Value": 340
+                            },
+                            {
+                              "Name": "RetainerLiability",
+                              "Description": "The retainer liability",
+                              "Value": 341
+                            },
+                            {
+                              "Name": "CreditAsRetainer",
+                              "Description": "The credit as retainer",
+                              "Value": 342
+                            },
+                            {
+                              "Name": "InvoiceDebit",
+                              "Description": "The invoice debit",
+                              "Value": 350
+                            },
+                            {
+                              "Name": "DebitsApplied",
+                              "Description": "The debits applied",
+                              "Value": 351
+                            },
+                            {
+                              "Name": "NSFDebit",
+                              "Description": "The NSF debit",
+                              "Value": 360
+                            },
+                            {
+                              "Name": "NSFDebitsApplied",
+                              "Description": "The NSF debits applied",
+                              "Value": 361
+                            },
+                            {
+                              "Name": "Deposit",
+                              "Description": "The deposit",
+                              "Value": 400
+                            },
+                            {
+                              "Name": "DepositDetail",
+                              "Description": "The deposit detail",
+                              "Value": 401
+                            },
+                            {
+                              "Name": "Bill",
+                              "Description": "The bill",
+                              "Value": 450
+                            },
+                            {
+                              "Name": "BillExpenseDetail",
+                              "Description": "The bill expense detail",
+                              "Value": 451
+                            },
+                            {
+                              "Name": "PurchaseTax",
+                              "Description": "The purchase tax",
+                              "Value": 452
+                            },
+                            {
+                              "Name": "Transfer",
+                              "Description": "The transfer",
+                              "Value": 500
+                            },
+                            {
+                              "Name": "TransferDetail",
+                              "Description": "The transfer detail",
+                              "Value": 501
+                            },
+                            {
+                              "Name": "BillCredit",
+                              "Description": "The bill credit",
+                              "Value": 550
+                            },
+                            {
+                              "Name": "BillCreditDetail",
+                              "Description": "The bill credit detail",
+                              "Value": 551
+                            },
+                            {
+                              "Name": "BillPay",
+                              "Description": "The bill pay",
+                              "Value": 600
+                            },
+                            {
+                              "Name": "BillPayDetail",
+                              "Description": "The bill pay detail",
+                              "Value": 601
+                            },
+                            {
+                              "Name": "BillPayDiscount",
+                              "Description": "The bill pay discount",
+                              "Value": 602
+                            },
+                            {
+                              "Name": "BillPayCreditCard",
+                              "Description": "The bill pay credit card",
+                              "Value": 610
+                            },
+                            {
+                              "Name": "GenJournal",
+                              "Description": "The general journal",
+                              "Value": 650
+                            },
+                            {
+                              "Name": "GenJournalDetail",
+                              "Description": "The general journal detail",
+                              "Value": 651
+                            },
+                            {
+                              "Name": "CreditCardCharge",
+                              "Description": "The credit card charge",
+                              "Value": 700
+                            },
+                            {
+                              "Name": "CreditCardChargeExpense",
+                              "Description": "The credit card charge expense",
+                              "Value": 701
+                            },
+                            {
+                              "Name": "CreditCardCredit",
+                              "Description": "The credit card credit",
+                              "Value": 750
+                            },
+                            {
+                              "Name": "CreditCardCreditExpense",
+                              "Description": "The credit card credit expense",
+                              "Value": 751
+                            },
+                            {
+                              "Name": "CreditMemo",
+                              "Description": "The credit memo",
+                              "Value": 850
+                            },
+                            {
+                              "Name": "CreditMemoClientCredit",
+                              "Description": "The credit memo client credit",
+                              "Value": 851
+                            },
+                            {
+                              "Name": "CreditMemoRefundRetainer",
+                              "Description": "The credit memo refund retainer",
+                              "Value": 852
+                            },
+                            {
+                              "Name": "InvalidTransaction",
+                              "Description": "The invalid transaction",
+                              "Value": 999
+                            },
+                            {
+                              "Name": "SystemAdjustment",
+                              "Description": "The system adjustment",
+                              "Value": 1200
+                            },
+                            {
+                              "Name": "Other",
+                              "Description": "The other",
+                              "Value": 1204
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "x-enumDetails": {
+                      "Name": "AccountingTransactionType",
+                      "Values": [
+                        {
+                          "Name": "Check",
+                          "Description": "The check",
+                          "Value": 100
+                        },
+                        {
+                          "Name": "CheckExpense",
+                          "Description": "The check expense",
+                          "Value": 101
+                        },
+                        {
+                          "Name": "Invoice",
+                          "Description": "The invoice",
+                          "Value": 200
+                        },
+                        {
+                          "Name": "TimeEntry",
+                          "Description": "The time entry",
+                          "Value": 201
+                        },
+                        {
+                          "Name": "ExpenseEntry",
+                          "Description": "The expense entry",
+                          "Value": 202
+                        },
+                        {
+                          "Name": "InvoiceDiscount",
+                          "Description": "The invoice discount",
+                          "Value": 203
+                        },
+                        {
+                          "Name": "InvoiceMST",
+                          "Description": "The invoice MST",
+                          "Value": 204
+                        },
+                        {
+                          "Name": "InvoiceMET",
+                          "Description": "The invoice met",
+                          "Value": 205
+                        },
+                        {
+                          "Name": "InvoiceLineItemsServiceTax",
+                          "Description": "The invoice line items service tax",
+                          "Value": 206
+                        },
+                        {
+                          "Name": "InvoiceLineItemsExpenseTax",
+                          "Description": "The invoice line items expense tax",
+                          "Value": 207
+                        },
+                        {
+                          "Name": "InvoiceFixedFee",
+                          "Description": "The invoice fixed fee",
+                          "Value": 208
+                        },
+                        {
+                          "Name": "InvoiceExpenseNoExpenseLog",
+                          "Description": "The invoice expense no expense log",
+                          "Value": 209
+                        },
+                        {
+                          "Name": "InvoiceServiceNoTimeEntry",
+                          "Description": "The invoice service no time entry",
+                          "Value": 210
+                        },
+                        {
+                          "Name": "ManualInvoice",
+                          "Description": "The manual invoice",
+                          "Value": 250
+                        },
+                        {
+                          "Name": "ManualInvoiceDetail",
+                          "Description": "The manual invoice detail",
+                          "Value": 251
+                        },
+                        {
+                          "Name": "ManualInvoiceMiscAmount",
+                          "Description": "The manual invoice misc amount",
+                          "Value": 252
+                        },
+                        {
+                          "Name": "ManualInvoiceServiceNoLineItem",
+                          "Description": "The manual invoice service no line item",
+                          "Value": 253
+                        },
+                        {
+                          "Name": "ManualInvoiceExpenseNoLineItem",
+                          "Description": "The manual invoice expense no line item",
+                          "Value": 254
+                        },
+                        {
+                          "Name": "Payment",
+                          "Description": "The payment",
+                          "Value": 300
+                        },
+                        {
+                          "Name": "PaymentApplied",
+                          "Description": "The payment applied",
+                          "Value": 301
+                        },
+                        {
+                          "Name": "RetainerUsed",
+                          "Description": "The retainer used",
+                          "Value": 310
+                        },
+                        {
+                          "Name": "CreditPayment",
+                          "Description": "The credit payment",
+                          "Value": 320
+                        },
+                        {
+                          "Name": "BadDebt",
+                          "Description": "The bad debt",
+                          "Value": 321
+                        },
+                        {
+                          "Name": "WriteOff",
+                          "Description": "The write off",
+                          "Value": 330
+                        },
+                        {
+                          "Name": "RetainerReceived",
+                          "Description": "The retainer received",
+                          "Value": 340
+                        },
+                        {
+                          "Name": "RetainerLiability",
+                          "Description": "The retainer liability",
+                          "Value": 341
+                        },
+                        {
+                          "Name": "CreditAsRetainer",
+                          "Description": "The credit as retainer",
+                          "Value": 342
+                        },
+                        {
+                          "Name": "InvoiceDebit",
+                          "Description": "The invoice debit",
+                          "Value": 350
+                        },
+                        {
+                          "Name": "DebitsApplied",
+                          "Description": "The debits applied",
+                          "Value": 351
+                        },
+                        {
+                          "Name": "NSFDebit",
+                          "Description": "The NSF debit",
+                          "Value": 360
+                        },
+                        {
+                          "Name": "NSFDebitsApplied",
+                          "Description": "The NSF debits applied",
+                          "Value": 361
+                        },
+                        {
+                          "Name": "Deposit",
+                          "Description": "The deposit",
+                          "Value": 400
+                        },
+                        {
+                          "Name": "DepositDetail",
+                          "Description": "The deposit detail",
+                          "Value": 401
+                        },
+                        {
+                          "Name": "Bill",
+                          "Description": "The bill",
+                          "Value": 450
+                        },
+                        {
+                          "Name": "BillExpenseDetail",
+                          "Description": "The bill expense detail",
+                          "Value": 451
+                        },
+                        {
+                          "Name": "PurchaseTax",
+                          "Description": "The purchase tax",
+                          "Value": 452
+                        },
+                        {
+                          "Name": "Transfer",
+                          "Description": "The transfer",
+                          "Value": 500
+                        },
+                        {
+                          "Name": "TransferDetail",
+                          "Description": "The transfer detail",
+                          "Value": 501
+                        },
+                        {
+                          "Name": "BillCredit",
+                          "Description": "The bill credit",
+                          "Value": 550
+                        },
+                        {
+                          "Name": "BillCreditDetail",
+                          "Description": "The bill credit detail",
+                          "Value": 551
+                        },
+                        {
+                          "Name": "BillPay",
+                          "Description": "The bill pay",
+                          "Value": 600
+                        },
+                        {
+                          "Name": "BillPayDetail",
+                          "Description": "The bill pay detail",
+                          "Value": 601
+                        },
+                        {
+                          "Name": "BillPayDiscount",
+                          "Description": "The bill pay discount",
+                          "Value": 602
+                        },
+                        {
+                          "Name": "BillPayCreditCard",
+                          "Description": "The bill pay credit card",
+                          "Value": 610
+                        },
+                        {
+                          "Name": "GenJournal",
+                          "Description": "The general journal",
+                          "Value": 650
+                        },
+                        {
+                          "Name": "GenJournalDetail",
+                          "Description": "The general journal detail",
+                          "Value": 651
+                        },
+                        {
+                          "Name": "CreditCardCharge",
+                          "Description": "The credit card charge",
+                          "Value": 700
+                        },
+                        {
+                          "Name": "CreditCardChargeExpense",
+                          "Description": "The credit card charge expense",
+                          "Value": 701
+                        },
+                        {
+                          "Name": "CreditCardCredit",
+                          "Description": "The credit card credit",
+                          "Value": 750
+                        },
+                        {
+                          "Name": "CreditCardCreditExpense",
+                          "Description": "The credit card credit expense",
+                          "Value": 751
+                        },
+                        {
+                          "Name": "CreditMemo",
+                          "Description": "The credit memo",
+                          "Value": 850
+                        },
+                        {
+                          "Name": "CreditMemoClientCredit",
+                          "Description": "The credit memo client credit",
+                          "Value": 851
+                        },
+                        {
+                          "Name": "CreditMemoRefundRetainer",
+                          "Description": "The credit memo refund retainer",
+                          "Value": 852
+                        },
+                        {
+                          "Name": "InvalidTransaction",
+                          "Description": "The invalid transaction",
+                          "Value": 999
+                        },
+                        {
+                          "Name": "SystemAdjustment",
+                          "Description": "The system adjustment",
+                          "Value": 1200
+                        },
+                        {
+                          "Name": "Other",
+                          "Description": "The other",
+                          "Value": 1204
+                        }
+                      ]
+                    }
+                  },
+                  "isDebit": {
+                    "description": "Determines if the transaction is debit or not",
+                    "type": "boolean"
+                  },
+                  "isParent": {
+                    "description": "Determines if the account is a parent account or not",
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "accrual": {
+              "description": "List of accrual account splits",
+              "type": "array",
+              "items": {
+                "description": "",
+                "type": "object",
+                "properties": {
+                  "accountId": {
+                    "format": "uuid",
+                    "description": "Identifier of the account used in the transaction",
+                    "type": "string"
+                  },
+                  "account": {
+                    "description": "Name of the account used in the transaction",
+                    "type": "string",
+                    "x-propertyAttributes": {
+                      "readOnly": "True"
+                    }
+                  },
+                  "amount": {
+                    "format": "double",
+                    "description": "Transaction amount",
+                    "type": "number"
+                  },
+                  "transactionType": {
+                    "description": "Type of transaction, e.g., Check, Invoice, etc.",
+                    "enum": [
+                      "Check",
+                      "CheckExpense",
+                      "Invoice",
+                      "TimeEntry",
+                      "ExpenseEntry",
+                      "InvoiceDiscount",
+                      "InvoiceMST",
+                      "InvoiceMET",
+                      "InvoiceLineItemsServiceTax",
+                      "InvoiceLineItemsExpenseTax",
+                      "InvoiceFixedFee",
+                      "InvoiceExpenseNoExpenseLog",
+                      "InvoiceServiceNoTimeEntry",
+                      "ManualInvoice",
+                      "ManualInvoiceDetail",
+                      "ManualInvoiceMiscAmount",
+                      "ManualInvoiceServiceNoLineItem",
+                      "ManualInvoiceExpenseNoLineItem",
+                      "Payment",
+                      "PaymentApplied",
+                      "RetainerUsed",
+                      "CreditPayment",
+                      "BadDebt",
+                      "WriteOff",
+                      "RetainerReceived",
+                      "RetainerLiability",
+                      "CreditAsRetainer",
+                      "InvoiceDebit",
+                      "DebitsApplied",
+                      "NSFDebit",
+                      "NSFDebitsApplied",
+                      "Deposit",
+                      "DepositDetail",
+                      "Bill",
+                      "BillExpenseDetail",
+                      "PurchaseTax",
+                      "Transfer",
+                      "TransferDetail",
+                      "BillCredit",
+                      "BillCreditDetail",
+                      "BillPay",
+                      "BillPayDetail",
+                      "BillPayDiscount",
+                      "BillPayCreditCard",
+                      "GenJournal",
+                      "GenJournalDetail",
+                      "CreditCardCharge",
+                      "CreditCardChargeExpense",
+                      "CreditCardCredit",
+                      "CreditCardCreditExpense",
+                      "CreditMemo",
+                      "CreditMemoClientCredit",
+                      "CreditMemoRefundRetainer",
+                      "InvalidTransaction",
+                      "SystemAdjustment",
+                      "Other"
+                    ],
+                    "type": "string",
+                    "allOf": [
+                      {
+                        "description": "Enum AccountingTransactionType",
+                        "enum": [
+                          "Check",
+                          "CheckExpense",
+                          "Invoice",
+                          "TimeEntry",
+                          "ExpenseEntry",
+                          "InvoiceDiscount",
+                          "InvoiceMST",
+                          "InvoiceMET",
+                          "InvoiceLineItemsServiceTax",
+                          "InvoiceLineItemsExpenseTax",
+                          "InvoiceFixedFee",
+                          "InvoiceExpenseNoExpenseLog",
+                          "InvoiceServiceNoTimeEntry",
+                          "ManualInvoice",
+                          "ManualInvoiceDetail",
+                          "ManualInvoiceMiscAmount",
+                          "ManualInvoiceServiceNoLineItem",
+                          "ManualInvoiceExpenseNoLineItem",
+                          "Payment",
+                          "PaymentApplied",
+                          "RetainerUsed",
+                          "CreditPayment",
+                          "BadDebt",
+                          "WriteOff",
+                          "RetainerReceived",
+                          "RetainerLiability",
+                          "CreditAsRetainer",
+                          "InvoiceDebit",
+                          "DebitsApplied",
+                          "NSFDebit",
+                          "NSFDebitsApplied",
+                          "Deposit",
+                          "DepositDetail",
+                          "Bill",
+                          "BillExpenseDetail",
+                          "PurchaseTax",
+                          "Transfer",
+                          "TransferDetail",
+                          "BillCredit",
+                          "BillCreditDetail",
+                          "BillPay",
+                          "BillPayDetail",
+                          "BillPayDiscount",
+                          "BillPayCreditCard",
+                          "GenJournal",
+                          "GenJournalDetail",
+                          "CreditCardCharge",
+                          "CreditCardChargeExpense",
+                          "CreditCardCredit",
+                          "CreditCardCreditExpense",
+                          "CreditMemo",
+                          "CreditMemoClientCredit",
+                          "CreditMemoRefundRetainer",
+                          "InvalidTransaction",
+                          "SystemAdjustment",
+                          "Other"
+                        ],
+                        "type": "string",
+                        "enumDetails": {
+                          "Name": "AccountingTransactionType",
+                          "Values": [
+                            {
+                              "Name": "Check",
+                              "Description": "The check",
+                              "Value": 100
+                            },
+                            {
+                              "Name": "CheckExpense",
+                              "Description": "The check expense",
+                              "Value": 101
+                            },
+                            {
+                              "Name": "Invoice",
+                              "Description": "The invoice",
+                              "Value": 200
+                            },
+                            {
+                              "Name": "TimeEntry",
+                              "Description": "The time entry",
+                              "Value": 201
+                            },
+                            {
+                              "Name": "ExpenseEntry",
+                              "Description": "The expense entry",
+                              "Value": 202
+                            },
+                            {
+                              "Name": "InvoiceDiscount",
+                              "Description": "The invoice discount",
+                              "Value": 203
+                            },
+                            {
+                              "Name": "InvoiceMST",
+                              "Description": "The invoice MST",
+                              "Value": 204
+                            },
+                            {
+                              "Name": "InvoiceMET",
+                              "Description": "The invoice met",
+                              "Value": 205
+                            },
+                            {
+                              "Name": "InvoiceLineItemsServiceTax",
+                              "Description": "The invoice line items service tax",
+                              "Value": 206
+                            },
+                            {
+                              "Name": "InvoiceLineItemsExpenseTax",
+                              "Description": "The invoice line items expense tax",
+                              "Value": 207
+                            },
+                            {
+                              "Name": "InvoiceFixedFee",
+                              "Description": "The invoice fixed fee",
+                              "Value": 208
+                            },
+                            {
+                              "Name": "InvoiceExpenseNoExpenseLog",
+                              "Description": "The invoice expense no expense log",
+                              "Value": 209
+                            },
+                            {
+                              "Name": "InvoiceServiceNoTimeEntry",
+                              "Description": "The invoice service no time entry",
+                              "Value": 210
+                            },
+                            {
+                              "Name": "ManualInvoice",
+                              "Description": "The manual invoice",
+                              "Value": 250
+                            },
+                            {
+                              "Name": "ManualInvoiceDetail",
+                              "Description": "The manual invoice detail",
+                              "Value": 251
+                            },
+                            {
+                              "Name": "ManualInvoiceMiscAmount",
+                              "Description": "The manual invoice misc amount",
+                              "Value": 252
+                            },
+                            {
+                              "Name": "ManualInvoiceServiceNoLineItem",
+                              "Description": "The manual invoice service no line item",
+                              "Value": 253
+                            },
+                            {
+                              "Name": "ManualInvoiceExpenseNoLineItem",
+                              "Description": "The manual invoice expense no line item",
+                              "Value": 254
+                            },
+                            {
+                              "Name": "Payment",
+                              "Description": "The payment",
+                              "Value": 300
+                            },
+                            {
+                              "Name": "PaymentApplied",
+                              "Description": "The payment applied",
+                              "Value": 301
+                            },
+                            {
+                              "Name": "RetainerUsed",
+                              "Description": "The retainer used",
+                              "Value": 310
+                            },
+                            {
+                              "Name": "CreditPayment",
+                              "Description": "The credit payment",
+                              "Value": 320
+                            },
+                            {
+                              "Name": "BadDebt",
+                              "Description": "The bad debt",
+                              "Value": 321
+                            },
+                            {
+                              "Name": "WriteOff",
+                              "Description": "The write off",
+                              "Value": 330
+                            },
+                            {
+                              "Name": "RetainerReceived",
+                              "Description": "The retainer received",
+                              "Value": 340
+                            },
+                            {
+                              "Name": "RetainerLiability",
+                              "Description": "The retainer liability",
+                              "Value": 341
+                            },
+                            {
+                              "Name": "CreditAsRetainer",
+                              "Description": "The credit as retainer",
+                              "Value": 342
+                            },
+                            {
+                              "Name": "InvoiceDebit",
+                              "Description": "The invoice debit",
+                              "Value": 350
+                            },
+                            {
+                              "Name": "DebitsApplied",
+                              "Description": "The debits applied",
+                              "Value": 351
+                            },
+                            {
+                              "Name": "NSFDebit",
+                              "Description": "The NSF debit",
+                              "Value": 360
+                            },
+                            {
+                              "Name": "NSFDebitsApplied",
+                              "Description": "The NSF debits applied",
+                              "Value": 361
+                            },
+                            {
+                              "Name": "Deposit",
+                              "Description": "The deposit",
+                              "Value": 400
+                            },
+                            {
+                              "Name": "DepositDetail",
+                              "Description": "The deposit detail",
+                              "Value": 401
+                            },
+                            {
+                              "Name": "Bill",
+                              "Description": "The bill",
+                              "Value": 450
+                            },
+                            {
+                              "Name": "BillExpenseDetail",
+                              "Description": "The bill expense detail",
+                              "Value": 451
+                            },
+                            {
+                              "Name": "PurchaseTax",
+                              "Description": "The purchase tax",
+                              "Value": 452
+                            },
+                            {
+                              "Name": "Transfer",
+                              "Description": "The transfer",
+                              "Value": 500
+                            },
+                            {
+                              "Name": "TransferDetail",
+                              "Description": "The transfer detail",
+                              "Value": 501
+                            },
+                            {
+                              "Name": "BillCredit",
+                              "Description": "The bill credit",
+                              "Value": 550
+                            },
+                            {
+                              "Name": "BillCreditDetail",
+                              "Description": "The bill credit detail",
+                              "Value": 551
+                            },
+                            {
+                              "Name": "BillPay",
+                              "Description": "The bill pay",
+                              "Value": 600
+                            },
+                            {
+                              "Name": "BillPayDetail",
+                              "Description": "The bill pay detail",
+                              "Value": 601
+                            },
+                            {
+                              "Name": "BillPayDiscount",
+                              "Description": "The bill pay discount",
+                              "Value": 602
+                            },
+                            {
+                              "Name": "BillPayCreditCard",
+                              "Description": "The bill pay credit card",
+                              "Value": 610
+                            },
+                            {
+                              "Name": "GenJournal",
+                              "Description": "The general journal",
+                              "Value": 650
+                            },
+                            {
+                              "Name": "GenJournalDetail",
+                              "Description": "The general journal detail",
+                              "Value": 651
+                            },
+                            {
+                              "Name": "CreditCardCharge",
+                              "Description": "The credit card charge",
+                              "Value": 700
+                            },
+                            {
+                              "Name": "CreditCardChargeExpense",
+                              "Description": "The credit card charge expense",
+                              "Value": 701
+                            },
+                            {
+                              "Name": "CreditCardCredit",
+                              "Description": "The credit card credit",
+                              "Value": 750
+                            },
+                            {
+                              "Name": "CreditCardCreditExpense",
+                              "Description": "The credit card credit expense",
+                              "Value": 751
+                            },
+                            {
+                              "Name": "CreditMemo",
+                              "Description": "The credit memo",
+                              "Value": 850
+                            },
+                            {
+                              "Name": "CreditMemoClientCredit",
+                              "Description": "The credit memo client credit",
+                              "Value": 851
+                            },
+                            {
+                              "Name": "CreditMemoRefundRetainer",
+                              "Description": "The credit memo refund retainer",
+                              "Value": 852
+                            },
+                            {
+                              "Name": "InvalidTransaction",
+                              "Description": "The invalid transaction",
+                              "Value": 999
+                            },
+                            {
+                              "Name": "SystemAdjustment",
+                              "Description": "The system adjustment",
+                              "Value": 1200
+                            },
+                            {
+                              "Name": "Other",
+                              "Description": "The other",
+                              "Value": 1204
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "x-enumDetails": {
+                      "Name": "AccountingTransactionType",
+                      "Values": [
+                        {
+                          "Name": "Check",
+                          "Description": "The check",
+                          "Value": 100
+                        },
+                        {
+                          "Name": "CheckExpense",
+                          "Description": "The check expense",
+                          "Value": 101
+                        },
+                        {
+                          "Name": "Invoice",
+                          "Description": "The invoice",
+                          "Value": 200
+                        },
+                        {
+                          "Name": "TimeEntry",
+                          "Description": "The time entry",
+                          "Value": 201
+                        },
+                        {
+                          "Name": "ExpenseEntry",
+                          "Description": "The expense entry",
+                          "Value": 202
+                        },
+                        {
+                          "Name": "InvoiceDiscount",
+                          "Description": "The invoice discount",
+                          "Value": 203
+                        },
+                        {
+                          "Name": "InvoiceMST",
+                          "Description": "The invoice MST",
+                          "Value": 204
+                        },
+                        {
+                          "Name": "InvoiceMET",
+                          "Description": "The invoice met",
+                          "Value": 205
+                        },
+                        {
+                          "Name": "InvoiceLineItemsServiceTax",
+                          "Description": "The invoice line items service tax",
+                          "Value": 206
+                        },
+                        {
+                          "Name": "InvoiceLineItemsExpenseTax",
+                          "Description": "The invoice line items expense tax",
+                          "Value": 207
+                        },
+                        {
+                          "Name": "InvoiceFixedFee",
+                          "Description": "The invoice fixed fee",
+                          "Value": 208
+                        },
+                        {
+                          "Name": "InvoiceExpenseNoExpenseLog",
+                          "Description": "The invoice expense no expense log",
+                          "Value": 209
+                        },
+                        {
+                          "Name": "InvoiceServiceNoTimeEntry",
+                          "Description": "The invoice service no time entry",
+                          "Value": 210
+                        },
+                        {
+                          "Name": "ManualInvoice",
+                          "Description": "The manual invoice",
+                          "Value": 250
+                        },
+                        {
+                          "Name": "ManualInvoiceDetail",
+                          "Description": "The manual invoice detail",
+                          "Value": 251
+                        },
+                        {
+                          "Name": "ManualInvoiceMiscAmount",
+                          "Description": "The manual invoice misc amount",
+                          "Value": 252
+                        },
+                        {
+                          "Name": "ManualInvoiceServiceNoLineItem",
+                          "Description": "The manual invoice service no line item",
+                          "Value": 253
+                        },
+                        {
+                          "Name": "ManualInvoiceExpenseNoLineItem",
+                          "Description": "The manual invoice expense no line item",
+                          "Value": 254
+                        },
+                        {
+                          "Name": "Payment",
+                          "Description": "The payment",
+                          "Value": 300
+                        },
+                        {
+                          "Name": "PaymentApplied",
+                          "Description": "The payment applied",
+                          "Value": 301
+                        },
+                        {
+                          "Name": "RetainerUsed",
+                          "Description": "The retainer used",
+                          "Value": 310
+                        },
+                        {
+                          "Name": "CreditPayment",
+                          "Description": "The credit payment",
+                          "Value": 320
+                        },
+                        {
+                          "Name": "BadDebt",
+                          "Description": "The bad debt",
+                          "Value": 321
+                        },
+                        {
+                          "Name": "WriteOff",
+                          "Description": "The write off",
+                          "Value": 330
+                        },
+                        {
+                          "Name": "RetainerReceived",
+                          "Description": "The retainer received",
+                          "Value": 340
+                        },
+                        {
+                          "Name": "RetainerLiability",
+                          "Description": "The retainer liability",
+                          "Value": 341
+                        },
+                        {
+                          "Name": "CreditAsRetainer",
+                          "Description": "The credit as retainer",
+                          "Value": 342
+                        },
+                        {
+                          "Name": "InvoiceDebit",
+                          "Description": "The invoice debit",
+                          "Value": 350
+                        },
+                        {
+                          "Name": "DebitsApplied",
+                          "Description": "The debits applied",
+                          "Value": 351
+                        },
+                        {
+                          "Name": "NSFDebit",
+                          "Description": "The NSF debit",
+                          "Value": 360
+                        },
+                        {
+                          "Name": "NSFDebitsApplied",
+                          "Description": "The NSF debits applied",
+                          "Value": 361
+                        },
+                        {
+                          "Name": "Deposit",
+                          "Description": "The deposit",
+                          "Value": 400
+                        },
+                        {
+                          "Name": "DepositDetail",
+                          "Description": "The deposit detail",
+                          "Value": 401
+                        },
+                        {
+                          "Name": "Bill",
+                          "Description": "The bill",
+                          "Value": 450
+                        },
+                        {
+                          "Name": "BillExpenseDetail",
+                          "Description": "The bill expense detail",
+                          "Value": 451
+                        },
+                        {
+                          "Name": "PurchaseTax",
+                          "Description": "The purchase tax",
+                          "Value": 452
+                        },
+                        {
+                          "Name": "Transfer",
+                          "Description": "The transfer",
+                          "Value": 500
+                        },
+                        {
+                          "Name": "TransferDetail",
+                          "Description": "The transfer detail",
+                          "Value": 501
+                        },
+                        {
+                          "Name": "BillCredit",
+                          "Description": "The bill credit",
+                          "Value": 550
+                        },
+                        {
+                          "Name": "BillCreditDetail",
+                          "Description": "The bill credit detail",
+                          "Value": 551
+                        },
+                        {
+                          "Name": "BillPay",
+                          "Description": "The bill pay",
+                          "Value": 600
+                        },
+                        {
+                          "Name": "BillPayDetail",
+                          "Description": "The bill pay detail",
+                          "Value": 601
+                        },
+                        {
+                          "Name": "BillPayDiscount",
+                          "Description": "The bill pay discount",
+                          "Value": 602
+                        },
+                        {
+                          "Name": "BillPayCreditCard",
+                          "Description": "The bill pay credit card",
+                          "Value": 610
+                        },
+                        {
+                          "Name": "GenJournal",
+                          "Description": "The general journal",
+                          "Value": 650
+                        },
+                        {
+                          "Name": "GenJournalDetail",
+                          "Description": "The general journal detail",
+                          "Value": 651
+                        },
+                        {
+                          "Name": "CreditCardCharge",
+                          "Description": "The credit card charge",
+                          "Value": 700
+                        },
+                        {
+                          "Name": "CreditCardChargeExpense",
+                          "Description": "The credit card charge expense",
+                          "Value": 701
+                        },
+                        {
+                          "Name": "CreditCardCredit",
+                          "Description": "The credit card credit",
+                          "Value": 750
+                        },
+                        {
+                          "Name": "CreditCardCreditExpense",
+                          "Description": "The credit card credit expense",
+                          "Value": 751
+                        },
+                        {
+                          "Name": "CreditMemo",
+                          "Description": "The credit memo",
+                          "Value": 850
+                        },
+                        {
+                          "Name": "CreditMemoClientCredit",
+                          "Description": "The credit memo client credit",
+                          "Value": 851
+                        },
+                        {
+                          "Name": "CreditMemoRefundRetainer",
+                          "Description": "The credit memo refund retainer",
+                          "Value": 852
+                        },
+                        {
+                          "Name": "InvalidTransaction",
+                          "Description": "The invalid transaction",
+                          "Value": 999
+                        },
+                        {
+                          "Name": "SystemAdjustment",
+                          "Description": "The system adjustment",
+                          "Value": 1200
+                        },
+                        {
+                          "Name": "Other",
+                          "Description": "The other",
+                          "Value": 1204
+                        }
+                      ]
+                    }
+                  },
+                  "isDebit": {
+                    "description": "Determines if the transaction is debit or not",
+                    "type": "boolean"
+                  },
+                  "isParent": {
+                    "description": "Determines if the account is a parent account or not",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "customFields": {
+      "description": "List of custom fields",
+      "type": "array",
+      "items": {
+        "required": [
+          "definitionId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "value": {
+            "description": "Value contained in the custom field",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "label": {
+            "description": "Name of the custom field",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "definitionId": {
+            "format": "uuid",
+            "description": "Gets or sets the definition identifier.",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "type": {
+            "description": "Type of custom field, e.g., text, date, etc.",
+            "enum": [
+              "Text",
+              "Date",
+              "Numeric",
+              "Currency",
+              "Decimal",
+              "Memo",
+              "RTF",
+              "Boolean",
+              "Enum",
+              "Guid",
+              "Html",
+              "Dropdown",
+              "TextboxWithoutAutoComplete",
+              "NumericUpDown",
+              "List"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "",
+                "enum": [
+                  "Text",
+                  "Date",
+                  "Numeric",
+                  "Currency",
+                  "Decimal",
+                  "Memo",
+                  "RTF",
+                  "Boolean",
+                  "Enum",
+                  "Guid",
+                  "Html",
+                  "Dropdown",
+                  "TextboxWithoutAutoComplete",
+                  "NumericUpDown",
+                  "List"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "CustomFieldType",
+                  "Values": [
+                    {
+                      "Name": "Text",
+                      "Description": "Custom field type is plain text",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Date",
+                      "Description": "Custom field type is date",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Numeric",
+                      "Description": "Custom field type is numeric",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Currency",
+                      "Description": "Custom field type is currency",
+                      "Value": 3
+                    },
+                    {
+                      "Name": "Decimal",
+                      "Description": "Custom field type is decimal",
+                      "Value": 4
+                    },
+                    {
+                      "Name": "Memo",
+                      "Description": "Custom field type is memo",
+                      "Value": 5
+                    },
+                    {
+                      "Name": "RTF",
+                      "Description": "Custom field type is rich text format",
+                      "Value": 6
+                    },
+                    {
+                      "Name": "Boolean",
+                      "Description": "Custom field type is boolean",
+                      "Value": 7
+                    },
+                    {
+                      "Name": "Enum",
+                      "Description": "Custom field type is enum",
+                      "Value": 8
+                    },
+                    {
+                      "Name": "Guid",
+                      "Description": "Custom field type is unique identifier",
+                      "Value": 9
+                    },
+                    {
+                      "Name": "Html",
+                      "Description": "Custom field type is html",
+                      "Value": 10
+                    },
+                    {
+                      "Name": "Dropdown",
+                      "Description": "Custom field type is drop-down",
+                      "Value": 11
+                    },
+                    {
+                      "Name": "TextboxWithoutAutoComplete",
+                      "Description": "Custom field type is text box without auto-complete",
+                      "Value": 12
+                    },
+                    {
+                      "Name": "NumericUpDown",
+                      "Description": "Custom field type is numeric up-down",
+                      "Value": 13
+                    },
+                    {
+                      "Name": "List",
+                      "Description": "Custom field type is a list",
+                      "Value": 14
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            },
+            "x-enumDetails": {
+              "Name": "CustomFieldType",
+              "Values": [
+                {
+                  "Name": "Text",
+                  "Description": "Custom field type is plain text",
+                  "Value": 0
+                },
+                {
+                  "Name": "Date",
+                  "Description": "Custom field type is date",
+                  "Value": 1
+                },
+                {
+                  "Name": "Numeric",
+                  "Description": "Custom field type is numeric",
+                  "Value": 2
+                },
+                {
+                  "Name": "Currency",
+                  "Description": "Custom field type is currency",
+                  "Value": 3
+                },
+                {
+                  "Name": "Decimal",
+                  "Description": "Custom field type is decimal",
+                  "Value": 4
+                },
+                {
+                  "Name": "Memo",
+                  "Description": "Custom field type is memo",
+                  "Value": 5
+                },
+                {
+                  "Name": "RTF",
+                  "Description": "Custom field type is rich text format",
+                  "Value": 6
+                },
+                {
+                  "Name": "Boolean",
+                  "Description": "Custom field type is boolean",
+                  "Value": 7
+                },
+                {
+                  "Name": "Enum",
+                  "Description": "Custom field type is enum",
+                  "Value": 8
+                },
+                {
+                  "Name": "Guid",
+                  "Description": "Custom field type is unique identifier",
+                  "Value": 9
+                },
+                {
+                  "Name": "Html",
+                  "Description": "Custom field type is html",
+                  "Value": 10
+                },
+                {
+                  "Name": "Dropdown",
+                  "Description": "Custom field type is drop-down",
+                  "Value": 11
+                },
+                {
+                  "Name": "TextboxWithoutAutoComplete",
+                  "Description": "Custom field type is text box without auto-complete",
+                  "Value": 12
+                },
+                {
+                  "Name": "NumericUpDown",
+                  "Description": "Custom field type is numeric up-down",
+                  "Value": 13
+                },
+                {
+                  "Name": "List",
+                  "Description": "Custom field type is a list",
+                  "Value": 14
+                }
+              ]
+            }
+          }
+        }
+      },
+      "x-propertyAttributes": {
+        "allowPatch": true
+      }
+    },
+    "reimbursable": {
+      "description": "Indicates whether the bill is an employee reimbursable expense",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "termId": {
+      "format": "uuid",
+      "description": "Identifier of the payment term associated with a bill",
+      "type": "string"
+    },
+    "term": {
+      "description": "Payment term associated with a bill, e.g., Due Upon Receipt, Net 30, etc.",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "paymentStatus": {
+      "description": "Payment status of a bill, whether paid, partially paid, or unpaid",
+      "enum": [
+        "Paid",
+        "Unpaid",
+        "PartiallyPaid"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "enum": [
+            "Paid",
+            "Unpaid",
+            "PartiallyPaid"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "BillPaymentStatus",
+            "Values": [
+              {
+                "Name": "Paid",
+                "Description": "The bill is paid",
+                "Value": 0
+              },
+              {
+                "Name": "Unpaid",
+                "Description": "The bill is unpaid",
+                "Value": 1
+              },
+              {
+                "Name": "PartiallyPaid",
+                "Description": "The bill is partially paid",
+                "Value": 2
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      },
+      "x-enumDetails": {
+        "Name": "BillPaymentStatus",
+        "Values": [
+          {
+            "Name": "Paid",
+            "Description": "The bill is paid",
+            "Value": 0
+          },
+          {
+            "Name": "Unpaid",
+            "Description": "The bill is unpaid",
+            "Value": 1
+          },
+          {
+            "Name": "PartiallyPaid",
+            "Description": "The bill is partially paid",
+            "Value": 2
+          }
+        ]
+      }
+    },
+    "balance": {
+      "format": "double",
+      "description": "The outstanding amount on a bill",
+      "type": "number",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

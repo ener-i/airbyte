@@ -1,0 +1,2114 @@
+{
+  "description": "",
+  "required": [
+    "amount",
+    "clientId",
+    "date",
+    "lineItems",
+    "method"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": [
+        "New",
+        "Unchanged",
+        "Modified",
+        "Deleted"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": [
+            "New",
+            "Unchanged",
+            "Modified",
+            "Deleted"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "date": {
+      "format": "date-time",
+      "description": "This is the date of a payment being recorded in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "reference": {
+      "description": "A reference number can be used to track the method of payment",
+      "maxLength": 200,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "200",
+        "coreParameter": "0"
+      }
+    },
+    "note": {
+      "description": "These are the notes added to a payment. It serves the same purpose as memo",
+      "maxLength": 60,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "60"
+      }
+    },
+    "clientId": {
+      "format": "uuid",
+      "description": "Identifier of a client",
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "0"
+      }
+    },
+    "client": {
+      "description": "Name of a client",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True",
+        "coreParameter": "2"
+      }
+    },
+    "projectId": {
+      "format": "uuid",
+      "description": "Identifier of the project against which a payment is received.\r\nIt is required when accepting a retainer payment against project.\r\nIrrelevant, if payment is received against invoices of multiple projects",
+      "type": "string"
+    },
+    "project": {
+      "description": "Name of the project against which a payment is received.",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "method": {
+      "description": "Determines the type of payment method used",
+      "allOf": [
+        {
+          "description": "Enum PaymentMethods",
+          "enum": [
+            "Check",
+            "Cash",
+            "Credit",
+            "Write_Off",
+            "Other",
+            "Debit",
+            "Credit_Card",
+            "EFT",
+            "Money_Order",
+            "NSF",
+            "Paypal",
+            "E_Check",
+            "Wire_Transfer",
+            "Use_Retainer"
+          ],
+          "type": "string",
+          "x-enumDetails": {
+            "Name": "PaymentMethod",
+            "Values": [
+              {
+                "Name": "Check",
+                "Description": "Payment method is check. Payment via bank or travelers checks that can be encashed or deposited in the bank",
+                "Value": 1
+              },
+              {
+                "Name": "Cash",
+                "Description": "Payment method is cash.",
+                "Value": 2
+              },
+              {
+                "Name": "Credit",
+                "Description": "Payment method is credit. Credit is issued to clients in favor or exchange for any task or activity",
+                "Value": 3
+              },
+              {
+                "Name": "Write_Off",
+                "Description": "Payment method is write off. If you know that the payment on an invoice will not be made, you can write off that amount due. \r\n            It reduces the outstanding balance on invoices and applies to payments as an irrecoverable amount",
+                "Value": 4
+              },
+              {
+                "Name": "Other",
+                "Description": "Payment method is other than the methods listed here. If a payment is made via any other method not listed, you can record it under this method",
+                "Value": 5
+              },
+              {
+                "Name": "Debit",
+                "Description": "Payment method is debit card. It is charged to the client for some favor or service provided, thus increasing the outstanding balance",
+                "Value": 6
+              },
+              {
+                "Name": "Credit_Card",
+                "Description": "Payment method is credit card. When a payment is made via a credit card, it can be recorded under this payment method",
+                "Value": 7
+              },
+              {
+                "Name": "EFT",
+                "Description": "Payment method is electronic fund transfer. When the payment is made via the Electronic Fund Transfer system, it can be recorded under this payment method",
+                "Value": 8
+              },
+              {
+                "Name": "Money_Order",
+                "Description": "Payment method is money order. When payment is made via a money order, it can be recorded under this pay method",
+                "Value": 9
+              },
+              {
+                "Name": "NSF",
+                "Description": "Payment method is not sufficient funds. It is used for bounced checks and is treated as a debit payment",
+                "Value": 11
+              },
+              {
+                "Name": "Paypal",
+                "Description": "Payment method is paypal",
+                "Value": 12
+              },
+              {
+                "Name": "E_Check",
+                "Description": "Payment method is electronic check. \r\n            It is a method wherein you pay directly from a bank account without sending an actual paper check.",
+                "Value": 13
+              },
+              {
+                "Name": "Wire_Transfer",
+                "Description": "Payment method is wire transfer. Wire transfer or credit transfer is a method of payment that involves electronic funds transfer from one person or company to another",
+                "Value": 14
+              },
+              {
+                "Name": "Use_Retainer",
+                "Description": "Payment method is use retainer. You can select this option if you have to apply a retainer payment from a client to the invoice",
+                "Value": -1
+              }
+            ]
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "amount": {
+      "format": "double",
+      "description": "Total amount of payment received from a client",
+      "type": "number",
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2"
+      }
+    },
+    "lineItems": {
+      "description": "A list of payment detail of line items, e.g., Clientid, Invoiceid, DueDate etc.",
+      "type": "array",
+      "items": {
+        "description": "",
+        "required": [
+          "amount",
+          "invoiceDetailId",
+          "invoiceId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "description": "Object identifier",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "createdOn": {
+            "format": "date-time",
+            "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "createdById": {
+            "format": "uuid",
+            "description": "Identifier of the user who created this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "lastUpdated": {
+            "format": "date-time",
+            "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "2"
+            }
+          },
+          "lastUpdatedById": {
+            "format": "uuid",
+            "description": "Identifier of the user who last updated this object",
+            "type": "string",
+            "x-propertyAttributes": {
+              "coreParameter": "0"
+            }
+          },
+          "version": {
+            "format": "byte",
+            "description": "Implements concurrency on this object",
+            "type": "string"
+          },
+          "objectState": {
+            "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+            "enum": [
+              "New",
+              "Unchanged",
+              "Modified",
+              "Deleted"
+            ],
+            "type": "string",
+            "allOf": [
+              {
+                "description": "Enum ObjectState",
+                "enum": [
+                  "New",
+                  "Unchanged",
+                  "Modified",
+                  "Deleted"
+                ],
+                "type": "string",
+                "enumDetails": {
+                  "Name": "ObjectState",
+                  "Values": [
+                    {
+                      "Name": "New",
+                      "Description": "Object state is new",
+                      "Value": 0
+                    },
+                    {
+                      "Name": "Unchanged",
+                      "Description": "Object state is unchanged",
+                      "Value": 1
+                    },
+                    {
+                      "Name": "Modified",
+                      "Description": "Object state is modified",
+                      "Value": 2
+                    },
+                    {
+                      "Name": "Deleted",
+                      "Description": "Object state is deleted",
+                      "Value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "ObjectState",
+              "Values": [
+                {
+                  "Name": "New",
+                  "Description": "Object state is new",
+                  "Value": 0
+                },
+                {
+                  "Name": "Unchanged",
+                  "Description": "Object state is unchanged",
+                  "Value": 1
+                },
+                {
+                  "Name": "Modified",
+                  "Description": "Object state is modified",
+                  "Value": 2
+                },
+                {
+                  "Name": "Deleted",
+                  "Description": "Object state is deleted",
+                  "Value": 3
+                }
+              ]
+            }
+          },
+          "token": {
+            "format": "int32",
+            "description": "Represents the token for update operations",
+            "type": "integer",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "clientId": {
+            "format": "uuid",
+            "description": "Identifier of a client",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "client": {
+            "description": "Name of a client",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "invoiceDetailId": {
+            "format": "uuid",
+            "description": "Identifier of a detailed invoice for which a payment is made",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "invoiceId": {
+            "format": "uuid",
+            "description": "Identifier of an invoice for which a payment is made",
+            "type": "string",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "invoiceDate": {
+            "format": "date-time",
+            "description": "This represents the invoice date in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss. Aging of an invoice is based on this date",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "dueDate": {
+            "format": "date-time",
+            "description": "This is the due date of an invoice in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "invoiceNumber": {
+            "description": "This represents the invoice number in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "projectId": {
+            "format": "uuid",
+            "description": "Identifier of a project associated with an invoice",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "project": {
+            "description": "Name of a project associated with an invoice",
+            "type": "string",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "amount": {
+            "format": "double",
+            "description": "Payment line item amount",
+            "type": "number",
+            "x-propertyAttributes": {
+              "required": true
+            }
+          },
+          "invoiceAmount": {
+            "format": "double",
+            "description": "This represents the invoice amount being paid",
+            "type": "number",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          },
+          "balance": {
+            "format": "double",
+            "description": "This is the outstanding balance of an invoice",
+            "type": "number",
+            "x-propertyAttributes": {
+              "readOnly": "True"
+            }
+          }
+        }
+      },
+      "x-propertyAttributes": {
+        "required": true
+      }
+    },
+    "isRetainer": {
+      "description": "Indicates whether a payment is a retainer or not",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "retainerType": {
+      "description": "Determines the retainer payment type",
+      "enum": [
+        "Client",
+        "Project"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "Client",
+            "Project"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "RetainerPaymentType",
+            "Values": [
+              {
+                "Name": "Client",
+                "Description": "This is the retainer available for the selected client or the client of the selected project",
+                "Value": 6
+              },
+              {
+                "Name": "Project",
+                "Description": "This is the retainer available for the selected project of a client",
+                "Value": 16
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "RetainerPaymentType",
+        "Values": [
+          {
+            "Name": "Client",
+            "Description": "This is the retainer available for the selected client or the client of the selected project",
+            "Value": 6
+          },
+          {
+            "Name": "Project",
+            "Description": "This is the retainer available for the selected project of a client",
+            "Value": 16
+          }
+        ]
+      }
+    },
+    "assetAccountId": {
+      "format": "uuid",
+      "description": "Identifier of an asset account",
+      "type": "string"
+    },
+    "assetAccount": {
+      "description": "Name of an asset account",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "liabilityAccountId": {
+      "format": "uuid",
+      "description": "Identifier of a liability account",
+      "type": "string"
+    },
+    "liabilityAccount": {
+      "description": "Name of a liability account",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "badDebtExpenseAccountId": {
+      "format": "uuid",
+      "description": "Identifier of a bad debt expense account",
+      "type": "string"
+    },
+    "badDebtExpenseAccount": {
+      "description": "Name of a bad debt expense account",
+      "type": "string",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "accountSplits": {
+      "description": "Represents the account splits",
+      "allOf": [
+        {
+          "description": "",
+          "type": "object",
+          "properties": {
+            "cash": {
+              "description": "List of cash account splits",
+              "type": "array",
+              "items": {
+                "description": "",
+                "type": "object",
+                "properties": {
+                  "accountId": {
+                    "format": "uuid",
+                    "description": "Identifier of the account used in the transaction",
+                    "type": "string"
+                  },
+                  "account": {
+                    "description": "Name of the account used in the transaction",
+                    "type": "string",
+                    "x-propertyAttributes": {
+                      "readOnly": "True"
+                    }
+                  },
+                  "amount": {
+                    "format": "double",
+                    "description": "Transaction amount",
+                    "type": "number"
+                  },
+                  "transactionType": {
+                    "description": "Type of transaction, e.g., Check, Invoice, etc.",
+                    "enum": [
+                      "Check",
+                      "CheckExpense",
+                      "Invoice",
+                      "TimeEntry",
+                      "ExpenseEntry",
+                      "InvoiceDiscount",
+                      "InvoiceMST",
+                      "InvoiceMET",
+                      "InvoiceLineItemsServiceTax",
+                      "InvoiceLineItemsExpenseTax",
+                      "InvoiceFixedFee",
+                      "InvoiceExpenseNoExpenseLog",
+                      "InvoiceServiceNoTimeEntry",
+                      "ManualInvoice",
+                      "ManualInvoiceDetail",
+                      "ManualInvoiceMiscAmount",
+                      "ManualInvoiceServiceNoLineItem",
+                      "ManualInvoiceExpenseNoLineItem",
+                      "Payment",
+                      "PaymentApplied",
+                      "RetainerUsed",
+                      "CreditPayment",
+                      "BadDebt",
+                      "WriteOff",
+                      "RetainerReceived",
+                      "RetainerLiability",
+                      "CreditAsRetainer",
+                      "InvoiceDebit",
+                      "DebitsApplied",
+                      "NSFDebit",
+                      "NSFDebitsApplied",
+                      "Deposit",
+                      "DepositDetail",
+                      "Bill",
+                      "BillExpenseDetail",
+                      "PurchaseTax",
+                      "Transfer",
+                      "TransferDetail",
+                      "BillCredit",
+                      "BillCreditDetail",
+                      "BillPay",
+                      "BillPayDetail",
+                      "BillPayDiscount",
+                      "BillPayCreditCard",
+                      "GenJournal",
+                      "GenJournalDetail",
+                      "CreditCardCharge",
+                      "CreditCardChargeExpense",
+                      "CreditCardCredit",
+                      "CreditCardCreditExpense",
+                      "CreditMemo",
+                      "CreditMemoClientCredit",
+                      "CreditMemoRefundRetainer",
+                      "InvalidTransaction",
+                      "SystemAdjustment",
+                      "Other"
+                    ],
+                    "type": "string",
+                    "allOf": [
+                      {
+                        "description": "Enum AccountingTransactionType",
+                        "enum": [
+                          "Check",
+                          "CheckExpense",
+                          "Invoice",
+                          "TimeEntry",
+                          "ExpenseEntry",
+                          "InvoiceDiscount",
+                          "InvoiceMST",
+                          "InvoiceMET",
+                          "InvoiceLineItemsServiceTax",
+                          "InvoiceLineItemsExpenseTax",
+                          "InvoiceFixedFee",
+                          "InvoiceExpenseNoExpenseLog",
+                          "InvoiceServiceNoTimeEntry",
+                          "ManualInvoice",
+                          "ManualInvoiceDetail",
+                          "ManualInvoiceMiscAmount",
+                          "ManualInvoiceServiceNoLineItem",
+                          "ManualInvoiceExpenseNoLineItem",
+                          "Payment",
+                          "PaymentApplied",
+                          "RetainerUsed",
+                          "CreditPayment",
+                          "BadDebt",
+                          "WriteOff",
+                          "RetainerReceived",
+                          "RetainerLiability",
+                          "CreditAsRetainer",
+                          "InvoiceDebit",
+                          "DebitsApplied",
+                          "NSFDebit",
+                          "NSFDebitsApplied",
+                          "Deposit",
+                          "DepositDetail",
+                          "Bill",
+                          "BillExpenseDetail",
+                          "PurchaseTax",
+                          "Transfer",
+                          "TransferDetail",
+                          "BillCredit",
+                          "BillCreditDetail",
+                          "BillPay",
+                          "BillPayDetail",
+                          "BillPayDiscount",
+                          "BillPayCreditCard",
+                          "GenJournal",
+                          "GenJournalDetail",
+                          "CreditCardCharge",
+                          "CreditCardChargeExpense",
+                          "CreditCardCredit",
+                          "CreditCardCreditExpense",
+                          "CreditMemo",
+                          "CreditMemoClientCredit",
+                          "CreditMemoRefundRetainer",
+                          "InvalidTransaction",
+                          "SystemAdjustment",
+                          "Other"
+                        ],
+                        "type": "string",
+                        "enumDetails": {
+                          "Name": "AccountingTransactionType",
+                          "Values": [
+                            {
+                              "Name": "Check",
+                              "Description": "The check",
+                              "Value": 100
+                            },
+                            {
+                              "Name": "CheckExpense",
+                              "Description": "The check expense",
+                              "Value": 101
+                            },
+                            {
+                              "Name": "Invoice",
+                              "Description": "The invoice",
+                              "Value": 200
+                            },
+                            {
+                              "Name": "TimeEntry",
+                              "Description": "The time entry",
+                              "Value": 201
+                            },
+                            {
+                              "Name": "ExpenseEntry",
+                              "Description": "The expense entry",
+                              "Value": 202
+                            },
+                            {
+                              "Name": "InvoiceDiscount",
+                              "Description": "The invoice discount",
+                              "Value": 203
+                            },
+                            {
+                              "Name": "InvoiceMST",
+                              "Description": "The invoice MST",
+                              "Value": 204
+                            },
+                            {
+                              "Name": "InvoiceMET",
+                              "Description": "The invoice met",
+                              "Value": 205
+                            },
+                            {
+                              "Name": "InvoiceLineItemsServiceTax",
+                              "Description": "The invoice line items service tax",
+                              "Value": 206
+                            },
+                            {
+                              "Name": "InvoiceLineItemsExpenseTax",
+                              "Description": "The invoice line items expense tax",
+                              "Value": 207
+                            },
+                            {
+                              "Name": "InvoiceFixedFee",
+                              "Description": "The invoice fixed fee",
+                              "Value": 208
+                            },
+                            {
+                              "Name": "InvoiceExpenseNoExpenseLog",
+                              "Description": "The invoice expense no expense log",
+                              "Value": 209
+                            },
+                            {
+                              "Name": "InvoiceServiceNoTimeEntry",
+                              "Description": "The invoice service no time entry",
+                              "Value": 210
+                            },
+                            {
+                              "Name": "ManualInvoice",
+                              "Description": "The manual invoice",
+                              "Value": 250
+                            },
+                            {
+                              "Name": "ManualInvoiceDetail",
+                              "Description": "The manual invoice detail",
+                              "Value": 251
+                            },
+                            {
+                              "Name": "ManualInvoiceMiscAmount",
+                              "Description": "The manual invoice misc amount",
+                              "Value": 252
+                            },
+                            {
+                              "Name": "ManualInvoiceServiceNoLineItem",
+                              "Description": "The manual invoice service no line item",
+                              "Value": 253
+                            },
+                            {
+                              "Name": "ManualInvoiceExpenseNoLineItem",
+                              "Description": "The manual invoice expense no line item",
+                              "Value": 254
+                            },
+                            {
+                              "Name": "Payment",
+                              "Description": "The payment",
+                              "Value": 300
+                            },
+                            {
+                              "Name": "PaymentApplied",
+                              "Description": "The payment applied",
+                              "Value": 301
+                            },
+                            {
+                              "Name": "RetainerUsed",
+                              "Description": "The retainer used",
+                              "Value": 310
+                            },
+                            {
+                              "Name": "CreditPayment",
+                              "Description": "The credit payment",
+                              "Value": 320
+                            },
+                            {
+                              "Name": "BadDebt",
+                              "Description": "The bad debt",
+                              "Value": 321
+                            },
+                            {
+                              "Name": "WriteOff",
+                              "Description": "The write off",
+                              "Value": 330
+                            },
+                            {
+                              "Name": "RetainerReceived",
+                              "Description": "The retainer received",
+                              "Value": 340
+                            },
+                            {
+                              "Name": "RetainerLiability",
+                              "Description": "The retainer liability",
+                              "Value": 341
+                            },
+                            {
+                              "Name": "CreditAsRetainer",
+                              "Description": "The credit as retainer",
+                              "Value": 342
+                            },
+                            {
+                              "Name": "InvoiceDebit",
+                              "Description": "The invoice debit",
+                              "Value": 350
+                            },
+                            {
+                              "Name": "DebitsApplied",
+                              "Description": "The debits applied",
+                              "Value": 351
+                            },
+                            {
+                              "Name": "NSFDebit",
+                              "Description": "The NSF debit",
+                              "Value": 360
+                            },
+                            {
+                              "Name": "NSFDebitsApplied",
+                              "Description": "The NSF debits applied",
+                              "Value": 361
+                            },
+                            {
+                              "Name": "Deposit",
+                              "Description": "The deposit",
+                              "Value": 400
+                            },
+                            {
+                              "Name": "DepositDetail",
+                              "Description": "The deposit detail",
+                              "Value": 401
+                            },
+                            {
+                              "Name": "Bill",
+                              "Description": "The bill",
+                              "Value": 450
+                            },
+                            {
+                              "Name": "BillExpenseDetail",
+                              "Description": "The bill expense detail",
+                              "Value": 451
+                            },
+                            {
+                              "Name": "PurchaseTax",
+                              "Description": "The purchase tax",
+                              "Value": 452
+                            },
+                            {
+                              "Name": "Transfer",
+                              "Description": "The transfer",
+                              "Value": 500
+                            },
+                            {
+                              "Name": "TransferDetail",
+                              "Description": "The transfer detail",
+                              "Value": 501
+                            },
+                            {
+                              "Name": "BillCredit",
+                              "Description": "The bill credit",
+                              "Value": 550
+                            },
+                            {
+                              "Name": "BillCreditDetail",
+                              "Description": "The bill credit detail",
+                              "Value": 551
+                            },
+                            {
+                              "Name": "BillPay",
+                              "Description": "The bill pay",
+                              "Value": 600
+                            },
+                            {
+                              "Name": "BillPayDetail",
+                              "Description": "The bill pay detail",
+                              "Value": 601
+                            },
+                            {
+                              "Name": "BillPayDiscount",
+                              "Description": "The bill pay discount",
+                              "Value": 602
+                            },
+                            {
+                              "Name": "BillPayCreditCard",
+                              "Description": "The bill pay credit card",
+                              "Value": 610
+                            },
+                            {
+                              "Name": "GenJournal",
+                              "Description": "The general journal",
+                              "Value": 650
+                            },
+                            {
+                              "Name": "GenJournalDetail",
+                              "Description": "The general journal detail",
+                              "Value": 651
+                            },
+                            {
+                              "Name": "CreditCardCharge",
+                              "Description": "The credit card charge",
+                              "Value": 700
+                            },
+                            {
+                              "Name": "CreditCardChargeExpense",
+                              "Description": "The credit card charge expense",
+                              "Value": 701
+                            },
+                            {
+                              "Name": "CreditCardCredit",
+                              "Description": "The credit card credit",
+                              "Value": 750
+                            },
+                            {
+                              "Name": "CreditCardCreditExpense",
+                              "Description": "The credit card credit expense",
+                              "Value": 751
+                            },
+                            {
+                              "Name": "CreditMemo",
+                              "Description": "The credit memo",
+                              "Value": 850
+                            },
+                            {
+                              "Name": "CreditMemoClientCredit",
+                              "Description": "The credit memo client credit",
+                              "Value": 851
+                            },
+                            {
+                              "Name": "CreditMemoRefundRetainer",
+                              "Description": "The credit memo refund retainer",
+                              "Value": 852
+                            },
+                            {
+                              "Name": "InvalidTransaction",
+                              "Description": "The invalid transaction",
+                              "Value": 999
+                            },
+                            {
+                              "Name": "SystemAdjustment",
+                              "Description": "The system adjustment",
+                              "Value": 1200
+                            },
+                            {
+                              "Name": "Other",
+                              "Description": "The other",
+                              "Value": 1204
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "x-enumDetails": {
+                      "Name": "AccountingTransactionType",
+                      "Values": [
+                        {
+                          "Name": "Check",
+                          "Description": "The check",
+                          "Value": 100
+                        },
+                        {
+                          "Name": "CheckExpense",
+                          "Description": "The check expense",
+                          "Value": 101
+                        },
+                        {
+                          "Name": "Invoice",
+                          "Description": "The invoice",
+                          "Value": 200
+                        },
+                        {
+                          "Name": "TimeEntry",
+                          "Description": "The time entry",
+                          "Value": 201
+                        },
+                        {
+                          "Name": "ExpenseEntry",
+                          "Description": "The expense entry",
+                          "Value": 202
+                        },
+                        {
+                          "Name": "InvoiceDiscount",
+                          "Description": "The invoice discount",
+                          "Value": 203
+                        },
+                        {
+                          "Name": "InvoiceMST",
+                          "Description": "The invoice MST",
+                          "Value": 204
+                        },
+                        {
+                          "Name": "InvoiceMET",
+                          "Description": "The invoice met",
+                          "Value": 205
+                        },
+                        {
+                          "Name": "InvoiceLineItemsServiceTax",
+                          "Description": "The invoice line items service tax",
+                          "Value": 206
+                        },
+                        {
+                          "Name": "InvoiceLineItemsExpenseTax",
+                          "Description": "The invoice line items expense tax",
+                          "Value": 207
+                        },
+                        {
+                          "Name": "InvoiceFixedFee",
+                          "Description": "The invoice fixed fee",
+                          "Value": 208
+                        },
+                        {
+                          "Name": "InvoiceExpenseNoExpenseLog",
+                          "Description": "The invoice expense no expense log",
+                          "Value": 209
+                        },
+                        {
+                          "Name": "InvoiceServiceNoTimeEntry",
+                          "Description": "The invoice service no time entry",
+                          "Value": 210
+                        },
+                        {
+                          "Name": "ManualInvoice",
+                          "Description": "The manual invoice",
+                          "Value": 250
+                        },
+                        {
+                          "Name": "ManualInvoiceDetail",
+                          "Description": "The manual invoice detail",
+                          "Value": 251
+                        },
+                        {
+                          "Name": "ManualInvoiceMiscAmount",
+                          "Description": "The manual invoice misc amount",
+                          "Value": 252
+                        },
+                        {
+                          "Name": "ManualInvoiceServiceNoLineItem",
+                          "Description": "The manual invoice service no line item",
+                          "Value": 253
+                        },
+                        {
+                          "Name": "ManualInvoiceExpenseNoLineItem",
+                          "Description": "The manual invoice expense no line item",
+                          "Value": 254
+                        },
+                        {
+                          "Name": "Payment",
+                          "Description": "The payment",
+                          "Value": 300
+                        },
+                        {
+                          "Name": "PaymentApplied",
+                          "Description": "The payment applied",
+                          "Value": 301
+                        },
+                        {
+                          "Name": "RetainerUsed",
+                          "Description": "The retainer used",
+                          "Value": 310
+                        },
+                        {
+                          "Name": "CreditPayment",
+                          "Description": "The credit payment",
+                          "Value": 320
+                        },
+                        {
+                          "Name": "BadDebt",
+                          "Description": "The bad debt",
+                          "Value": 321
+                        },
+                        {
+                          "Name": "WriteOff",
+                          "Description": "The write off",
+                          "Value": 330
+                        },
+                        {
+                          "Name": "RetainerReceived",
+                          "Description": "The retainer received",
+                          "Value": 340
+                        },
+                        {
+                          "Name": "RetainerLiability",
+                          "Description": "The retainer liability",
+                          "Value": 341
+                        },
+                        {
+                          "Name": "CreditAsRetainer",
+                          "Description": "The credit as retainer",
+                          "Value": 342
+                        },
+                        {
+                          "Name": "InvoiceDebit",
+                          "Description": "The invoice debit",
+                          "Value": 350
+                        },
+                        {
+                          "Name": "DebitsApplied",
+                          "Description": "The debits applied",
+                          "Value": 351
+                        },
+                        {
+                          "Name": "NSFDebit",
+                          "Description": "The NSF debit",
+                          "Value": 360
+                        },
+                        {
+                          "Name": "NSFDebitsApplied",
+                          "Description": "The NSF debits applied",
+                          "Value": 361
+                        },
+                        {
+                          "Name": "Deposit",
+                          "Description": "The deposit",
+                          "Value": 400
+                        },
+                        {
+                          "Name": "DepositDetail",
+                          "Description": "The deposit detail",
+                          "Value": 401
+                        },
+                        {
+                          "Name": "Bill",
+                          "Description": "The bill",
+                          "Value": 450
+                        },
+                        {
+                          "Name": "BillExpenseDetail",
+                          "Description": "The bill expense detail",
+                          "Value": 451
+                        },
+                        {
+                          "Name": "PurchaseTax",
+                          "Description": "The purchase tax",
+                          "Value": 452
+                        },
+                        {
+                          "Name": "Transfer",
+                          "Description": "The transfer",
+                          "Value": 500
+                        },
+                        {
+                          "Name": "TransferDetail",
+                          "Description": "The transfer detail",
+                          "Value": 501
+                        },
+                        {
+                          "Name": "BillCredit",
+                          "Description": "The bill credit",
+                          "Value": 550
+                        },
+                        {
+                          "Name": "BillCreditDetail",
+                          "Description": "The bill credit detail",
+                          "Value": 551
+                        },
+                        {
+                          "Name": "BillPay",
+                          "Description": "The bill pay",
+                          "Value": 600
+                        },
+                        {
+                          "Name": "BillPayDetail",
+                          "Description": "The bill pay detail",
+                          "Value": 601
+                        },
+                        {
+                          "Name": "BillPayDiscount",
+                          "Description": "The bill pay discount",
+                          "Value": 602
+                        },
+                        {
+                          "Name": "BillPayCreditCard",
+                          "Description": "The bill pay credit card",
+                          "Value": 610
+                        },
+                        {
+                          "Name": "GenJournal",
+                          "Description": "The general journal",
+                          "Value": 650
+                        },
+                        {
+                          "Name": "GenJournalDetail",
+                          "Description": "The general journal detail",
+                          "Value": 651
+                        },
+                        {
+                          "Name": "CreditCardCharge",
+                          "Description": "The credit card charge",
+                          "Value": 700
+                        },
+                        {
+                          "Name": "CreditCardChargeExpense",
+                          "Description": "The credit card charge expense",
+                          "Value": 701
+                        },
+                        {
+                          "Name": "CreditCardCredit",
+                          "Description": "The credit card credit",
+                          "Value": 750
+                        },
+                        {
+                          "Name": "CreditCardCreditExpense",
+                          "Description": "The credit card credit expense",
+                          "Value": 751
+                        },
+                        {
+                          "Name": "CreditMemo",
+                          "Description": "The credit memo",
+                          "Value": 850
+                        },
+                        {
+                          "Name": "CreditMemoClientCredit",
+                          "Description": "The credit memo client credit",
+                          "Value": 851
+                        },
+                        {
+                          "Name": "CreditMemoRefundRetainer",
+                          "Description": "The credit memo refund retainer",
+                          "Value": 852
+                        },
+                        {
+                          "Name": "InvalidTransaction",
+                          "Description": "The invalid transaction",
+                          "Value": 999
+                        },
+                        {
+                          "Name": "SystemAdjustment",
+                          "Description": "The system adjustment",
+                          "Value": 1200
+                        },
+                        {
+                          "Name": "Other",
+                          "Description": "The other",
+                          "Value": 1204
+                        }
+                      ]
+                    }
+                  },
+                  "isDebit": {
+                    "description": "Determines if the transaction is debit or not",
+                    "type": "boolean"
+                  },
+                  "isParent": {
+                    "description": "Determines if the account is a parent account or not",
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "accrual": {
+              "description": "List of accrual account splits",
+              "type": "array",
+              "items": {
+                "description": "",
+                "type": "object",
+                "properties": {
+                  "accountId": {
+                    "format": "uuid",
+                    "description": "Identifier of the account used in the transaction",
+                    "type": "string"
+                  },
+                  "account": {
+                    "description": "Name of the account used in the transaction",
+                    "type": "string",
+                    "x-propertyAttributes": {
+                      "readOnly": "True"
+                    }
+                  },
+                  "amount": {
+                    "format": "double",
+                    "description": "Transaction amount",
+                    "type": "number"
+                  },
+                  "transactionType": {
+                    "description": "Type of transaction, e.g., Check, Invoice, etc.",
+                    "enum": [
+                      "Check",
+                      "CheckExpense",
+                      "Invoice",
+                      "TimeEntry",
+                      "ExpenseEntry",
+                      "InvoiceDiscount",
+                      "InvoiceMST",
+                      "InvoiceMET",
+                      "InvoiceLineItemsServiceTax",
+                      "InvoiceLineItemsExpenseTax",
+                      "InvoiceFixedFee",
+                      "InvoiceExpenseNoExpenseLog",
+                      "InvoiceServiceNoTimeEntry",
+                      "ManualInvoice",
+                      "ManualInvoiceDetail",
+                      "ManualInvoiceMiscAmount",
+                      "ManualInvoiceServiceNoLineItem",
+                      "ManualInvoiceExpenseNoLineItem",
+                      "Payment",
+                      "PaymentApplied",
+                      "RetainerUsed",
+                      "CreditPayment",
+                      "BadDebt",
+                      "WriteOff",
+                      "RetainerReceived",
+                      "RetainerLiability",
+                      "CreditAsRetainer",
+                      "InvoiceDebit",
+                      "DebitsApplied",
+                      "NSFDebit",
+                      "NSFDebitsApplied",
+                      "Deposit",
+                      "DepositDetail",
+                      "Bill",
+                      "BillExpenseDetail",
+                      "PurchaseTax",
+                      "Transfer",
+                      "TransferDetail",
+                      "BillCredit",
+                      "BillCreditDetail",
+                      "BillPay",
+                      "BillPayDetail",
+                      "BillPayDiscount",
+                      "BillPayCreditCard",
+                      "GenJournal",
+                      "GenJournalDetail",
+                      "CreditCardCharge",
+                      "CreditCardChargeExpense",
+                      "CreditCardCredit",
+                      "CreditCardCreditExpense",
+                      "CreditMemo",
+                      "CreditMemoClientCredit",
+                      "CreditMemoRefundRetainer",
+                      "InvalidTransaction",
+                      "SystemAdjustment",
+                      "Other"
+                    ],
+                    "type": "string",
+                    "allOf": [
+                      {
+                        "description": "Enum AccountingTransactionType",
+                        "enum": [
+                          "Check",
+                          "CheckExpense",
+                          "Invoice",
+                          "TimeEntry",
+                          "ExpenseEntry",
+                          "InvoiceDiscount",
+                          "InvoiceMST",
+                          "InvoiceMET",
+                          "InvoiceLineItemsServiceTax",
+                          "InvoiceLineItemsExpenseTax",
+                          "InvoiceFixedFee",
+                          "InvoiceExpenseNoExpenseLog",
+                          "InvoiceServiceNoTimeEntry",
+                          "ManualInvoice",
+                          "ManualInvoiceDetail",
+                          "ManualInvoiceMiscAmount",
+                          "ManualInvoiceServiceNoLineItem",
+                          "ManualInvoiceExpenseNoLineItem",
+                          "Payment",
+                          "PaymentApplied",
+                          "RetainerUsed",
+                          "CreditPayment",
+                          "BadDebt",
+                          "WriteOff",
+                          "RetainerReceived",
+                          "RetainerLiability",
+                          "CreditAsRetainer",
+                          "InvoiceDebit",
+                          "DebitsApplied",
+                          "NSFDebit",
+                          "NSFDebitsApplied",
+                          "Deposit",
+                          "DepositDetail",
+                          "Bill",
+                          "BillExpenseDetail",
+                          "PurchaseTax",
+                          "Transfer",
+                          "TransferDetail",
+                          "BillCredit",
+                          "BillCreditDetail",
+                          "BillPay",
+                          "BillPayDetail",
+                          "BillPayDiscount",
+                          "BillPayCreditCard",
+                          "GenJournal",
+                          "GenJournalDetail",
+                          "CreditCardCharge",
+                          "CreditCardChargeExpense",
+                          "CreditCardCredit",
+                          "CreditCardCreditExpense",
+                          "CreditMemo",
+                          "CreditMemoClientCredit",
+                          "CreditMemoRefundRetainer",
+                          "InvalidTransaction",
+                          "SystemAdjustment",
+                          "Other"
+                        ],
+                        "type": "string",
+                        "enumDetails": {
+                          "Name": "AccountingTransactionType",
+                          "Values": [
+                            {
+                              "Name": "Check",
+                              "Description": "The check",
+                              "Value": 100
+                            },
+                            {
+                              "Name": "CheckExpense",
+                              "Description": "The check expense",
+                              "Value": 101
+                            },
+                            {
+                              "Name": "Invoice",
+                              "Description": "The invoice",
+                              "Value": 200
+                            },
+                            {
+                              "Name": "TimeEntry",
+                              "Description": "The time entry",
+                              "Value": 201
+                            },
+                            {
+                              "Name": "ExpenseEntry",
+                              "Description": "The expense entry",
+                              "Value": 202
+                            },
+                            {
+                              "Name": "InvoiceDiscount",
+                              "Description": "The invoice discount",
+                              "Value": 203
+                            },
+                            {
+                              "Name": "InvoiceMST",
+                              "Description": "The invoice MST",
+                              "Value": 204
+                            },
+                            {
+                              "Name": "InvoiceMET",
+                              "Description": "The invoice met",
+                              "Value": 205
+                            },
+                            {
+                              "Name": "InvoiceLineItemsServiceTax",
+                              "Description": "The invoice line items service tax",
+                              "Value": 206
+                            },
+                            {
+                              "Name": "InvoiceLineItemsExpenseTax",
+                              "Description": "The invoice line items expense tax",
+                              "Value": 207
+                            },
+                            {
+                              "Name": "InvoiceFixedFee",
+                              "Description": "The invoice fixed fee",
+                              "Value": 208
+                            },
+                            {
+                              "Name": "InvoiceExpenseNoExpenseLog",
+                              "Description": "The invoice expense no expense log",
+                              "Value": 209
+                            },
+                            {
+                              "Name": "InvoiceServiceNoTimeEntry",
+                              "Description": "The invoice service no time entry",
+                              "Value": 210
+                            },
+                            {
+                              "Name": "ManualInvoice",
+                              "Description": "The manual invoice",
+                              "Value": 250
+                            },
+                            {
+                              "Name": "ManualInvoiceDetail",
+                              "Description": "The manual invoice detail",
+                              "Value": 251
+                            },
+                            {
+                              "Name": "ManualInvoiceMiscAmount",
+                              "Description": "The manual invoice misc amount",
+                              "Value": 252
+                            },
+                            {
+                              "Name": "ManualInvoiceServiceNoLineItem",
+                              "Description": "The manual invoice service no line item",
+                              "Value": 253
+                            },
+                            {
+                              "Name": "ManualInvoiceExpenseNoLineItem",
+                              "Description": "The manual invoice expense no line item",
+                              "Value": 254
+                            },
+                            {
+                              "Name": "Payment",
+                              "Description": "The payment",
+                              "Value": 300
+                            },
+                            {
+                              "Name": "PaymentApplied",
+                              "Description": "The payment applied",
+                              "Value": 301
+                            },
+                            {
+                              "Name": "RetainerUsed",
+                              "Description": "The retainer used",
+                              "Value": 310
+                            },
+                            {
+                              "Name": "CreditPayment",
+                              "Description": "The credit payment",
+                              "Value": 320
+                            },
+                            {
+                              "Name": "BadDebt",
+                              "Description": "The bad debt",
+                              "Value": 321
+                            },
+                            {
+                              "Name": "WriteOff",
+                              "Description": "The write off",
+                              "Value": 330
+                            },
+                            {
+                              "Name": "RetainerReceived",
+                              "Description": "The retainer received",
+                              "Value": 340
+                            },
+                            {
+                              "Name": "RetainerLiability",
+                              "Description": "The retainer liability",
+                              "Value": 341
+                            },
+                            {
+                              "Name": "CreditAsRetainer",
+                              "Description": "The credit as retainer",
+                              "Value": 342
+                            },
+                            {
+                              "Name": "InvoiceDebit",
+                              "Description": "The invoice debit",
+                              "Value": 350
+                            },
+                            {
+                              "Name": "DebitsApplied",
+                              "Description": "The debits applied",
+                              "Value": 351
+                            },
+                            {
+                              "Name": "NSFDebit",
+                              "Description": "The NSF debit",
+                              "Value": 360
+                            },
+                            {
+                              "Name": "NSFDebitsApplied",
+                              "Description": "The NSF debits applied",
+                              "Value": 361
+                            },
+                            {
+                              "Name": "Deposit",
+                              "Description": "The deposit",
+                              "Value": 400
+                            },
+                            {
+                              "Name": "DepositDetail",
+                              "Description": "The deposit detail",
+                              "Value": 401
+                            },
+                            {
+                              "Name": "Bill",
+                              "Description": "The bill",
+                              "Value": 450
+                            },
+                            {
+                              "Name": "BillExpenseDetail",
+                              "Description": "The bill expense detail",
+                              "Value": 451
+                            },
+                            {
+                              "Name": "PurchaseTax",
+                              "Description": "The purchase tax",
+                              "Value": 452
+                            },
+                            {
+                              "Name": "Transfer",
+                              "Description": "The transfer",
+                              "Value": 500
+                            },
+                            {
+                              "Name": "TransferDetail",
+                              "Description": "The transfer detail",
+                              "Value": 501
+                            },
+                            {
+                              "Name": "BillCredit",
+                              "Description": "The bill credit",
+                              "Value": 550
+                            },
+                            {
+                              "Name": "BillCreditDetail",
+                              "Description": "The bill credit detail",
+                              "Value": 551
+                            },
+                            {
+                              "Name": "BillPay",
+                              "Description": "The bill pay",
+                              "Value": 600
+                            },
+                            {
+                              "Name": "BillPayDetail",
+                              "Description": "The bill pay detail",
+                              "Value": 601
+                            },
+                            {
+                              "Name": "BillPayDiscount",
+                              "Description": "The bill pay discount",
+                              "Value": 602
+                            },
+                            {
+                              "Name": "BillPayCreditCard",
+                              "Description": "The bill pay credit card",
+                              "Value": 610
+                            },
+                            {
+                              "Name": "GenJournal",
+                              "Description": "The general journal",
+                              "Value": 650
+                            },
+                            {
+                              "Name": "GenJournalDetail",
+                              "Description": "The general journal detail",
+                              "Value": 651
+                            },
+                            {
+                              "Name": "CreditCardCharge",
+                              "Description": "The credit card charge",
+                              "Value": 700
+                            },
+                            {
+                              "Name": "CreditCardChargeExpense",
+                              "Description": "The credit card charge expense",
+                              "Value": 701
+                            },
+                            {
+                              "Name": "CreditCardCredit",
+                              "Description": "The credit card credit",
+                              "Value": 750
+                            },
+                            {
+                              "Name": "CreditCardCreditExpense",
+                              "Description": "The credit card credit expense",
+                              "Value": 751
+                            },
+                            {
+                              "Name": "CreditMemo",
+                              "Description": "The credit memo",
+                              "Value": 850
+                            },
+                            {
+                              "Name": "CreditMemoClientCredit",
+                              "Description": "The credit memo client credit",
+                              "Value": 851
+                            },
+                            {
+                              "Name": "CreditMemoRefundRetainer",
+                              "Description": "The credit memo refund retainer",
+                              "Value": 852
+                            },
+                            {
+                              "Name": "InvalidTransaction",
+                              "Description": "The invalid transaction",
+                              "Value": 999
+                            },
+                            {
+                              "Name": "SystemAdjustment",
+                              "Description": "The system adjustment",
+                              "Value": 1200
+                            },
+                            {
+                              "Name": "Other",
+                              "Description": "The other",
+                              "Value": 1204
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "x-enumDetails": {
+                      "Name": "AccountingTransactionType",
+                      "Values": [
+                        {
+                          "Name": "Check",
+                          "Description": "The check",
+                          "Value": 100
+                        },
+                        {
+                          "Name": "CheckExpense",
+                          "Description": "The check expense",
+                          "Value": 101
+                        },
+                        {
+                          "Name": "Invoice",
+                          "Description": "The invoice",
+                          "Value": 200
+                        },
+                        {
+                          "Name": "TimeEntry",
+                          "Description": "The time entry",
+                          "Value": 201
+                        },
+                        {
+                          "Name": "ExpenseEntry",
+                          "Description": "The expense entry",
+                          "Value": 202
+                        },
+                        {
+                          "Name": "InvoiceDiscount",
+                          "Description": "The invoice discount",
+                          "Value": 203
+                        },
+                        {
+                          "Name": "InvoiceMST",
+                          "Description": "The invoice MST",
+                          "Value": 204
+                        },
+                        {
+                          "Name": "InvoiceMET",
+                          "Description": "The invoice met",
+                          "Value": 205
+                        },
+                        {
+                          "Name": "InvoiceLineItemsServiceTax",
+                          "Description": "The invoice line items service tax",
+                          "Value": 206
+                        },
+                        {
+                          "Name": "InvoiceLineItemsExpenseTax",
+                          "Description": "The invoice line items expense tax",
+                          "Value": 207
+                        },
+                        {
+                          "Name": "InvoiceFixedFee",
+                          "Description": "The invoice fixed fee",
+                          "Value": 208
+                        },
+                        {
+                          "Name": "InvoiceExpenseNoExpenseLog",
+                          "Description": "The invoice expense no expense log",
+                          "Value": 209
+                        },
+                        {
+                          "Name": "InvoiceServiceNoTimeEntry",
+                          "Description": "The invoice service no time entry",
+                          "Value": 210
+                        },
+                        {
+                          "Name": "ManualInvoice",
+                          "Description": "The manual invoice",
+                          "Value": 250
+                        },
+                        {
+                          "Name": "ManualInvoiceDetail",
+                          "Description": "The manual invoice detail",
+                          "Value": 251
+                        },
+                        {
+                          "Name": "ManualInvoiceMiscAmount",
+                          "Description": "The manual invoice misc amount",
+                          "Value": 252
+                        },
+                        {
+                          "Name": "ManualInvoiceServiceNoLineItem",
+                          "Description": "The manual invoice service no line item",
+                          "Value": 253
+                        },
+                        {
+                          "Name": "ManualInvoiceExpenseNoLineItem",
+                          "Description": "The manual invoice expense no line item",
+                          "Value": 254
+                        },
+                        {
+                          "Name": "Payment",
+                          "Description": "The payment",
+                          "Value": 300
+                        },
+                        {
+                          "Name": "PaymentApplied",
+                          "Description": "The payment applied",
+                          "Value": 301
+                        },
+                        {
+                          "Name": "RetainerUsed",
+                          "Description": "The retainer used",
+                          "Value": 310
+                        },
+                        {
+                          "Name": "CreditPayment",
+                          "Description": "The credit payment",
+                          "Value": 320
+                        },
+                        {
+                          "Name": "BadDebt",
+                          "Description": "The bad debt",
+                          "Value": 321
+                        },
+                        {
+                          "Name": "WriteOff",
+                          "Description": "The write off",
+                          "Value": 330
+                        },
+                        {
+                          "Name": "RetainerReceived",
+                          "Description": "The retainer received",
+                          "Value": 340
+                        },
+                        {
+                          "Name": "RetainerLiability",
+                          "Description": "The retainer liability",
+                          "Value": 341
+                        },
+                        {
+                          "Name": "CreditAsRetainer",
+                          "Description": "The credit as retainer",
+                          "Value": 342
+                        },
+                        {
+                          "Name": "InvoiceDebit",
+                          "Description": "The invoice debit",
+                          "Value": 350
+                        },
+                        {
+                          "Name": "DebitsApplied",
+                          "Description": "The debits applied",
+                          "Value": 351
+                        },
+                        {
+                          "Name": "NSFDebit",
+                          "Description": "The NSF debit",
+                          "Value": 360
+                        },
+                        {
+                          "Name": "NSFDebitsApplied",
+                          "Description": "The NSF debits applied",
+                          "Value": 361
+                        },
+                        {
+                          "Name": "Deposit",
+                          "Description": "The deposit",
+                          "Value": 400
+                        },
+                        {
+                          "Name": "DepositDetail",
+                          "Description": "The deposit detail",
+                          "Value": 401
+                        },
+                        {
+                          "Name": "Bill",
+                          "Description": "The bill",
+                          "Value": 450
+                        },
+                        {
+                          "Name": "BillExpenseDetail",
+                          "Description": "The bill expense detail",
+                          "Value": 451
+                        },
+                        {
+                          "Name": "PurchaseTax",
+                          "Description": "The purchase tax",
+                          "Value": 452
+                        },
+                        {
+                          "Name": "Transfer",
+                          "Description": "The transfer",
+                          "Value": 500
+                        },
+                        {
+                          "Name": "TransferDetail",
+                          "Description": "The transfer detail",
+                          "Value": 501
+                        },
+                        {
+                          "Name": "BillCredit",
+                          "Description": "The bill credit",
+                          "Value": 550
+                        },
+                        {
+                          "Name": "BillCreditDetail",
+                          "Description": "The bill credit detail",
+                          "Value": 551
+                        },
+                        {
+                          "Name": "BillPay",
+                          "Description": "The bill pay",
+                          "Value": 600
+                        },
+                        {
+                          "Name": "BillPayDetail",
+                          "Description": "The bill pay detail",
+                          "Value": 601
+                        },
+                        {
+                          "Name": "BillPayDiscount",
+                          "Description": "The bill pay discount",
+                          "Value": 602
+                        },
+                        {
+                          "Name": "BillPayCreditCard",
+                          "Description": "The bill pay credit card",
+                          "Value": 610
+                        },
+                        {
+                          "Name": "GenJournal",
+                          "Description": "The general journal",
+                          "Value": 650
+                        },
+                        {
+                          "Name": "GenJournalDetail",
+                          "Description": "The general journal detail",
+                          "Value": 651
+                        },
+                        {
+                          "Name": "CreditCardCharge",
+                          "Description": "The credit card charge",
+                          "Value": 700
+                        },
+                        {
+                          "Name": "CreditCardChargeExpense",
+                          "Description": "The credit card charge expense",
+                          "Value": 701
+                        },
+                        {
+                          "Name": "CreditCardCredit",
+                          "Description": "The credit card credit",
+                          "Value": 750
+                        },
+                        {
+                          "Name": "CreditCardCreditExpense",
+                          "Description": "The credit card credit expense",
+                          "Value": 751
+                        },
+                        {
+                          "Name": "CreditMemo",
+                          "Description": "The credit memo",
+                          "Value": 850
+                        },
+                        {
+                          "Name": "CreditMemoClientCredit",
+                          "Description": "The credit memo client credit",
+                          "Value": 851
+                        },
+                        {
+                          "Name": "CreditMemoRefundRetainer",
+                          "Description": "The credit memo refund retainer",
+                          "Value": 852
+                        },
+                        {
+                          "Name": "InvalidTransaction",
+                          "Description": "The invalid transaction",
+                          "Value": 999
+                        },
+                        {
+                          "Name": "SystemAdjustment",
+                          "Description": "The system adjustment",
+                          "Value": 1200
+                        },
+                        {
+                          "Name": "Other",
+                          "Description": "The other",
+                          "Value": 1204
+                        }
+                      ]
+                    }
+                  },
+                  "isDebit": {
+                    "description": "Determines if the transaction is debit or not",
+                    "type": "boolean"
+                  },
+                  "isParent": {
+                    "description": "Determines if the account is a parent account or not",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "memo": {
+      "description": "Records any extra information or details about a payment",
+      "type": "string"
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}
