@@ -1,0 +1,697 @@
+{
+  "required": ["label"],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "format": "date-time",
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "format": "uuid",
+      "description": "Identifier of the user who created this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "lastUpdated": {
+      "format": "date-time",
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": "string",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": "string"
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "enum": ["New", "Unchanged", "Modified", "Deleted"],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "Enum ObjectState",
+          "enum": ["New", "Unchanged", "Modified", "Deleted"],
+          "type": "string",
+          "enumDetails": {
+            "Name": "ObjectState",
+            "Values": [
+              {
+                "Name": "New",
+                "Description": "Object state is new",
+                "Value": 0
+              },
+              {
+                "Name": "Unchanged",
+                "Description": "Object state is unchanged",
+                "Value": 1
+              },
+              {
+                "Name": "Modified",
+                "Description": "Object state is modified",
+                "Value": 2
+              },
+              {
+                "Name": "Deleted",
+                "Description": "Object state is deleted",
+                "Value": 3
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "ObjectState",
+        "Values": [
+          {
+            "Name": "New",
+            "Description": "Object state is new",
+            "Value": 0
+          },
+          {
+            "Name": "Unchanged",
+            "Description": "Object state is unchanged",
+            "Value": 1
+          },
+          {
+            "Name": "Modified",
+            "Description": "Object state is modified",
+            "Value": 2
+          },
+          {
+            "Name": "Deleted",
+            "Description": "Object state is deleted",
+            "Value": 3
+          }
+        ]
+      }
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "description": {
+      "description": "Represents the description of the custom field",
+      "maxLength": 100,
+      "type": "string",
+      "x-propertyAttributes": {
+        "maxLength": "100"
+      }
+    },
+    "label": {
+      "description": "Name of the custom field",
+      "maxLength": 50,
+      "type": "string",
+      "x-propertyAttributes": {
+        "required": true,
+        "maxLength": "50",
+        "coreParameter": "2"
+      }
+    },
+    "type": {
+      "description": "Represents the data type of custom field, e.g., text, date, etc.",
+      "enum": [
+        "Text",
+        "Date",
+        "Numeric",
+        "Currency",
+        "Decimal",
+        "Memo",
+        "RTF",
+        "Boolean",
+        "Enum",
+        "Guid",
+        "Html",
+        "Dropdown",
+        "TextboxWithoutAutoComplete",
+        "NumericUpDown",
+        "List"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "Text",
+            "Date",
+            "Numeric",
+            "Currency",
+            "Decimal",
+            "Memo",
+            "RTF",
+            "Boolean",
+            "Enum",
+            "Guid",
+            "Html",
+            "Dropdown",
+            "TextboxWithoutAutoComplete",
+            "NumericUpDown",
+            "List"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "CustomFieldType",
+            "Values": [
+              {
+                "Name": "Text",
+                "Description": "Custom field type is plain text",
+                "Value": 0
+              },
+              {
+                "Name": "Date",
+                "Description": "Custom field type is date",
+                "Value": 1
+              },
+              {
+                "Name": "Numeric",
+                "Description": "Custom field type is numeric",
+                "Value": 2
+              },
+              {
+                "Name": "Currency",
+                "Description": "Custom field type is currency",
+                "Value": 3
+              },
+              {
+                "Name": "Decimal",
+                "Description": "Custom field type is decimal",
+                "Value": 4
+              },
+              {
+                "Name": "Memo",
+                "Description": "Custom field type is memo",
+                "Value": 5
+              },
+              {
+                "Name": "RTF",
+                "Description": "Custom field type is rich text format",
+                "Value": 6
+              },
+              {
+                "Name": "Boolean",
+                "Description": "Custom field type is boolean",
+                "Value": 7
+              },
+              {
+                "Name": "Enum",
+                "Description": "Custom field type is enum",
+                "Value": 8
+              },
+              {
+                "Name": "Guid",
+                "Description": "Custom field type is unique identifier",
+                "Value": 9
+              },
+              {
+                "Name": "Html",
+                "Description": "Custom field type is html",
+                "Value": 10
+              },
+              {
+                "Name": "Dropdown",
+                "Description": "Custom field type is drop-down",
+                "Value": 11
+              },
+              {
+                "Name": "TextboxWithoutAutoComplete",
+                "Description": "Custom field type is text box without auto-complete",
+                "Value": 12
+              },
+              {
+                "Name": "NumericUpDown",
+                "Description": "Custom field type is numeric up-down",
+                "Value": 13
+              },
+              {
+                "Name": "List",
+                "Description": "Custom field type is a list",
+                "Value": 14
+              }
+            ]
+          }
+        }
+      ],
+      "x-enumDetails": {
+        "Name": "CustomFieldType",
+        "Values": [
+          {
+            "Name": "Text",
+            "Description": "Custom field type is plain text",
+            "Value": 0
+          },
+          {
+            "Name": "Date",
+            "Description": "Custom field type is date",
+            "Value": 1
+          },
+          {
+            "Name": "Numeric",
+            "Description": "Custom field type is numeric",
+            "Value": 2
+          },
+          {
+            "Name": "Currency",
+            "Description": "Custom field type is currency",
+            "Value": 3
+          },
+          {
+            "Name": "Decimal",
+            "Description": "Custom field type is decimal",
+            "Value": 4
+          },
+          {
+            "Name": "Memo",
+            "Description": "Custom field type is memo",
+            "Value": 5
+          },
+          {
+            "Name": "RTF",
+            "Description": "Custom field type is rich text format",
+            "Value": 6
+          },
+          {
+            "Name": "Boolean",
+            "Description": "Custom field type is boolean",
+            "Value": 7
+          },
+          {
+            "Name": "Enum",
+            "Description": "Custom field type is enum",
+            "Value": 8
+          },
+          {
+            "Name": "Guid",
+            "Description": "Custom field type is unique identifier",
+            "Value": 9
+          },
+          {
+            "Name": "Html",
+            "Description": "Custom field type is html",
+            "Value": 10
+          },
+          {
+            "Name": "Dropdown",
+            "Description": "Custom field type is drop-down",
+            "Value": 11
+          },
+          {
+            "Name": "TextboxWithoutAutoComplete",
+            "Description": "Custom field type is text box without auto-complete",
+            "Value": 12
+          },
+          {
+            "Name": "NumericUpDown",
+            "Description": "Custom field type is numeric up-down",
+            "Value": 13
+          },
+          {
+            "Name": "List",
+            "Description": "Custom field type is a list",
+            "Value": 14
+          }
+        ]
+      }
+    },
+    "length": {
+      "format": "int32",
+      "description": "Number of characters allowed in a custom field",
+      "type": "integer"
+    },
+    "module": {
+      "description": "The allowed custom field modules",
+      "enum": [
+        "None",
+        "Activity",
+        "Budget",
+        "Client",
+        "Company",
+        "TimeEntry",
+        "Employee",
+        "ExpenseLog",
+        "Invoice",
+        "Project",
+        "Expense",
+        "Vendor",
+        "Estimate",
+        "PurchaseOrder",
+        "Account",
+        "Bill",
+        "Deposit",
+        "Check",
+        "FundTransfer",
+        "GeneralJournal",
+        "CreditCard",
+        "VendorCredit",
+        "Lead",
+        "Opportunity",
+        "Campaign",
+        "QuoteService",
+        "QuoteExpense"
+      ],
+      "type": "string",
+      "allOf": [
+        {
+          "description": "",
+          "enum": [
+            "None",
+            "Activity",
+            "Budget",
+            "Client",
+            "Company",
+            "TimeEntry",
+            "Employee",
+            "ExpenseLog",
+            "Invoice",
+            "Project",
+            "Expense",
+            "Vendor",
+            "Estimate",
+            "PurchaseOrder",
+            "Account",
+            "Bill",
+            "Deposit",
+            "Check",
+            "FundTransfer",
+            "GeneralJournal",
+            "CreditCard",
+            "VendorCredit",
+            "Lead",
+            "Opportunity",
+            "Campaign",
+            "QuoteService",
+            "QuoteExpense"
+          ],
+          "type": "string",
+          "enumDetails": {
+            "Name": "CustomFieldModule",
+            "Values": [
+              {
+                "Name": "None",
+                "Description": "Custom field is none",
+                "Value": 0
+              },
+              {
+                "Name": "Activity",
+                "Description": "Custom field module is activity",
+                "Value": 1
+              },
+              {
+                "Name": "Budget",
+                "Description": "Custom field module is budget",
+                "Value": 5
+              },
+              {
+                "Name": "Client",
+                "Description": "Custom field module is client",
+                "Value": 6
+              },
+              {
+                "Name": "Company",
+                "Description": "Custom field module is company",
+                "Value": 7
+              },
+              {
+                "Name": "TimeEntry",
+                "Description": "Custom field module is time entry",
+                "Value": 8
+              },
+              {
+                "Name": "Employee",
+                "Description": "Custom field module is employee",
+                "Value": 9
+              },
+              {
+                "Name": "ExpenseLog",
+                "Description": "Custom field module is expense log",
+                "Value": 10
+              },
+              {
+                "Name": "Invoice",
+                "Description": "Custom field module is invoice review",
+                "Value": 13
+              },
+              {
+                "Name": "Project",
+                "Description": "Custom field module is project",
+                "Value": 16
+              },
+              {
+                "Name": "Expense",
+                "Description": "Custom field module is expense",
+                "Value": 21
+              },
+              {
+                "Name": "Vendor",
+                "Description": "Custom field module is vendor",
+                "Value": 29
+              },
+              {
+                "Name": "Estimate",
+                "Description": "Custom field module is estimate",
+                "Value": 33
+              },
+              {
+                "Name": "PurchaseOrder",
+                "Description": "The purchase order",
+                "Value": 44
+              },
+              {
+                "Name": "Account",
+                "Description": "Custom field module is account",
+                "Value": 45
+              },
+              {
+                "Name": "Bill",
+                "Description": "The bill",
+                "Value": 46
+              },
+              {
+                "Name": "Deposit",
+                "Description": "Custom field module is deposit",
+                "Value": 57
+              },
+              {
+                "Name": "Check",
+                "Description": "Custom field module is check",
+                "Value": 59
+              },
+              {
+                "Name": "FundTransfer",
+                "Description": "The fund transfer",
+                "Value": 60
+              },
+              {
+                "Name": "GeneralJournal",
+                "Description": "Custom field module is general journal",
+                "Value": 61
+              },
+              {
+                "Name": "CreditCard",
+                "Description": "The credit card",
+                "Value": 67
+              },
+              {
+                "Name": "VendorCredit",
+                "Description": "The vendor credit",
+                "Value": 82
+              },
+              {
+                "Name": "Lead",
+                "Description": "The lead",
+                "Value": 248
+              },
+              {
+                "Name": "Opportunity",
+                "Description": "The opportunity",
+                "Value": 251
+              },
+              {
+                "Name": "Campaign",
+                "Description": "The campaign",
+                "Value": 266
+              },
+              {
+                "Name": "QuoteService",
+                "Description": "The quote service",
+                "Value": 339
+              },
+              {
+                "Name": "QuoteExpense",
+                "Description": "The quote expense",
+                "Value": 340
+              }
+            ],
+            "x-enumDetails": {
+              "Name": "CustomFieldModule",
+              "Values": [
+                {
+                  "Name": "None",
+                  "Description": "Custom field is none",
+                  "Value": 0
+                },
+                {
+                  "Name": "Activity",
+                  "Description": "Custom field module is activity",
+                  "Value": 1
+                },
+                {
+                  "Name": "Budget",
+                  "Description": "Custom field module is budget",
+                  "Value": 5
+                },
+                {
+                  "Name": "Client",
+                  "Description": "Custom field module is client",
+                  "Value": 6
+                },
+                {
+                  "Name": "Company",
+                  "Description": "Custom field module is company",
+                  "Value": 7
+                },
+                {
+                  "Name": "TimeEntry",
+                  "Description": "Custom field module is time entry",
+                  "Value": 8
+                },
+                {
+                  "Name": "Employee",
+                  "Description": "Custom field module is employee",
+                  "Value": 9
+                },
+                {
+                  "Name": "ExpenseLog",
+                  "Description": "Custom field module is expense log",
+                  "Value": 10
+                },
+                {
+                  "Name": "Invoice",
+                  "Description": "Custom field module is invoice review",
+                  "Value": 13
+                },
+                {
+                  "Name": "Project",
+                  "Description": "Custom field module is project",
+                  "Value": 16
+                },
+                {
+                  "Name": "Expense",
+                  "Description": "Custom field module is expense",
+                  "Value": 21
+                },
+                {
+                  "Name": "Vendor",
+                  "Description": "Custom field module is vendor",
+                  "Value": 29
+                },
+                {
+                  "Name": "Estimate",
+                  "Description": "Custom field module is estimate",
+                  "Value": 33
+                },
+                {
+                  "Name": "PurchaseOrder",
+                  "Description": "The purchase order",
+                  "Value": 44
+                },
+                {
+                  "Name": "Account",
+                  "Description": "Custom field module is account",
+                  "Value": 45
+                },
+                {
+                  "Name": "Bill",
+                  "Description": "The bill",
+                  "Value": 46
+                },
+                {
+                  "Name": "Deposit",
+                  "Description": "Custom field module is deposit",
+                  "Value": 57
+                },
+                {
+                  "Name": "Check",
+                  "Description": "Custom field module is check",
+                  "Value": 59
+                },
+                {
+                  "Name": "FundTransfer",
+                  "Description": "The fund transfer",
+                  "Value": 60
+                },
+                {
+                  "Name": "GeneralJournal",
+                  "Description": "Custom field module is general journal",
+                  "Value": 61
+                },
+                {
+                  "Name": "CreditCard",
+                  "Description": "The credit card",
+                  "Value": 67
+                },
+                {
+                  "Name": "VendorCredit",
+                  "Description": "The vendor credit",
+                  "Value": 82
+                },
+                {
+                  "Name": "Lead",
+                  "Description": "The lead",
+                  "Value": 248
+                },
+                {
+                  "Name": "Opportunity",
+                  "Description": "The opportunity",
+                  "Value": 251
+                },
+                {
+                  "Name": "Campaign",
+                  "Description": "The campaign",
+                  "Value": 266
+                },
+                {
+                  "Name": "QuoteService",
+                  "Description": "The quote service",
+                  "Value": 339
+                },
+                {
+                  "Name": "QuoteExpense",
+                  "Description": "The quote expense",
+                  "Value": 340
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}

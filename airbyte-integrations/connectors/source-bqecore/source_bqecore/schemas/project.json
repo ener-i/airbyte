@@ -9160,7 +9160,7 @@
             }
           },
           "createdOn": {
-            "format": "date-time",
+            "format": "string",
             "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
             "type": "string",
             "x-propertyAttributes": {
@@ -9176,7 +9176,7 @@
             }
           },
           "lastUpdated": {
-            "format": "date-time",
+            "format": "string",
             "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
             "type": "string",
             "x-propertyAttributes": {

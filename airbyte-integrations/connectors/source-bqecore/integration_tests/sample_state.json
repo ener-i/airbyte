@@ -1,5 +1,11 @@
 {
-  "todo-stream-name": {
-    "todo-field-name": "value"
+  "timeentry": {
+    "lastUpdated": "2024-03-25T18:48:07.863"
+  },
+  "project": {
+    "lastUpdated": "2024-03-22T19:00:00"
+  },
+  "account": {
+    "lastUpdated": "2024-07-15"
   }
 }

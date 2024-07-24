@@ -49,3 +49,29 @@ print(f"Found {len(found)} out of {len(entties)}")
 for entity in entties:
     if entity not in found:
         print(f"Missing {entity}")
+
+# 2020-07-31T22:51:04.417
+
+# "lastUpdated": "2020-07-31T22:51:04.417"
+# {
+#   "streams": [
+#     {
+#       "stream": {
+#         "name": "customers",
+#         "json_schema": {},
+#         "supported_sync_modes": ["full_refresh"]
+#       },
+#       "sync_mode": "full_refresh",
+#       "destination_sync_mode": "overwrite"
+#     },
+#     {
+#       "stream": {
+#         "name": "employees",
+#         "json_schema": {},
+#         "supported_sync_modes": ["full_refresh", "incremental"]
+#       },
+#       "sync_mode": "incremental",
+#       "destination_sync_mode": "append"
+#     }
+#   ]
+# }

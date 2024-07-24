@@ -1,0 +1,158 @@
+{
+  "description": "",
+  "required": ["code", "name", "type"],
+  "type": "object",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "description": "Object identifier",
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "createdOn": {
+      "description": "Date and time when this object was created (UTC Now), in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "createdById": {
+      "description": "Identifier of the user who created this object",
+      "type": ["string", "null"]
+    },
+    "lastUpdated": {
+      "description": "Last updated date and time value of this object in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "coreParameter": "2"
+      }
+    },
+    "lastUpdatedById": {
+      "format": "uuid",
+      "description": "Identifier of the user who last updated this object",
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "version": {
+      "format": "byte",
+      "description": "Implements concurrency on this object",
+      "type": ["string", "null"]
+    },
+    "objectState": {
+      "description": "Represents the state of the object. e.g.,  new, unchanged, modified or deleted",
+      "type": ["string", "null", "integer"]
+    },
+    "token": {
+      "format": "int32",
+      "description": "Represents the token for update operations",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "code": {
+      "description": "Represents the name of your account along with the ID",
+      "maxLength": 50,
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "required": true,
+        "coreParameter": "2",
+        "maxLength": "50"
+      }
+    },
+    "type": {
+      "description": "Determines the type of account, e.g., credit card, bank, etc.",
+      "type": ["string", "integer", "null"]
+    },
+    "name": {
+      "description": "Name of an account",
+      "maxLength": 65,
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "required": true,
+        "maxLength": "65"
+      }
+    },
+    "displayAccount": {
+      "description": "Represents the display account as per Global Settings",
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "description": {
+      "description": "Description of your account",
+      "maxLength": 255,
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "maxLength": "255"
+      }
+    },
+    "level": {
+      "format": "int32",
+      "description": "Determines the hierarchy level of an account",
+      "type": "integer",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "rootAccountId": {
+      "format": "uuid",
+      "description": "Identifier of the root or top-level account",
+      "type": ["string", "null"]
+    },
+    "isActive": {
+      "description": "If true, account is active",
+      "type": "boolean",
+      "x-propertyAttributes": {
+        "coreParameter": "0"
+      }
+    },
+    "parentAccountId": {
+      "format": "uuid",
+      "description": "Identifier of the parent account to which an account belongs",
+      "type": ["string", "null"]
+    },
+    "parentAccount": {
+      "description": "Name of the parent account to which an account belongs",
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "openingBalance": {
+      "format": "double",
+      "description": "Opening balance of an account",
+      "type": "number"
+    },
+    "openingBalanceAsOf": {
+      "description": "Represents the opening balance of your account on a specific date in ISO 8601 date-time format, such as YYYY-MM-DDThh:mm:ss",
+      "type": ["string", "null"]
+    },
+    "routingNumber": {
+      "description": "Routing number of the account",
+      "type": ["string", "null"]
+    },
+    "runningBalance": {
+      "format": "double",
+      "description": "Represents all reconciled as well as unreconciled transactions",
+      "type": "number",
+      "x-propertyAttributes": {
+        "readOnly": "True"
+      }
+    },
+    "taxLine": {
+      "description": "Tax line number, used in preparing a tax return. It is needed only if you prepare your company's tax return using an accounting software that integrates with CORE.",
+      "maxLength": 100,
+      "type": ["string", "null"],
+      "x-propertyAttributes": {
+        "maxLength": "100"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}
