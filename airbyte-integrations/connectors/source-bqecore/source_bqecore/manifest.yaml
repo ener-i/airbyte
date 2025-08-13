@@ -268,6 +268,7 @@ definitions:
     $parameters:
       cursor_field: lastUpdated
       path: "/timeentry"
+      expand: "customFields,workflow"
 
   todo_stream:
     $ref: "#/definitions/base_stream"
