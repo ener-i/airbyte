@@ -34,6 +34,18 @@ definitions:
               action: RETRY
               http_codes:
                 - 429
+
+        - type: DefaultErrorHandler
+          backoff_strategies:
+            - type: ExponentialBackoffStrategy
+          response_filters:
+            - type: HttpResponseFilter
+              action: RETRY
+              http_codes:
+                - 409
+                - 500
+                - 502
+                - 503
   retriever:
     type: SimpleRetriever
     record_selector:
